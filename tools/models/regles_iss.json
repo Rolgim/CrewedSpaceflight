@@ -1,0 +1,9 @@
+[["IROSA","irosa"],["^IDA2$","ida2"],["^IDA3$","ida3"],["^SPDM","dextre"],["^SSRMS","canadarm2"],["^MT_Location$","mbs"],
+["^Truss_P6$","p6"],["^Truss_P5$","p5"],["^Truss_P4$|^Truss_P3$|^PORT_ALPHA_ROT$","p34"],
+["^Truss_S6$","s6"],["^Truss_S5$","s5"],["^Truss_S4$|^Truss_S3$|^STBD_ALPHA_ROT$","s34"],
+["^Truss_P1$","p1"],["^Truss_S1$","s1"],["^Truss_S0$","s0"],["^Z1$","z1"],
+["^Zarya_FGB$","zarya"],["^Node1$","unity"],["^PMA1$","pma1"],["^PMA2$","pma2"],["^PMA3$","pma3"],["^Zvezda_SM$","zvezda"],
+["^USLab$","destiny"],["^Airlock$","quest"],["^ESP1$","esp1"],["^ESP2$","esp2"],["^ESP3$","esp3"],["^Node2$","harmony"],
+["^Columbus$","columbus"],["^JEM_PS$","jemps"],["^JEM_PM$","jempm"],["^JEM_EF$","jemef"],["^MRM2$","poisk"],["^ELC_[12]$","elc12"],
+["^Node3$","tranquility"],["^Cupola$","cupola"],["^MRM1$","rassvet"],["^ELC_4$","elc4"],["^PMM$","pmm"],["^ELC_3$","elc3"],["^AMS$","ams"],
+["^BEAM$","beam"],["^Bishop_Airlock$","bishop"],["^MLM$","nauka"],["^Russian_RSNode_DockingModule$","prichal"],[".","autre"]]

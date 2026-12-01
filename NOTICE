@@ -1,0 +1,9 @@
+Vols habités (Crewed Spaceflight)
+Copyright 2026 Rolgim
+
+Ce produit contient du code sous licence Apache 2.0 (voir LICENSE).
+Les maquettes 3D affichées par le site (models/*.glb) ne sont PAS couvertes par cette licence :
+chacune garde la licence de sa source (Creative Commons Attribution 4.0, ou libre de droits pour celles de NASA 3D Resources),
+avec son auteur, listés dans CREDITS.md et écrits sous la vue 3D de chaque véhicule. Elles ont été modifiées pour ce site
+(découpe en modules, regroupement, couleurs, textures réduites, géométrie quantifiée ou simplifiée).
+L'image de la Terre (data/tex-earth.jpg) est dans le domaine public (NASA) ; les éléments orbitaux viennent de CelesTrak.
