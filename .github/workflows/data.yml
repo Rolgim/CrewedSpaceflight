@@ -1,0 +1,41 @@
+name: Données réelles
+# Télécharge chaque jour les éléments orbitaux des stations (CelesTrak) dans data/tle.json, reconstruit le site, le parcourt, puis commite.
+# Le site calcule ensuite la position du jour dans le navigateur (src/position.js, SGP4).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 4 * * *'
+  push:
+    branches: [main]
+    paths: ['tools/data/**', '.github/workflows/data.yml']
+permissions:
+  contents: write
+concurrency: { group: data, cancel-in-progress: true }
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install --quiet requests
+      - run: python tools/data/fetch_tle.py
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Reconstruire le site avec les nouvelles données
+        run: node build.js
+      - name: Parcours du site avant publication (rien n'est commité si une page casse)
+        run: |
+          git diff --quiet -- data index.html && echo "Rien de nouveau" && exit 0
+          npm install --no-save playwright@1.56.0 && npx playwright install --with-deps chromium
+          node tools/smoke.js
+      - name: Commiter les données
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data index.html
+          git diff --cached --quiet && echo "Rien de nouveau" && exit 0
+          git commit -m "Données réelles : éléments orbitaux du jour"
+          git pull --rebase origin main
+          git push

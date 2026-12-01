@@ -1,0 +1,6 @@
+{
+ "source": "CelesTrak, éléments GP au format TLE (gp.php?CATNR=…&FORMAT=TLE ; au-delà du n° 99999, FORMAT=JSON remis en TLE avec un numéro Alpha-5)",
+ "page": "https://celestrak.org/NORAD/elements/",
+ "fetched": "2026-11-30T11:44Z",
+ "sats": {}
+}

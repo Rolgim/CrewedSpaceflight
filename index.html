@@ -1,0 +1,1543 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Crewed spacecraft and space stations in 3D, module by module, with sourced facts, the ISS assembly year by year, its position today, and the Apollo 11 and Artemis II flights step by step. In English and French.">
+<title>Crewed Spaceflight</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#14171A">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>[hidden]{display:none!important}</style>
+<style>
+/* Parti pris : une fiche technique imprimée (papier gris froid, encre noire, une seule famille de caractères)
+   posée à côté d'un hublot noir sur la maquette. Un seul accent : le bleu de surlignage, réservé à « ce qui est sélectionné ». */
+:root{
+  --paper:#ECEEEF; --sheet:#F7F8F8; --ink:#14171A; --ink-2:#3A4147; --mute:#5A6369; --rule:#C8CDD1; --rule-2:#98A1A7;
+  --mark:#6D28D9; --on-mark:#FFFFFF; --black:#000; --ok:#0B7A4B; --on-ok:#FFFFFF; --on-bad:#FFFFFF; --warn:#8A5200; --bad:#B3261E;
+  --f:'Archivo', 'Helvetica Neue', Arial, sans-serif; --f-code:'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --gl:max(16px, env(safe-area-inset-left, 0px)); --gr:max(16px, env(safe-area-inset-right, 0px));
+  color-scheme: light;
+}
+/* thème sombre : gris anthracite, distinct du noir du ciel */
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --paper:#1C1F22; --sheet:#262A2E; --ink:#F1F3F4; --ink-2:#C6CCD1; --mute:#939CA3; --rule:#3B4147; --rule-2:#5C656D; --ok:#2FA872; --on-ok:#0E1A14; --on-bad:#14171A; --warn:#E3A33C; --bad:#D9463C; color-scheme:dark; } }
+:root[data-theme="dark"]{ --paper:#1C1F22; --sheet:#262A2E; --ink:#F1F3F4; --ink-2:#C6CCD1; --mute:#939CA3; --rule:#3B4147; --rule-2:#5C656D; --ok:#2FA872; --on-ok:#0E1A14; --on-bad:#14171A; --warn:#E3A33C; --bad:#D9463C; color-scheme:dark; }
+/* couleurs neutres écrites dans les SVG générés : ramenées aux jetons du thème */
+svg [fill="#14171A"]{ fill:var(--ink); } svg [stroke="#14171A"]{ stroke:var(--ink); }
+svg [fill="#3A4147"]{ fill:var(--ink-2); } svg [stroke="#3A4147"]{ stroke:var(--ink-2); }
+svg [fill="#667077"]{ fill:var(--mute); } svg [stroke="#98A1A7"]{ stroke:var(--rule-2); } svg [stroke="#C8CDD1"]{ stroke:var(--rule); }
+svg [fill="#F7F8F8"]{ fill:var(--sheet); } svg [fill="#ECEEEF"]{ fill:var(--paper); }
+svg [fill="#FFD21F"][stroke="#14171A"]{ stroke:var(--on-mark); }
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body{ height:100%; }
+body{ margin:0; background:var(--paper); color:var(--ink); font-family:var(--f); font-size:14px; overflow:hidden; }
+button{ font-family:inherit; color:inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible{ outline:2px solid var(--ink); outline-offset:2px; }
+#stage button:focus-visible, #stage input:focus-visible{ outline-color:#fff; outline-offset:3px; }
+
+#app{ height:100%; display:flex; flex-direction:column; min-height:0; position:relative; }
+
+/* ---------- en-tête ---------- */
+#top{ flex:none; display:flex; min-height:55px; align-items:stretch; gap:24px; padding-left:var(--gl); padding-right:var(--gr); background:var(--paper); }
+.brand{ display:flex; align-items:center; min-width:0; padding-block:11px; }
+.hub-link{ display:flex; align-items:center; color:inherit; margin-right:10px; padding:4px; margin-left:-4px; border-radius:4px; }
+.hub-link:hover{ background:var(--sheet); }
+.brand h1{ font-weight:800; font-stretch:75%; font-size:21px; letter-spacing:.1px; margin:0; white-space:nowrap; }
+/* navigation en deux rangées : domaines spectraux (filtres), puis observatoires du domaine choisi */
+#tabs{ display:flex; flex-direction:column; margin-left:auto; min-width:0; }
+.drow, .trow{ display:flex; overflow-x:auto; scrollbar-width:none; min-width:0; }
+.drow::-webkit-scrollbar, .trow::-webkit-scrollbar{ display:none; }
+.trow{ flex:1; justify-content:flex-end; }
+.drow{ justify-content:flex-end; gap:2px; padding-top:5px; }
+.dsel{ flex:none; border:0; background:transparent; color:var(--mute); font-size:12px; font-weight:500; padding:2px 8px 3px; cursor:pointer; border-bottom:2px solid transparent; display:flex; align-items:baseline; gap:4px; white-space:nowrap; }
+.dsel:hover{ color:var(--ink); }
+.dsel[aria-pressed="true"]{ color:var(--ink); font-weight:700; border-bottom-color:var(--ink); }
+.dsel .dn{ font-size:10.5px; color:var(--mute); font-weight:400; font-variant-numeric:tabular-nums; }
+.dsel.cur .dl::after, .dsel.cur .ds::after{ content:""; display:inline-block; width:5px; height:5px; border-radius:50%; background:var(--mark); margin-left:4px; vertical-align:2px; }
+.dsel .ds{ display:none; }
+.tab{ flex:none; position:relative; border:0; border-left:1px solid var(--rule); background:transparent; color:var(--ink-2); cursor:pointer; padding:6px 16px 8px; font-size:14px; font-weight:600; display:flex; align-items:center; gap:7px; margin-top:4px; }
+/* groupes par domaine spectral : un trait plein entre les groupes, pointillé à l'intérieur, le nom du groupe au-dessus de son premier onglet */
+.tab small{ font-size:11.5px; font-weight:400; color:var(--mute); font-variant-numeric:tabular-nums; }
+.tab:hover{ background:var(--sheet); color:var(--ink); }
+.tab[aria-selected="true"]{ background:var(--mark); color:var(--on-mark); }
+.tab[aria-selected="true"] small{ color:var(--on-mark); opacity:.75; }
+
+/* ---------- vue 3D ---------- */
+#main{ flex:1; display:flex; min-height:0; position:relative; }
+#stage{ flex:1; position:relative; min-width:0; min-height:0; background:var(--black); color:#fff; }
+#stage canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; cursor:grab; }
+#stage canvas.dragging{ cursor:grabbing; }
+#stage canvas.over-part{ cursor:pointer; }
+
+.hud{ position:absolute; pointer-events:none; }
+#hud-title{ left:var(--gl); top:16px; right:var(--gr); }
+#t-name{ font-weight:800; font-stretch:75%; font-size:clamp(24px, 3.4vw, 40px); line-height:1; text-shadow:0 2px 14px #000; }
+#t-sub{ color:#C9CED2; font-size:13px; margin-top:7px; text-shadow:0 1px 8px #000; }
+#t-src{ color:#8E979D; font-size:11.5px; margin-top:3px; text-shadow:0 1px 8px #000; }
+
+#hover-tip{ position:absolute; pointer-events:none; padding:3px 8px; background:#fff; color:#14171A; font-size:12px; font-weight:600; max-width:260px; transform:translate(12px, 14px); z-index:3; }
+#dep{ position:absolute; left:50%; bottom:calc(66px + env(safe-area-inset-bottom, 0px)); transform:translateX(-50%); width:min(560px, calc(100% - 24px)); background:var(--paper); color:var(--ink); padding:10px 14px 8px; z-index:3; border-top:3px solid var(--mark); }
+#dep-date{ font-size:12px; color:var(--ink-2); font-variant-numeric:tabular-nums; }
+#dep-title{ font-size:15px; }
+#dep-text{ margin:4px 0 8px; font-size:13px; line-height:1.4; color:var(--ink-2); min-height:2.8em; }
+#dep-range{ flex:1; min-width:0; accent-color:var(--ink); }
+.dep-b{ height:30px; min-width:30px; padding:0 10px; border:1px solid var(--rule-2); background:transparent; color:var(--ink); font:600 14px var(--f); cursor:pointer; }
+.dep-b:hover{ background:var(--sheet); }
+.explode[hidden]{ display:none; }
+#cut-note{ position:absolute; right:12px; top:12px; max-width:min(420px, calc(100% - 24px)); margin:0; padding:6px 10px; background:var(--paper); color:var(--ink); font-size:12px; line-height:1.4; border-left:3px solid var(--mark); z-index:2; pointer-events:none; }
+#callout{ position:absolute; pointer-events:none; transform:translate(-50%, -150%); padding:3px 9px; background:var(--mark); color:var(--on-mark); font-size:12.5px; font-weight:700; white-space:nowrap; z-index:2; }
+#callout::after{ content:""; position:absolute; left:50%; top:100%; width:2px; height:12px; margin-left:-1px; background:var(--mark); }
+#hint{ position:absolute; left:50%; bottom:calc(66px + env(safe-area-inset-bottom, 0px)); transform:translateX(-50%); font-size:12px; color:#AEB5BA; pointer-events:none; text-shadow:0 1px 6px #000; white-space:nowrap; transition:opacity .6s; max-width:92%; overflow:hidden; text-overflow:ellipsis; }
+#hint.gone{ opacity:0; }
+
+#toolbar{ position:absolute; left:50%; bottom:calc(14px + env(safe-area-inset-bottom, 0px)); transform:translateX(-50%); display:flex; align-items:stretch; background:var(--paper); color:var(--ink); max-width:calc(100% - 24px); }
+.tool{ display:flex; align-items:center; gap:7px; height:38px; padding:0 13px; border:0; border-left:1px solid var(--rule); background:transparent; color:var(--ink); font-size:13px; font-weight:600; cursor:pointer; white-space:nowrap; }
+.tool svg{ width:16px; height:16px; flex:none; }
+.tool:hover{ background:var(--sheet); }
+.tool[aria-pressed="true"]{ background:var(--mark); color:var(--on-mark); }
+.tool:disabled{ opacity:.35; cursor:default; }
+.explode{ display:flex; align-items:center; gap:9px; padding:0 13px; height:38px; color:var(--ink); font-size:13px; font-weight:600; }
+.explode svg{ width:16px; height:16px; }
+.explode input{ width:120px; accent-color:var(--ink); }
+.explode input:disabled{ opacity:.5; }
+
+#loader{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; background:rgba(0,0,0,.78); z-index:4; text-align:center; padding:0 24px; }
+#loader .bar{ width:min(280px, 70%); height:4px; background:#33393E; overflow:hidden; }
+#loader .bar i{ display:block; height:100%; width:0%; background:var(--mark); transition:width .15s linear; }
+#loader button{ border:0; background:var(--mark); color:var(--on-mark); padding:8px 16px; cursor:pointer; font-size:13px; font-weight:700; }
+
+#cmp-labels{ position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+
+/* ---------- fiche ---------- */
+#panel{ width:400px; flex:none; display:flex; flex-direction:column; min-height:0; background:var(--paper); }
+#ptabs{ flex:none; display:flex; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule-2); }
+.ptab{ flex:1; padding:11px 8px 10px; background:transparent; border:0; border-right:1px solid var(--rule); color:var(--ink-2); cursor:pointer; font-size:13px; font-weight:600; white-space:nowrap; }
+.ptl{ display:contents; }
+.ptab:last-child{ border-right:0; }
+.ptl:not(:last-child) .ptab:last-child{ border-right:1px solid var(--rule); }
+.ptab:hover{ background:var(--sheet); }
+.ptab[aria-selected="true"]{ background:var(--mark); color:var(--on-mark); }
+.ptab .n{ font-weight:400; margin-left:5px; opacity:.7; font-variant-numeric:tabular-nums; }
+.ptab.go{ text-decoration:underline; text-underline-offset:3px; }
+#pbody{ flex:1; overflow-y:auto; padding:20px 22px calc(28px + env(safe-area-inset-bottom, 0px)); padding-right:max(22px, env(safe-area-inset-right, 0px)); -webkit-overflow-scrolling:touch; }
+#pbody h2{ font-weight:800; font-stretch:75%; font-size:26px; line-height:1.05; margin:0; text-wrap:balance; }
+.launch{ color:var(--mute); font-size:12.5px; margin-top:6px; line-height:1.5; }
+.facts{ display:grid; grid-template-columns:1fr 1fr; margin-top:16px; border-top:2px solid var(--ink); border-left:1px solid var(--rule); }
+.facts div{ padding:8px 10px 9px; border-right:1px solid var(--rule); border-bottom:1px solid var(--rule); min-width:0; }
+.facts dt{ font-size:11.5px; color:var(--mute); }
+.facts dd{ margin:2px 0 0; font-weight:700; font-stretch:75%; font-size:19px; line-height:1.15; font-variant-numeric:tabular-nums; }
+.facts dd small{ font-size:12px; font-weight:500; font-stretch:100%; color:var(--ink-2); }
+.desc{ font-size:14px; line-height:1.6; color:var(--ink); margin:16px 0 0; }
+.where{ margin-top:16px; background:var(--sheet); border:1px solid var(--rule); padding:10px 10px 6px; }
+.where svg{ width:100%; height:auto; display:block; }
+.spec-section{ margin-top:24px; }
+.spec-section-title{ font-weight:800; font-stretch:75%; font-size:16px; padding-bottom:5px; border-bottom:2px solid var(--ink); }
+.spec-row{ display:flex; justify-content:space-between; gap:16px; padding:7px 0; border-bottom:1px solid var(--rule); font-size:13px; }
+.spec-row .k{ color:var(--ink-2); flex:0 0 auto; max-width:44%; }
+.spec-row .v{ text-align:right; font-weight:600; min-width:0; line-height:1.4; font-variant-numeric:tabular-nums; }
+.source-note{ font-size:12px; line-height:1.55; color:var(--mute); margin-top:20px; }
+.cta{ display:block; width:100%; margin-top:16px; padding:11px 14px; text-align:left; border:2px solid var(--ink); background:var(--sheet); color:var(--ink); font-weight:700; font-size:14px; cursor:pointer; }
+.cta:hover{ background:var(--mark); color:var(--on-mark); }
+.cta:hover small{ color:var(--on-mark); }
+.cta small{ display:block; font-size:12px; color:var(--ink-2); margin-top:3px; font-weight:400; line-height:1.4; }
+.part{ border-bottom:1px solid var(--rule); }
+.part:first-of-type{ border-top:2px solid var(--ink); }
+.part > button{ display:flex; width:100%; align-items:center; gap:10px; text-align:left; padding:10px 8px; background:transparent; border:0; cursor:pointer; font-size:14px; font-weight:600; }
+.part > button:hover{ background:var(--sheet); }
+.part .dot{ width:9px; height:9px; border:1.5px solid var(--ink); flex:none; }
+.part.on > button{ background:var(--mark); color:var(--on-mark); }
+.part.on .dot{ background:var(--on-mark); border-color:var(--on-mark); }
+.part .pd{ display:none; padding:10px 8px 14px 27px; font-size:13.5px; line-height:1.6; }
+.part.on .pd{ display:block; }
+.part .pf{ margin-top:10px; padding-top:8px; border-top:1px solid var(--rule); font-size:12.5px; line-height:1.7; font-weight:600; font-variant-numeric:tabular-nums; }
+.barcell{ display:flex; align-items:center; gap:8px; white-space:nowrap; }
+.barcell i{ display:block; height:8px; background:var(--ink); min-width:2px; }
+.barcell i.alt{ background:var(--rule-2); }
+
+#err-banner{ position:fixed; left:50%; top:calc(12px + env(safe-area-inset-top, 0px)); transform:translateX(-50%); background:var(--bad); color:var(--on-bad); font-size:12.5px; padding:9px 13px; z-index:999; max-width:88vw; }
+
+@media (max-width: 860px){
+  #top{ flex-direction:column; gap:0; padding:0; }
+  .brand{ padding:9px var(--gr) 8px var(--gl); }
+  .brand h1{ font-size:18px; min-width:0; overflow:hidden; text-overflow:ellipsis; }   /* un titre long ne passe jamais sous les boutons de langue et de thème */
+  #tabs{ margin-left:0; border-top:1px solid var(--rule); }
+  .drow{ justify-content:flex-start; padding:4px var(--gr) 0 var(--gl); gap:0; }
+  .dsel{ padding:3px 7px 4px; font-size:12px; }
+  .dsel:first-child{ padding-left:0; }
+  .dsel .dl{ display:none; } .dsel .ds{ display:inline; }
+  .dsel .dn{ display:none; }
+  .trow{ justify-content:flex-start; border-top:1px solid var(--rule); }
+  .tab{ padding:9px 13px; font-size:13.5px; margin-top:0; }
+  #tabs .tab{ flex:1 1 auto; padding:9px 6px; justify-content:center; }   /* quatre observatoires et « Comparer » tiennent sur 400 px */
+  .tab:first-child{ border-left:0; }
+  .tab small{ display:none; }
+  .tab.util{ padding:0 8px; }
+  #utils{ position:absolute; top:0; right:var(--gr); height:40px; margin:0; }
+  #main{ flex-direction:column; }
+  #stage{ flex:0 0 46%; }
+  #panel{ width:auto; flex:1; }
+  #pbody{ padding-left:var(--gl); padding-right:var(--gr); }
+  #hud-title{ top:10px; }
+  #t-src, #hint{ display:none; }
+  .tool span.lbl, .explode .lbl{ display:none; }
+  .tool{ padding:0 11px; }
+  .explode input{ width:84px; }
+  #toolbar{ bottom:8px; }
+}
+@media (prefers-reduced-motion: reduce){ *{ transition-duration:.001ms !important; animation-duration:.001ms !important; } }
+
+/* réglages (langue, thème) : icônes discrètes, séparées des onglets d'observatoires */
+.tab.util{ border-left:0; align-items:center; padding:0 9px; color:var(--mute); gap:4px; }
+.tab.util:hover{ background:transparent; color:var(--ink); }
+#utils{ display:flex; flex:none; margin-left:14px; }
+#top{ position:relative; border-bottom:2px solid var(--ink); }   /* trait sous l'en-tête, le même sur toutes les vues */
+.tab.util svg{ width:18px; height:18px; display:block; }
+.tab.util span{ font-size:11.5px; font-weight:700; letter-spacing:.4px; }
+
+/* appels de source et liste des sources */
+sup.ref{ font-size:10px; font-weight:600; color:var(--mute); margin-left:3px; vertical-align:super; line-height:0; }
+sup.ref.nv{ color:var(--warn); cursor:help; }
+ol.refs{ margin:8px 0 0; padding-left:20px; font-size:12px; line-height:1.5; color:var(--ink-2); }
+ol.refs li{ margin-bottom:6px; overflow-wrap:anywhere; }
+ol.refs a{ color:var(--ink); text-underline-offset:2px; }
+ol.refs span{ color:var(--mute); }
+
+/* ---------- glossaire (lot C1) ---------- */
+abbr.gl{ text-decoration:underline dotted; text-decoration-color:var(--mute); text-underline-offset:3px; text-decoration-thickness:1px; cursor:help; border-radius:2px; }
+abbr.gl:hover, abbr.gl:focus-visible{ text-decoration-color:var(--ink); background:color-mix(in srgb, var(--mark) 35%, transparent); outline:none; }
+#gloss-tip{ position:fixed; z-index:60; padding:10px 12px; background:var(--sheet); color:var(--ink); border:1px solid var(--ink); box-shadow:3px 3px 0 var(--mark); font-size:13px; line-height:1.5; pointer-events:none; }
+#gloss-tip b{ display:block; font-weight:700; margin-bottom:3px; }
+
+/* accessibilité : texte lu par les lecteurs d'écran, invisible à l'écran ; focus de la vue 3D */
+.sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+#stage canvas:focus-visible{ outline:2px solid var(--mark); outline-offset:-4px; }
+
+/* sources sous les faits d'une pièce */
+ol.refs.pref{ margin:8px 0 0; padding-left:18px; font-size:11.5px; line-height:1.45; color:var(--ink-2); }
+ol.refs.pref li{ margin:0 0 2px; }
+
+/* onglet Mission */
+.ms-tl{ list-style:none; margin:0; padding:0; }
+.ms-tl li{ display:grid; grid-template-columns:7.4em 1fr; gap:10px; padding:9px 0; border-bottom:1px solid var(--rule); }
+.ms-tl li:last-child{ border-bottom:0; }
+.ms-d{ font-size:12px; color:var(--ink-2); font-variant-numeric:tabular-nums; line-height:1.35; }
+.ms-d small{ display:block; color:var(--warn); font-size:11px; margin-top:2px; }
+.ms-tl strong, .ms-chain strong{ font-size:13.5px; }
+.ms-tl p, .ms-chain p{ margin:3px 0 0; font-size:13px; line-height:1.45; color:var(--ink-2); }
+.ms-intro{ font-size:13px; line-height:1.5; color:var(--ink-2); margin:8px 0 10px; }
+.ms-chain{ list-style:none; margin:0; padding:0; counter-reset:ms; }
+.ms-chain li{ position:relative; display:grid; grid-template-columns:6.6em 1fr; gap:10px; padding:0 0 14px; }
+.ms-chain li::before{ content:""; position:absolute; left:3.3em; top:24px; bottom:0; width:2px; background:var(--rule-2); }
+.ms-chain li:last-child::before{ display:none; }
+.ms-lv{ position:relative; z-index:1; align-self:start; text-align:center; padding:3px 4px; background:var(--mark); color:var(--on-mark); font-family:var(--f-code); font-size:11px; font-weight:600; line-height:1.3; word-break:break-word; }
+.ms-st code{ display:inline-block; margin-top:5px; font-family:var(--f-code); font-size:11.5px; color:var(--ink); background:var(--sheet); border:1px solid var(--rule); padding:1px 6px; }
+
+/* vues d'ensemble (Comparer, Flotte) : boutons à part des onglets d'observatoires */
+#views{ display:flex; flex:none; align-items:center; gap:6px; margin-left:14px; }
+.vbtn{ border:1.5px solid var(--ink); background:transparent; color:var(--ink); font:inherit; font-size:13.5px; font-weight:700; padding:6px 12px; cursor:pointer; }
+.vbtn:hover{ background:var(--sheet); }
+.vbtn[aria-pressed="true"]{ background:var(--mark); border-color:var(--mark); color:var(--on-mark); }
+@media (max-width: 860px){
+  #views{ order:1; margin:0; gap:6px; padding:6px var(--gr) 6px var(--gl); border-top:1px solid var(--rule); }   /* téléphone : les vues d'abord, puis le choix de l'engin (comme Observatories) */
+  #tabs{ order:2; }
+  #views .views{ width:100%; }
+  .vbtn{ flex:1 1 0; text-align:center; padding:5px 4px; font-size:12.5px; }
+}
+#tabs:empty{ border:0; }
+
+/* Styles propres au site des lanceurs (repris d'EarthObservers, src/site.css) ; le reste vient du socle (socle/page/style.css). */
+#page{ flex:1; min-height:0; overflow-y:auto; background:var(--paper); padding:24px var(--gr) 48px var(--gl); }
+#page:focus{ outline:none; }
+.sk{ max-width:760px; }
+.sk h2{ font-weight:800; font-stretch:75%; font-size:clamp(26px, 4vw, 38px); line-height:1.05; margin:8px 0 12px; }
+.sk h3{ font-size:15px; margin:24px 0 6px; }
+.sk .lead{ font-size:16px; line-height:1.5; color:var(--ink-2); margin:0 0 14px; }
+.sk-state{ display:inline-block; font-size:12.5px; font-weight:700; color:var(--ink); border-left:4px solid var(--mark); padding:3px 9px; background:var(--sheet); margin:0; }
+.sk-table{ border-collapse:collapse; width:100%; font-size:13.5px; }
+.sk-table th, .sk-table td{ text-align:left; vertical-align:top; padding:6px 8px 6px 0; border-bottom:1px solid var(--rule); }
+.sk-table th{ font-weight:600; color:var(--ink-2); width:38%; }
+.src{ font-size:11.5px; color:var(--ink-2); }
+.home-link{ color:inherit; text-decoration:none; }
+/* onglets des sondes (comme les onglets d'observatoires) : le titre ne se laisse pas recouvrir ; sur écran moyen, l'année disparaît */
+@media (min-width: 861px){ .brand{ flex:none; } }
+#tabs .tab{ white-space:nowrap; }
+@media (max-width: 860px){ .brand{ padding-right:92px; } .brand h1{ font-size:16px; } #tabs, #tabs .trow{ max-width:100vw; } #tabs .tab{ padding-left:7px; padding-right:7px; font-size:13px; } }
+/* écran moyen : les onglets des sondes passent sur une seconde rangée de l'en-tête, pleine largeur (sinon certains sortent du cadre) */
+@media (min-width: 861px) and (max-width: 1500px){
+  #top{ flex-wrap:wrap; row-gap:0; }
+  #views{ margin-left:auto; }
+  .brand, #views, #utils{ min-height:55px; }   /* première rangée de hauteur fixe : les boutons de vue ne bougent pas quand les onglets apparaissent (règle 6) */
+  #tabs{ order:5; flex:0 0 calc(100% + var(--gl) + var(--gr)); margin:0 calc(-1 * var(--gr)) 0 calc(-1 * var(--gl)); border-top:1px solid var(--rule); padding-left:var(--gl); }
+  #tabs .trow, #tabs .drow{ justify-content:flex-start; }
+  #tabs .drow{ padding-top:4px; }
+  #tabs .tab{ margin-top:0; padding-top:7px; padding-bottom:7px; }
+  #tabs .tab:first-child{ border-left:0; }
+}
+
+/* ---------- page d'une mission : vue 3D + panneau ---------- */
+#page.is-mission{ padding:0; overflow:hidden; display:flex; }
+.mission{ flex:1; display:flex; min-height:0; min-width:0; }
+#stage.m-stage{ flex:1; position:relative; min-width:0; min-height:420px; background:var(--black); color:#fff; overflow:hidden; }
+.m-stage canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; cursor:grab; }
+.m-stage canvas.dragging{ cursor:grabbing; } .m-stage canvas.over-part{ cursor:pointer; }
+.m-hud{ position:absolute; left:var(--gl); top:16px; right:var(--gr); pointer-events:none; }
+.m-name{ font-weight:800; font-stretch:75%; font-size:clamp(24px, 3.4vw, 40px); line-height:1; text-shadow:0 2px 14px #000; }
+.m-sub{ color:#C9CED2; font-size:13px; margin-top:7px; text-shadow:0 1px 8px #000; }
+.m-body-note{ margin:5px 0 0; font-size:12px; color:#AEB5BA; text-shadow:0 1px 8px #000; max-width:520px; }
+.m-msg{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); margin:0; background:#14171A; color:#fff; padding:8px 12px; font-size:13px; max-width:80%; }
+.m-tools{ position:absolute; left:0; right:0; margin:0 auto; width:max-content; bottom:calc(14px + env(safe-area-inset-bottom, 0px)); display:flex; align-items:stretch; background:var(--paper); color:var(--ink); max-width:calc(100% - 24px); }
+.m-ex{ display:flex; align-items:center; gap:9px; padding:0 13px; height:38px; font-size:13px; font-weight:600; color:var(--ink); }
+.m-ex input{ width:120px; accent-color:var(--ink); }
+.m-tools svg{ width:16px; height:16px; flex:none; }
+.m-b{ display:flex; align-items:center; gap:7px; height:38px; padding:0 13px; border:0; border-left:1px solid var(--rule); background:transparent; color:var(--ink); font:600 13px var(--f); cursor:pointer; white-space:nowrap; }
+.m-b:hover{ background:var(--sheet); }
+.m-b[aria-pressed="true"]{ background:var(--mark); color:var(--on-mark); }
+.m-b:first-child{ border-left:0; }
+.m-b:focus-visible, .m-ex input:focus-visible{ outline:2px solid #fff; outline-offset:3px; }
+.m-hint{ position:absolute; left:0; right:0; margin:0 auto !important; width:max-content; bottom:calc(66px + env(safe-area-inset-bottom, 0px)); white-space:nowrap; max-width:92%; overflow:hidden; text-overflow:ellipsis; pointer-events:none; margin:0; font-size:12px; color:#E3E6E8; background:rgba(0,0,0,.72); padding:2px 8px; }
+.m-panel{ width:min(400px, 42vw); flex:none; overflow-y:auto; background:var(--sheet); padding:14px 18px 32px; border-left:1px solid var(--rule); }
+.m-panel .ptl-row{ display:flex; align-items:stretch; gap:4px; border-bottom:1px solid var(--rule); margin-bottom:12px; }
+.m-panel .ptl{ display:flex; gap:4px; }
+.m-panel .ptab small{ font-weight:400; opacity:.75; margin-left:3px; }
+.m-panel .ptab.go{ margin-left:auto; color:var(--ink); text-decoration:underline; text-underline-offset:3px; display:flex; align-items:center; }
+.m-panel .ptab{ border:0; border-bottom:3px solid transparent; background:transparent; font:600 14px var(--f); color:var(--ink-2); padding:6px 10px; cursor:pointer; }
+.m-panel .ptab[aria-selected="true"]{ color:var(--ink); border-bottom-color:var(--ink); }
+.m-panel .desc{ font-size:14px; line-height:1.5; color:var(--ink-2); }
+.m-panel h3{ font-size:13px; text-transform:uppercase; letter-spacing:.4px; margin:18px 0 4px; }
+.m-panel .cta{ display:block; width:100%; text-align:left; margin-top:20px; border:1.5px solid var(--ink); background:transparent; color:var(--ink); font:700 14px var(--f); padding:10px 12px; cursor:pointer; }
+.m-panel .cta small{ display:block; font-weight:400; color:var(--ink-2); margin-top:3px; }
+.parts{ list-style:none; margin:0; padding:0; }
+.part > button{ width:100%; text-align:left; border:0; border-bottom:1px solid var(--rule); background:transparent; font:600 14px var(--f); color:var(--ink); padding:9px 2px; cursor:pointer; }
+.part.on > button{ background:var(--mark); color:var(--on-mark); padding-left:8px; }
+.part-body{ font-size:13.5px; line-height:1.45; color:var(--ink-2); padding:4px 2px 10px; }
+.note{ font-size:12px; color:var(--ink-2); margin-top:14px; }
+.sk.wide{ max-width:960px; }
+.sk.full{ max-width:none; }
+figure{ margin:0 0 10px; } figcaption{ font-size:12.5px; line-height:1.45; color:var(--ink-2); margin-top:6px; }
+@media (max-width: 720px){
+  #page.is-mission{ overflow-y:auto; display:block; }
+  .mission{ flex-direction:column; }
+  #stage.m-stage{ flex:none; height:46vh; min-height:300px; }
+  .m-hint{ display:none; }
+  .m-tools .lbl{ display:none; }
+  .m-b{ padding:0 11px; } .m-ex input{ width:84px; }
+  .m-tools{ bottom:8px; }
+  .m-tools:has(.m-year) .m-ex:not(.m-year){ display:none; }   /* téléphone : le curseur d'années remplace « Éclater » */
+  .m-year .lbl{ min-width:0; } .m-year input{ width:96px; }
+  .m-hud{ top:10px; }
+  /* téléphone : onglets du panneau en cases pleine largeur, comme Observatories */
+  .m-panel{ padding-top:0; }
+  .m-panel .ptl-row{ gap:0; margin:0 -18px 12px; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule-2); }
+  .m-panel .ptl{ gap:0; flex:2; }
+  .m-panel .ptab{ flex:1; border-bottom:0; border-right:1px solid var(--rule); padding:11px 8px 10px; font-size:13px; text-align:center; justify-content:center; }
+  .m-panel .ptab[aria-selected="true"]{ background:var(--mark); color:var(--on-mark); }
+  .m-panel .ptab.go{ flex:1.4; margin-left:0; border-right:0; }
+  .m-panel{ width:auto; border-left:0; }
+}
+
+/* barre de séparation entre l'en-tête et le contenu, comme la rangée du haut des pages Flotte et Comparer d'Observatories */
+#top{ border-bottom:2px solid var(--ink); }
+
+/* ---------- Comparer (src/views.js) ---------- */
+.cmp-fig{ background:var(--black); padding:8px 0 0; overflow-x:auto; }
+.cmp-fig svg{ display:block; height:auto; width:100%; max-height:calc(100vh - 120px); font-family:var(--f); }
+.cmp-text{ max-width:960px; }
+.cmp-fig .gh{ stroke:#AEB5BA; stroke-width:1; }
+.cmp-fig .gn{ fill:#fff; font-size:13px; font-weight:800; letter-spacing:.3px; }
+.cmp-tab tr.grp th{ padding-top:14px; font-size:12px; text-transform:uppercase; letter-spacing:.4px; color:var(--ink); border-bottom:1.5px solid var(--ink); }
+.fl-grp{ font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.4px; fill:var(--ink); }
+.fl-gl{ stroke:var(--ink); stroke-width:1; }
+#tabs .tab.g0:not(:first-child){ margin-left:10px; }
+.cmp-fig .gl{ stroke:#3A4046; stroke-width:1; }
+.cmp-fig .gt{ fill:#AEB5BA; font-size:11px; }
+.cmp-fig .nm{ fill:#fff; font-size:12.5px; font-weight:700; }
+.cmp-fig .hm{ fill:#AEB5BA; font-size:11px; }
+.cmp-fig a:focus-visible .bx{ stroke:#fff; stroke-width:2; }
+.cmp-fig .bx{ fill:transparent; stroke:none; }
+.cmp-fig a:hover .bx{ stroke:#fff; stroke-width:1; }
+.sil-core{ fill:#E8E4DA; } .sil-up{ fill:#C9C4B8; } .sil-bst{ fill:var(--mark); } .sil-fair{ fill:#F4F1EA; } .sil-cap{ fill:#9AA3AA; }
+.cmp-tab td.num, .cmp-tab th.num{ text-align:right; font-variant-numeric:tabular-nums; }
+.cmp-tab th{ width:auto; }
+.cmp-tab{ margin-top:8px; }
+.cmp-tab td small{ color:var(--ink-2); display:block; font-size:11.5px; }
+/* ---------- Flotte : frise ---------- */
+.fl-fig svg{ display:block; width:100%; height:auto; font-family:var(--f); }
+.fl-bar{ fill:var(--ink); } .fl-bar.off{ fill:var(--rule-2, #9AA3AA); } .fl-bar.dev{ fill:none; stroke:var(--ink); stroke-width:1.5; stroke-dasharray:4 3; }
+.fl-mark{ fill:var(--mark); }
+.fl-fig a:focus-visible text{ text-decoration:underline; }
+.fl-fig .fl-lab{ font-size:13px; font-weight:700; fill:var(--ink); }
+.fl-fig .fl-sub{ font-size:11.5px; fill:var(--ink-2); }
+.fl-grid{ stroke:var(--rule); stroke-width:1; }
+.fl-year{ font-size:11px; fill:var(--ink-2); }
+.cmp-tab a, .sk-table th a{ color:var(--ink); }
+#tabs .tab[aria-selected="true"] small{ opacity:1; }
+.views{ display:flex; gap:6px; }   /* comme socle/page/inst.css, que ce site ne charge pas */
+
+/* ---------- Vols habités : compléments ---------- */
+.tab-wrap{ overflow-x:auto; }
+.ln-link{ color:var(--ink); text-decoration:underline; text-decoration-color:var(--mark); text-decoration-thickness:2px; text-underline-offset:2px; }
+/* volumes habitables : carrés proportionnels */
+.vol-fig{ display:flex; flex-wrap:wrap; align-items:flex-end; gap:18px; margin:14px 0 4px; }
+.vol{ display:flex; flex-direction:column; align-items:center; gap:6px; font-size:12.5px; text-align:center; }
+.vol-sq{ background:var(--mark); }
+.vol-l a{ color:var(--ink); font-weight:700; }
+/* panneau : équipages, modules datés */
+.crew-tab th small{ display:block; font-weight:400; color:var(--ink-2); font-size:12px; }
+.part button small{ color:var(--ink-2); font-weight:400; margin-left:4px; }
+.part.later button{ color:var(--ink-2); }
+.part.later button::after{ content:' ·'; }
+.m-year .lbl{ display:inline !important; font-variant-numeric:tabular-nums; min-width:9.5em; }
+.m-year input{ width:140px; }
+/* position du jour */
+.pos-fig svg{ display:block; width:100%; height:auto; background:#0B1E33; }
+.pos-trk{ fill:none; stroke:#FFD21F; stroke-width:2; }
+.pos-dot{ fill:#FFD21F; stroke:#14171A; stroke-width:2; }
+.gt-bg{ fill:#0B1E33; }
+.live-old{ color:var(--ink); }
+/* vols racontés : schéma Terre-Lune et étapes */
+.fx-fig{ background:var(--black, #000); padding:6px 0 0; }
+.fx-fig svg{ display:block; width:100%; height:auto; font-family:var(--f); }
+.fx-fig figcaption{ background:var(--paper, #fff); padding-top:6px; }
+.fx-earth{ fill:#2F6FB3; } .fx-moon{ fill:#B9B9B9; }
+.fx-lab{ fill:#fff; font-size:13px; font-weight:700; }
+.fx-path{ fill:none; stroke:#8A93A6; stroke-width:1.6; stroke-dasharray:5 4; }
+.st-dot{ fill:#C9B8FF; } .st-dot.on{ fill:#9B6BFF; stroke:#fff; stroke-width:2; }
+.st-n{ fill:#fff; font-size:10px; font-weight:800; pointer-events:none; }
+.st-nav{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:12px 0; }
+.st-nav .m-b{ position:static; }
+.st-nav .m-b[disabled]{ opacity:.45; cursor:default; }
+.st-count{ font-size:13px; color:var(--ink-2); }
+.st-card{ border-left:4px solid var(--mark); padding:4px 0 4px 14px; margin-bottom:12px; }
+.st-card h3{ margin:4px 0; }
+.st-time{ font-family:var(--mono, monospace); font-size:12.5px; color:var(--ink-2); }
+.st-list{ list-style:none; padding:0; margin:0 0 18px; display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:6px; }
+.st-list button{ display:flex; gap:10px; align-items:flex-start; width:100%; text-align:left; background:none; border:1px solid var(--rule); padding:8px 10px; font:inherit; color:var(--ink); cursor:pointer; }
+.st-list button[aria-current="step"]{ border-color:var(--mark); box-shadow:inset 0 0 0 1px var(--mark); }
+.st-list small{ display:block; color:var(--ink-2); font-size:11.5px; }
+.st-i{ font-weight:800; color:var(--ink); min-width:1.2em; }
+
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <div class="brand">
+      <a href="https://rolgim.github.io/" class="hub-link" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h5v-6h3v6h5V9.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg></a>
+      <h1><a href="https://rolgim.github.io/" class="home-link" title="Page d'accueil des sites">Vols habités</a></h1>
+    </div>
+    <nav id="tabs" aria-label="Véhicule"></nav>
+    <nav id="views" aria-label="Vues d'ensemble"></nav>
+    <div id="utils"></div>
+  </header>
+
+  <main id="page" tabindex="-1"></main>
+  <div id="live" class="sr-only" aria-live="polite"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/dist/satellite.min.js"></script>
+<script>
+/* Langue du site : français ou anglais.
+   Ordre de décision : préfixe du lien (#en-mro, #fr-mro), puis choix mémorisé, sinon anglais.
+   Les textes français sont dans les sources ; les textes anglais sont dans src/en/ et appliqués par src/i18n.js. */
+var OBS_LANG = (function(){
+  var m = /^#(en|fr)-/.exec(location.hash || ''), v = m && m[1];
+  if (!v) try { v = localStorage.getItem('cs-lang'); } catch(e){}
+  if (v !== 'en' && v !== 'fr') v = 'en';   /* anglais par défaut ; le français se choisit par le bouton FR ou un lien #fr-… */
+  try { document.documentElement.lang = v; } catch(e){}
+  return v;
+})();
+/* nombres : virgule décimale et espace des milliers en français, point et virgule en anglais */
+function OBS_NUM(s){ return OBS_LANG === 'en' ? String(s).replace(/(\d),(?!\d{3}(?:\D|$))(\d)/g, '$1.$2').replace(/(\d)[   ](?=\d{3}(\D|$))/g, '$1,') : s; }
+
+var DATA_FILES = {"credits":{"generated":"2026-11-30","items":[{"kind":"maquette 3D","file":"models/vostok.glb","title":"« Vostok 2 », Lamantin (Sketchfab)","source":"https://sketchfab.com/3d-models/vostok-2-accabfa5ed454b1aa30add7620b22c71","page":"https://sketchfab.com/3d-models/vostok-2-accabfa5ed454b1aa30add7620b22c71","license":"CC BY 4.0","license_url":"https://creativecommons.org/licenses/by/4.0/","credit":"Lamantin, Sketchfab","fetched":"2026-11-30","transform":"téléchargée par l'API de Sketchfab (sonde du site Lanceurs, fetch_sketchfab.py), redressée (rot.mjs x −90), coupée en deux modules d'après la hauteur de chaque face (cut.js) ; transformations figées, couleurs de base assombries pour l'éclairage du site, textures réduites (JPEG, 256 ou 512 px), géométrie quantifiée (prep.mjs) ; Maquette redressée et coupée en deux modules d'après la hauteur de chaque face, puis allégée pour ce site. Échelle approchée : longueur totale de 4,55 m.","status":"ok"},{"kind":"maquette 3D","file":"models/soyuz.glb","title":"« Apollo-Soyuz Test Project », uperesito (Sketchfab)","source":"https://sketchfab.com/3d-models/apollo-soyuz-test-project-50f7ea48da2a4de98257a6476ca657dc","page":"https://sketchfab.com/3d-models/apollo-soyuz-test-project-50f7ea48da2a4de98257a6476ca657dc","license":"CC BY 4.0","license_url":"https://creativecommons.org/licenses/by/4.0/","credit":"uperesito, Sketchfab","fetched":"2026-11-30","transform":"téléchargée par l'API de Sketchfab (sonde du site Lanceurs, fetch_sketchfab.py), extraite de la maquette Apollo-Soyouz et coupée en trois modules d'après la hauteur de chaque face (cut.js), retournée (rot.mjs x 180) ; transformations figées, couleurs de base assombries pour l'éclairage du site, textures réduites (JPEG, 256 ou 512 px), géométrie quantifiée (prep.mjs) ; Soyouz 19 (version 7K-TM de 1975), extrait de la maquette Apollo-Soyouz, coupé en trois modules d'après la hauteur de chaque face et retourné. Les Soyouz MS d'aujourd'hui ont la même architecture. Échelle approchée.","status":"ok"},{"kind":"maquette 3D","file":"models/mir.glb","title":"« Mir », NASA 3D Resources","source":"https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Mir","page":"https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Mir","license":"libre de droits (NASA)","license_url":null,"credit":"NASA, NASA 3D Resources (GitHub)","fetched":"2026-11-30","transform":"téléchargée depuis le dépôt nasa/NASA-3D-Resources, d'un seul tenant ; transformations figées, couleurs de base assombries pour l'éclairage du site, textures réduites (JPEG, 256 ou 512 px), géométrie quantifiée (prep.mjs) ; Maquette d'un seul tenant : les modules n'y sont pas séparés. Échelle approchée : 31 m d'envergure.","status":"ok"},{"kind":"maquette 3D","file":"models/mercury.glb","title":"« Atlas 6 (Friendship 7) », NASA 3D Resources","source":"https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Atlas%206%20(Friendship%207)","page":"https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Atlas%206%20(Friendship%207)","license":"libre de droits (NASA)","license_url":null,"credit":"NASA, NASA 3D Resources (GitHub)","fetched":"2026-11-30","transform":"téléchargée depuis le dépôt nasa/NASA-3D-Resources, tour de sauvetage et lanceur écartés, bloc de rétrofusées séparé d'après la hauteur (cut.js), simplifiée ; transformations figées, couleurs de base assombries pour l'éclairage du site, textures réduites (JPEG, 256 ou 512 px), géométrie quantifiée (prep.mjs) ; Capsule Friendship 7 de John Glenn, sans la tour de sauvetage ; le bloc de rétrofusées est séparé d'après la hauteur de chaque face. Allégée pour ce site. Échelle : 1,8 m de diamètre.","status":"ok"},{"kind":"maquette 3D","file":"models/gemini.glb","title":"« Gemini », NASA 3D Resources","source":"https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Gemini","page":"https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Gemini","license":"libre de droits (NASA)","license_url":null,"credit":"NASA, NASA 3D Resources (GitHub)","fetched":"2026-11-30","transform":"téléchargée depuis le dépôt nasa/NASA-3D-Resources, capsule et adaptateur séparés d'après la hauteur (cut.js) ; transformations figées, couleurs de base assombries pour l'éclairage du site, textures réduites (JPEG, 256 ou 512 px), géométrie quantifiée (prep.mjs) ; Capsule et adaptateur séparés d'après la hauteur de chaque face ; échelle : 3 m de diamètre.","status":"ok"},{"kind":"maquette 3D","file":"models/apollo.glb","title":"« Apollo-Soyuz Test Project », uperesito (Sketchfab) ; « Apollo Lunar Module », NASA 3D Resources","source":"https://sketchfab.com/3d-models/apollo-soyuz-test-project-50f7ea48da2a4de98257a6476ca657dc","page":"https://sketchfab.com/3d-models/apollo-soyuz-test-project-50f7ea48da2a4de98257a6476ca657dc","license":"CC BY 4.0 ; module lunaire libre de droits (NASA)","license_url":"https://creativecommons.org/licenses/by/4.0/","credit":"uperesito, Sketchfab ; NASA, NASA 3D Resources (GitHub)","fetched":"2026-11-30","transform":"téléchargée par l'API de Sketchfab (sonde du site Lanceurs, fetch_sketchfab.py), vaisseau extrait de la maquette Apollo-Soyouz (cut.js), module lunaire coupé en deux étages (cut.js), les deux réunis côte à côte à la même échelle (merge2.mjs), simplifiée ; transformations figées, couleurs de base assombries pour l'éclairage du site, textures réduites (JPEG, 256 ou 512 px), géométrie quantifiée (prep.mjs) ; Vaisseau d'Apollo-Soyouz (1975) et module lunaire de NASA 3D Resources, posés côte à côte à la même échelle (en vol, ils sont amarrés nez à nez). Modules séparés d'après la hauteur de chaque face. Échelle approchée.","status":"ok"},{"kind":"maquette 3D","file":"models/shuttle.glb","title":"« Space Shuttle », NASA 3D Resources","source":"https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Space%20Shuttle","page":"https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Space%20Shuttle","license":"libre de droits (NASA)","license_url":null,"credit":"NASA, NASA 3D Resources (GitHub)","fetched":"2026-11-30","transform":"téléchargée depuis le dépôt nasa/NASA-3D-Resources, orbiteur seul, tiré de la maquette préparée pour le site Lanceurs (réservoir et propulseurs retirés, dropnodes.mjs) ; couleurs retouchées, approchées (paint.mjs) ; transformations figées, couleurs de base assombries pour l'éclairage du site, textures réduites (JPEG, 256 ou 512 px), géométrie quantifiée (prep.mjs) ; Orbiteur seul, tiré de la maquette du site Lanceurs (réservoir externe et propulseurs retirés). Couleurs approchées.","status":"ok"},{"kind":"maquette 3D","file":"models/dragon.glb","title":"« Dragon 2 », KUBAHA (Sketchfab)","source":"https://sketchfab.com/3d-models/dragon-2-1b125e30a2cb442288580290536fbe5d","page":"https://sketchfab.com/3d-models/dragon-2-1b125e30a2cb442288580290536fbe5d","license":"CC BY 4.0","license_url":"https://creativecommons.org/licenses/by/4.0/","credit":"KUBAHA, Sketchfab","fetched":"2026-11-30","transform":"téléchargée par l'API de Sketchfab (sonde du site Lanceurs, fetch_sketchfab.py), capsule et coffre séparés d'après la hauteur (cut.js) ; transformations figées, couleurs de base assombries pour l'éclairage du site, textures réduites (JPEG, 256 ou 512 px), géométrie quantifiée (prep.mjs) ; Capsule et coffre séparés d'après la hauteur de chaque face ; échelle : 8,1 m avec le coffre.","status":"ok"},{"kind":"maquette 3D","file":"models/starliner.glb","title":"« CST-100 Starliner Capsule », agreene (Sketchfab)","source":"https://sketchfab.com/3d-models/cst-100-starliner-capsule-98fa744560df458891f673a55a7f00af","page":"https://sketchfab.com/3d-models/cst-100-starliner-capsule-98fa744560df458891f673a55a7f00af","license":"CC BY 4.0","license_url":"https://creativecommons.org/licenses/by/4.0/","credit":"agreene, Sketchfab","fetched":"2026-11-30","transform":"téléchargée par l'API de Sketchfab (sonde du site Lanceurs, fetch_sketchfab.py), capsule et module de service séparés d'après la hauteur (cut.js), simplifiée ; transformations figées, couleurs de base assombries pour l'éclairage du site, textures réduites (JPEG, 256 ou 512 px), géométrie quantifiée (prep.mjs) ; Capsule et module de service séparés d'après la hauteur de chaque face, allégée pour ce site ; échelle : 5,03 m de haut.","status":"ok"},{"kind":"maquette 3D","file":"models/orion.glb","title":"« Orion », ojahawden (Sketchfab)","source":"https://sketchfab.com/3d-models/orion-02d9e8a78ba64fbd9aa77d190fd1d5c9","page":"https://sketchfab.com/3d-models/orion-02d9e8a78ba64fbd9aa77d190fd1d5c9","license":"CC BY 4.0","license_url":"https://creativecommons.org/licenses/by/4.0/","credit":"ojahawden, Sketchfab","fetched":"2026-11-30","transform":"téléchargée par l'API de Sketchfab (sonde du site Lanceurs, fetch_sketchfab.py), capsule et module de service séparés d'après la hauteur (cut.js) ; transformations figées, couleurs de base assombries pour l'éclairage du site, textures réduites (JPEG, 256 ou 512 px), géométrie quantifiée (prep.mjs) ; Capsule et module de service séparés d'après la hauteur de chaque face ; échelle approchée : 5,03 m de diamètre de capsule.","status":"ok"},{"kind":"maquette 3D","file":"models/iss.glb","title":"« International Space Station (ISS) », NASA 3D Resources","source":"https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/International%20Space%20Station%20(ISS)","page":"https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/International%20Space%20Station%20(ISS)","license":"libre de droits (NASA)","license_url":null,"credit":"NASA, NASA 3D Resources (GitHub)","fetched":"2026-11-30","transform":"téléchargée depuis le dépôt nasa/NASA-3D-Resources, détails retirés (rampes, connecteurs, autocollants, charges utiles externes : dropnodes.mjs), normales retirées (strip.mjs), nœuds regroupés en 45 éléments datés, simplifiée ; transformations figées, couleurs de base assombries pour l'éclairage du site, textures réduites (JPEG, 256 ou 512 px), géométrie quantifiée (prep.mjs) ; Maquette IGOAL de la NASA (état de 2023 environ), regroupée en 45 éléments datés ; petits détails (rampes, connecteurs, charges utiles externes) retirés et formes simplifiées pour ce site. Les panneaux solaires d'origine sont rattachés à leur segment de poutre. Échelle approchée : 109 m de large.","status":"ok"},{"kind":"maquette 3D","file":"models/tiangong.glb","title":"« Tianhe », BGBS (Sketchfab)","source":"https://sketchfab.com/3d-models/tianhe-a1ee21cce5174f4e9349bfaa4e164a05","page":"https://sketchfab.com/3d-models/tianhe-a1ee21cce5174f4e9349bfaa4e164a05","license":"CC BY 4.0","license_url":"https://creativecommons.org/licenses/by/4.0/","credit":"BGBS, Sketchfab","fetched":"2026-11-30","transform":"téléchargée par l'API de Sketchfab (sonde du site Lanceurs, fetch_sketchfab.py), simplifiée ; transformations figées, couleurs de base assombries pour l'éclairage du site, textures réduites (JPEG, 256 ou 512 px), géométrie quantifiée (prep.mjs) ; Le module central Tianhe seul, panneaux solaires repliés : les modules Wentian et Mengtian (2022) manquent, faute de maquette libre. Échelle : 16,6 m de long.","status":"ok"},{"kind":"maquette 3D","file":"models/apollo.glb (module lunaire)","title":"« Apollo Lunar Module », NASA 3D Resources","source":"https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Apollo%20Lunar%20Module","page":"https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Apollo%20Lunar%20Module","license":"libre de droits (NASA)","license_url":null,"credit":"NASA, NASA 3D Resources (GitHub)","fetched":"2026-11-30","transform":"réunie au vaisseau d'Apollo-Soyouz (merge2.mjs)","status":"ok"},{"kind":"image","file":"data/tex-earth.jpg","title":"Whole world - land and oceans 12000.jpg","source":"https://upload.wikimedia.org/wikipedia/commons/8/8f/Whole_world_-_land_and_oceans_12000.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original","page":"https://commons.wikimedia.org/wiki/File:Whole_world_-_land_and_oceans_12000.jpg","license":"Domaine public (données et images de la NASA, non protégées par le droit d'auteur)","license_url":"https://commons.wikimedia.org/wiki/File:Whole_world_-_land_and_oceans_12000.jpg","credit":"NASA/Goddard Space Flight Center","fetched":"2026-11-25","transform":"copiée d'EarthObservers (data/tex-earth.jpg), 2048 × 1024 px ; fond de la carte « Position »","status":"ok"},{"kind":"donnée","file":"data/tle.json","title":"Éléments orbitaux GP (TLE) de l'ISS et de Tianhe","source":"https://celestrak.org/NORAD/elements/","page":"https://celestrak.org/usage-policy.php","license":"diffusion libre, sans licence écrite","license_url":"https://celestrak.org/usage-policy.php","credit":"CelesTrak","fetched":"chaque jour","transform":"téléchargés chaque jour (tools/data/fetch_tle.py) ; la position est calculée dans le navigateur (satellite.js)","status":"ok"},{"kind":"police","file":"Google Fonts","title":"Archivo ; IBM Plex Mono","source":"https://fonts.google.com/","page":"https://fonts.google.com/","license":"SIL Open Font License 1.1","license_url":"https://openfontlicense.org/","credit":"Omnibus-Type (Archivo) ; IBM (Plex)","fetched":null,"transform":"aucune (chargées depuis Google Fonts)","status":"ok"},{"kind":"schéma","file":"src/views.js (SVG)","title":"Schémas Terre-Lune des vols, frise et carrés des volumes","source":null,"page":null,"license":"créés pour ce site","license_url":null,"credit":"Vols habités","fetched":null,"transform":"schémas de principe, pas à l'échelle (signalé sous chaque figure)","status":"ok"},{"kind":"code","file":"src/, build.js, tools/","title":"Code du site (Vols habités)","source":"https://github.com/Rolgim/CrewedSpaceflight","page":"https://github.com/Rolgim/CrewedSpaceflight","license":"Apache-2.0 (code seulement : les maquettes gardent leur licence)","license_url":"https://github.com/Rolgim/CrewedSpaceflight/blob/main/LICENSE","credit":"Rolgim","fetched":null,"transform":"—","status":"ok"},{"kind":"code","file":"socle/","title":"Socle commun de la série (copie de Rolgim/rolgim.github.io)","source":"https://github.com/Rolgim/rolgim.github.io","page":"https://github.com/Rolgim/rolgim.github.io","license":"Apache-2.0 (code du même auteur)","license_url":"https://github.com/Rolgim/rolgim.github.io","credit":"Rolgim","fetched":null,"transform":"copié tel quel (socle/sync.js)","status":"ok"},{"kind":"code","file":"three.js r128 (cdnjs)","title":"rendu 3D dans le navigateur","source":"https://github.com/mrdoob/three.js/blob/r128/LICENSE","page":"https://github.com/mrdoob/three.js/blob/r128/LICENSE","license":"MIT","license_url":"https://github.com/mrdoob/three.js/blob/r128/LICENSE","credit":null,"fetched":null,"transform":"servi aux visiteurs tel quel","status":"ok"},{"kind":"code","file":"GLTFLoader.js (three@0.128.0, jsDelivr)","title":"lecture des maquettes glTF","source":"https://github.com/mrdoob/three.js/blob/r128/LICENSE","page":"https://github.com/mrdoob/three.js/blob/r128/LICENSE","license":"MIT","license_url":"https://github.com/mrdoob/three.js/blob/r128/LICENSE","credit":null,"fetched":null,"transform":"servi aux visiteurs tel quel","status":"ok"},{"kind":"code","file":"satellite.js 5.0.0 (jsDelivr)","title":"calcul de la position (SGP4) dans le navigateur","source":"https://github.com/shashwatak/satellite-js/blob/develop/LICENSE","page":"https://github.com/shashwatak/satellite-js/blob/develop/LICENSE","license":"MIT","license_url":"https://github.com/shashwatak/satellite-js/blob/develop/LICENSE","credit":null,"fetched":null,"transform":"servi aux visiteurs tel quel","status":"ok"},{"kind":"code","file":"@gltf-transform/core, extensions, functions 4.5.1","title":"préparation des maquettes","source":"https://github.com/donmccurdy/glTF-Transform/blob/main/LICENSE.md","page":"https://github.com/donmccurdy/glTF-Transform/blob/main/LICENSE.md","license":"MIT","license_url":"https://github.com/donmccurdy/glTF-Transform/blob/main/LICENSE.md","credit":null,"fetched":null,"transform":"outil de préparation, pas distribué avec le site","status":"ok"},{"kind":"code","file":"meshoptimizer","title":"simplification des maquettes","source":"https://github.com/zeux/meshoptimizer/blob/master/LICENSE.md","page":"https://github.com/zeux/meshoptimizer/blob/master/LICENSE.md","license":"MIT","license_url":"https://github.com/zeux/meshoptimizer/blob/master/LICENSE.md","credit":null,"fetched":null,"transform":"outil de préparation, pas distribué avec le site","status":"ok"},{"kind":"code","file":"sharp","title":"réduction des textures","source":"https://github.com/lovell/sharp/blob/main/LICENSE","page":"https://github.com/lovell/sharp/blob/main/LICENSE","license":"Apache-2.0","license_url":"https://github.com/lovell/sharp/blob/main/LICENSE","credit":null,"fetched":null,"transform":"outil de préparation, pas distribué avec le site","status":"ok"},{"kind":"code","file":"Playwright","title":"tests et captures (tools/smoke.js, tools/a11y.js)","source":"https://github.com/microsoft/playwright/blob/main/LICENSE","page":"https://github.com/microsoft/playwright/blob/main/LICENSE","license":"Apache-2.0","license_url":"https://github.com/microsoft/playwright/blob/main/LICENSE","credit":null,"fetched":null,"transform":"outil de test, pas distribué avec le site","status":"ok"},{"kind":"code","file":"axe-core","title":"audit d'accessibilité (tools/a11y.js)","source":"https://github.com/dequelabs/axe-core/blob/develop/LICENSE","page":"https://github.com/dequelabs/axe-core/blob/develop/LICENSE","license":"MPL-2.0","license_url":"https://github.com/dequelabs/axe-core/blob/develop/LICENSE","credit":null,"fetched":null,"transform":"outil de test, pas distribué avec le site","status":"ok"}]},"tex-earth":{"src":"commons","body":"earth","title":"Whole world - land and oceans 12000.jpg","href":"https://upload.wikimedia.org/wikipedia/commons/8/8f/Whole_world_-_land_and_oceans_12000.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original","page":"https://commons.wikimedia.org/wiki/File:Whole_world_-_land_and_oceans_12000.jpg","credit":"NASA/Goddard Space Flight Center","license":"Public domain","description":"Satellite composition of the whole Earth's surface.","size":[2048,1024],"fetched":"2026-11-25","license_fr":"Domaine public (données et images de la NASA, non protégées par le droit d'auteur)","license_en":"Public domain (NASA data and images, not copyrighted)","license_url":"https://commons.wikimedia.org/wiki/File:Whole_world_-_land_and_oceans_12000.jpg","credit_line":"NASA/Goddard Space Flight Center","status":"ok"},"tle":{"source":"CelesTrak, éléments GP au format TLE (gp.php?CATNR=…&FORMAT=TLE ; au-delà du n° 99999, FORMAT=JSON remis en TLE avec un numéro Alpha-5)","page":"https://celestrak.org/NORAD/elements/","fetched":"2026-11-30T11:44Z","sats":{}}};
+/* =================================================================
+   REGISTRE DES VÉHICULES HABITÉS — une entrée par véhicule ; tout le site part de ce tableau.
+   Textes en deux langues dans le registre même : L('français', 'English').
+   Champs :
+     id, name, short, year, group     identité ; group : su (URSS puis Russie), us (États-Unis), int (international), cn (Chine)
+     kind                             'capsule', 'orbiter' (navette) ou 'station'
+     agency, desc                     texte
+     first, firstRef, last, lastRef   période de service (AAAA-MM-JJ) : premier et dernier vol habité ; stations : lancement du premier module et rentrée ; last absent : en service
+     crew                             équipage nominal (nombre) ; dims : { len, d, mass, vol } en m, m, t, m³ (v, ref, approx)
+     launchers                        lanceurs utilisés (texte : les noms présents sur le site Lanceurs deviennent des liens)
+     file, bytes, unit                maquette (models/<id>.glb, préparée par tools/models/prep.mjs) ; unit : mètres par unité
+     model                            { src, license, u, note } : provenance et licence de la maquette
+     view, sun                        cadrage et éclairage de la vue 3D
+     norad                            n° NORAD : position du jour calculée à partir des éléments orbitaux de CelesTrak (data/tle.json)
+     parts                            [{ key, name, desc, facts:[[texte, ref]], date, dateRef }] ; date : arrivée de l'élément (stations)
+     sections                         [{ title, rows:[[libellé, valeur, ref]] }]
+     crews                            [{ f:vol, d:date, n:'noms (agence)', ref }] : noms, agences et dates seulement, pas de photo
+     checked, refs                    date de vérification ; sources { clé:{ t, p, u } }
+   Les longueurs de coupe des maquettes et les échelles sont approchées (voir model.note).
+================================================================= */
+function L(fr, en){ return OBS_LANG === 'en' ? en : fr; }
+function WP(page, title){ return { t:title || page.replace(/_/g, ' '), p:L('Wikipédia (en)', 'Wikipedia (en)'), u:'https://en.wikipedia.org/wiki/' + page }; }
+var NASA3D = function(name, path){ return { src:'« ' + name + ' », NASA 3D Resources', license:L('libre de droits (NASA)', 'no copyright (NASA)'), u:'https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/' + path }; };
+var MISSIONS = [
+  /* ---------------- URSS / Russie ---------------- */
+  {
+    id:'vostok', name:'Vostok', short:'Vostok', year:'1961', group:'su', kind:'capsule',
+    agency:L('OKB-1 (Sergueï Korolev), URSS', 'OKB-1 (Sergei Korolev), USSR'),
+    first:'1961-04-12', firstRef:'wp', last:'1963-06-16', lastRef:'wp', crew:1,
+    dims:{ len:{ v:4.55, ref:'wp' }, d:{ v:2.43, ref:'wp' }, mass:{ v:4.73, ref:'wp' } },
+    launchers:L('Vostok-K, depuis Baïkonour', 'Vostok-K, from Baikonur'),
+    file:'models/vostok.glb', bytes:2834224, unit:0.08,
+    model:{ src:'« Vostok 2 », Lamantin (Sketchfab)', license:'CC BY 4.0', u:'https://sketchfab.com/3d-models/vostok-2-accabfa5ed454b1aa30add7620b22c71',
+      note:L('Maquette redressée et coupée en deux modules d\'après la hauteur de chaque face, puis allégée pour ce site. Échelle approchée : longueur totale de 4,55 m.', 'Model set upright and cut into two modules from the height of each face, then lightened for this site. Approximate scale: total length 4.55 m.') },
+    view:{ az:0.7, el:0.15, dist:2.2 }, sun:[0.6, 0.5, 0.6],
+    desc:L('Le premier vaisseau habité : une sphère qui ramène le cosmonaute, posée sur un module d\'équipement. Youri Gagarine y fait le premier vol dans l\'espace le 12 avril 1961, un tour de la Terre. Six vols habités jusqu\'en 1963, dont celui de Valentina Terechkova, première femme dans l\'espace. Le cosmonaute s\'éjectait avant l\'atterrissage et descendait sous son propre parachute.',
+      'The first crewed spacecraft: a sphere that brings the cosmonaut home, set on an equipment module. Yuri Gagarin made the first spaceflight in it on 12 April 1961, one orbit of the Earth. Six crewed flights until 1963, including Valentina Tereshkova\'s, the first woman in space. The cosmonaut ejected before landing and came down under his or her own parachute.'),
+    checked:'2026-11-30',
+    refs:{ wp:WP('Vostok_(spacecraft)') },
+    parts:[
+      { key:'sa', name:L('Module de descente (sphère)', 'Descent module (sphere)'), desc:L('Sphère qui loge le cosmonaute, son siège éjectable et les vivres, et qui seule revient sur Terre.', 'Sphere holding the cosmonaut, the ejection seat and supplies; the only part that returns to Earth.'),
+        facts:[[L('Diamètre : 2,3 m', 'Diameter: 2.3 m'), 'wp'], [L('Masse : 2 460 kg', 'Mass: 2,460 kg'), 'wp']] },
+      { key:'pa', name:L('Module d\'équipement', 'Equipment module'), desc:L('Batteries, réservoirs d\'oxygène et d\'azote (la couronne de sphères), et le moteur de freinage qui fait quitter l\'orbite.', 'Batteries, oxygen and nitrogen tanks (the ring of spheres), and the retro engine that brings the craft out of orbit.'),
+        facts:[[L('Masse : 2 270 kg', 'Mass: 2,270 kg'), 'wp'], [L('Moteur de freinage S5.4 : 15,83 kN', 'S5.4 retro engine: 15.83 kN'), 'wp']] }
+    ],
+    sections:[
+      { title:L('Vaisseau', 'Spacecraft'), rows:[ [L('Équipage', 'Crew'), '1', 'wp'], [L('Longueur', 'Length'), L('4,55 m', '4.55 m'), 'wp'], [L('Diamètre', 'Diameter'), L('2,43 m', '2.43 m'), 'wp'], [L('Masse', 'Mass'), L('4 730 kg', '4,730 kg'), 'wp'], [L('Autonomie', 'Endurance'), L('10 jours de vivres', '10 days of supplies'), 'wp'] ]},
+      { title:L('Carrière', 'Career'), rows:[ [L('Vols habités', 'Crewed flights'), L('6, du 12 avril 1961 au 16 juin 1963', '6, from 12 April 1961 to 16 June 1963'), 'wp'], [L('Lanceur', 'Launcher'), L('Vostok-K, depuis Baïkonour', 'Vostok-K, from Baikonur'), 'wp'] ]}
+    ],
+    crews:[]
+  },
+  {
+    id:'soyuz', name:L('Soyouz', 'Soyuz'), short:L('Soyouz', 'Soyuz'), year:'1967', group:'su', kind:'capsule',
+    agency:L('OKB-1 puis RKK Energia ; URSS puis Russie', 'OKB-1 then RKK Energia; USSR then Russia'),
+    first:'1967-04-23', firstRef:'wp', crew:3,
+    dims:{ len:{ v:7.48, ref:'wp' }, d:{ v:2.72, ref:'wp' }, mass:{ v:7.08, ref:'wp' }, vol:{ v:8.5, ref:'wp', approx:true } },
+    launchers:L('Soyouz (dont Soyouz-FG et Soyouz-2.1a), depuis Baïkonour', 'Soyuz (including Soyuz-FG and Soyuz-2.1a), from Baikonur'),
+    file:'models/soyuz.glb', bytes:315012, unit:0.0366,
+    model:{ src:'« Apollo-Soyuz Test Project », uperesito (Sketchfab)', license:'CC BY 4.0', u:'https://sketchfab.com/3d-models/apollo-soyuz-test-project-50f7ea48da2a4de98257a6476ca657dc',
+      note:L('Soyouz 19 (version 7K-TM de 1975), extrait de la maquette Apollo-Soyouz, coupé en trois modules d\'après la hauteur de chaque face et retourné. Les Soyouz MS d\'aujourd\'hui ont la même architecture. Échelle approchée.', 'Soyuz 19 (1975 7K-TM version), taken from the Apollo-Soyuz model, cut into three modules from the height of each face and turned over. Today\'s Soyuz MS have the same layout. Approximate scale.') },
+    view:{ az:0.6, el:0.15, dist:2.2 }, sun:[0.6, 0.5, 0.6],
+    desc:L('Le vaisseau le plus utilisé de l\'histoire : plus de 140 vols habités depuis 1967. Trois modules : un module orbital où l\'équipage vit en orbite, une capsule qui seule revient sur Terre, et un module de service avec le moteur et les panneaux solaires. Depuis 2011 et la fin de la navette jusqu\'en 2020, c\'était le seul moyen d\'aller à la Station spatiale internationale.',
+      'The most flown spacecraft in history: more than 140 crewed flights since 1967. Three modules: an orbital module where the crew lives in orbit, a capsule that alone returns to Earth, and a service module with the engine and solar panels. From the end of the Shuttle in 2011 until 2020, it was the only way to reach the International Space Station.'),
+    checked:'2026-11-30',
+    refs:{ wp:WP('Soyuz_(spacecraft)'), ms:WP('Soyuz_MS') },
+    parts:[
+      { key:'om', name:L('Module orbital', 'Orbital module'), desc:L('Sphère avant, avec le système d\'amarrage : l\'équipage y vit et y travaille en orbite. Elle est larguée avant la rentrée.', 'Forward sphere, with the docking system: the crew lives and works in it in orbit. It is jettisoned before re-entry.'),
+        facts:[[L('Volume habitable : 5 m³ (Soyouz MS)', 'Habitable volume: 5 m³ (Soyuz MS)'), 'wp'], [L('Masse : 1 350 kg', 'Mass: 1,350 kg'), 'wp']] },
+      { key:'dm', name:L('Capsule de descente', 'Descent module'), desc:L('Où les trois cosmonautes sont assis au décollage et au retour ; un bouclier thermique, des parachutes et des rétrofusées freinent l\'atterrissage, sur la terre ferme.', 'Where the three cosmonauts sit at launch and return; a heat shield, parachutes and retro rockets slow the landing, on solid ground.'),
+        facts:[[L('Volume habitable : 3,5 m³', 'Habitable volume: 3.5 m³'), 'wp'], [L('Masse : 2 950 kg', 'Mass: 2,950 kg'), 'wp']] },
+      { key:'sm', name:L('Module de service', 'Service module'), desc:L('Moteur principal, réservoirs, panneaux solaires et radiateurs ; brûle dans l\'atmosphère après la séparation.', 'Main engine, tanks, solar panels and radiators; burns up in the atmosphere after separation.'),
+        facts:[[L('Masse : 2 900 kg, dont 800 kg d\'ergols', 'Mass: 2,900 kg, including 800 kg of propellant'), 'wp']] }
+    ],
+    sections:[
+      { title:L('Vaisseau (Soyouz MS)', 'Spacecraft (Soyuz MS)'), rows:[ [L('Équipage', 'Crew'), '3', 'wp'], [L('Longueur', 'Length'), L('7,48 m', '7.48 m'), 'wp'], [L('Diamètre', 'Diameter'), L('2,72 m', '2.72 m'), 'wp'], [L('Envergure des panneaux', 'Solar panel span'), L('10,7 m', '10.7 m'), 'wp'], [L('Masse', 'Mass'), L('7 080 kg', '7,080 kg'), 'wp'] ]},
+      { title:L('Carrière', 'Career'), rows:[ [L('Premier vol habité', 'First crewed flight'), L('Soyouz 1, 23 avril 1967', 'Soyuz 1, 23 April 1967'), 'wp'], [L('Version actuelle', 'Current version'), L('Soyouz MS, depuis le 7 juillet 2016', 'Soyuz MS, since 7 July 2016'), 'ms'], [L('Dernier lancement relevé', 'Latest launch noted'), L('Soyouz MS-29, 14 juillet 2026', 'Soyuz MS-29, 14 July 2026'), 'wp'], [L('Lanceurs', 'Launchers'), L('Soyouz-FG (2016-2019), puis Soyouz-2.1a', 'Soyuz-FG (2016-2019), then Soyuz-2.1a'), 'ms'] ]}
+    ],
+    crews:[]
+  },
+  {
+    id:'mir', name:'Mir', short:'Mir', year:'1986', group:'su', kind:'station',
+    agency:L('URSS puis Russie', 'USSR then Russia'),
+    first:'1986-02-19', firstRef:'wp', last:'2001-03-23', lastRef:'wp', crew:3,
+    dims:{ len:{ v:31, ref:'wp' }, d:{ v:27.5, ref:'wp' }, mass:{ v:129.7, ref:'wp' }, vol:{ v:350, ref:'wp' } },
+    launchers:L('Proton-K pour les modules ; Soyouz et navette spatiale pour les équipages', 'Proton-K for the modules; Soyuz and Space Shuttle for the crews'),
+    file:'models/mir.glb', bytes:87032, unit:0.0185,
+    model:Object.assign(NASA3D('Mir', 'Mir'), { note:L('Maquette d\'un seul tenant : les modules n\'y sont pas séparés. Échelle approchée : 31 m d\'envergure.', 'Single-piece model: the modules are not separate. Approximate scale: 31 m across.') }),
+    view:{ az:0.6, el:0.35, dist:2.1 }, sun:[0.6, 0.5, 0.6],
+    desc:L('Première station assemblée module par module en orbite, de 1986 à 1996. Occupée pendant 4 592 jours, elle a accueilli 105 visiteurs de 12 pays, dont des astronautes américains arrivés par la navette. Elle est rentrée dans l\'atmosphère au-dessus du Pacifique le 23 mars 2001.',
+      'The first station assembled module by module in orbit, from 1986 to 1996. Occupied for 4,592 days, it hosted 105 visitors from 12 countries, including American astronauts who came by Shuttle. It re-entered the atmosphere over the Pacific on 23 March 2001.'),
+    checked:'2026-11-30',
+    refs:{ wp:WP('Mir') },
+    parts:[
+      { key:'mir', name:L('Station complète (1996)', 'Complete station (1996)'), desc:L('Module de base (1986), Kvant-1 (1987), Kvant-2 (1989), Kristall (1990), Spektr (1995), module d\'amarrage (1995, par la navette) et Priroda (1996).', 'Core module (1986), Kvant-1 (1987), Kvant-2 (1989), Kristall (1990), Spektr (1995), Docking Module (1995, by Shuttle) and Priroda (1996).'),
+        facts:[[L('Module de base lancé le 19 février 1986 (TU)', 'Core module launched on 19 February 1986 (UTC)'), 'wp'], [L('Priroda, dernier module, lancé le 26 avril 1996', 'Priroda, the last module, launched on 26 April 1996'), 'wp']] }
+    ],
+    sections:[
+      { title:L('Station', 'Station'), rows:[ [L('Équipage', 'Crew'), '3', 'wp'], [L('Dimensions', 'Dimensions'), '19 × 31 × 27,5 m', 'wp'], [L('Masse', 'Mass'), L('129 700 kg', '129,700 kg'), 'wp'], [L('Volume pressurisé', 'Pressurised volume'), '350 m³', 'wp'], [L('Orbite', 'Orbit'), L('354 à 374 km, inclinaison 51,6°', '354 to 374 km, inclination 51.6°'), 'wp'] ]},
+      { title:L('Carrière', 'Career'), rows:[ [L('Occupation', 'Occupied'), L('4 592 jours', '4,592 days'), 'wp'], [L('Visiteurs', 'Visitors'), L('105, de 12 pays', '105, from 12 countries'), 'wp'], [L('Rentrée', 'Re-entry'), L('23 mars 2001', '23 March 2001'), 'wp'] ]},
+      { title:L('Modules', 'Modules'), rows:[ [L('Module de base', 'Core module'), L('19 février 1986', '19 February 1986'), 'wp'], ['Kvant-1', L('31 mars 1987', '31 March 1987'), 'wp'], ['Kvant-2', L('26 novembre 1989', '26 November 1989'), 'wp'], ['Kristall', L('31 mai 1990', '31 May 1990'), 'wp'], ['Spektr', L('20 mai 1995', '20 May 1995'), 'wp'], [L('Module d\'amarrage', 'Docking Module'), L('15 novembre 1995 (STS-74)', '15 November 1995 (STS-74)'), 'wp'], ['Priroda', L('26 avril 1996', '26 April 1996'), 'wp'] ]}
+    ],
+    crews:[]
+  },
+  /* ---------------- États-Unis ---------------- */
+  {
+    id:'mercury', name:'Mercury', short:'Mercury', year:'1961', group:'us', kind:'capsule',
+    agency:L('NASA ; construit par McDonnell', 'NASA; built by McDonnell'),
+    first:'1961-05-05', firstRef:'wp', last:'1963-05-15', lastRef:'wp', crew:1,
+    dims:{ len:{ v:3.3, ref:'wp' }, d:{ v:1.8, ref:'wp' }, mass:{ v:1.4, ref:'wp', approx:true }, vol:{ v:2.8, ref:'wp' } },
+    launchers:L('Mercury-Redstone (vols suborbitaux) et Atlas LV-3B (vols orbitaux)', 'Mercury-Redstone (suborbital flights) and Atlas LV-3B (orbital flights)'),
+    file:'models/mercury.glb', bytes:444492, unit:0.316,
+    model:Object.assign(NASA3D('Atlas 6 (Friendship 7)', 'Atlas%206%20(Friendship%207)'), { note:L('Capsule Friendship 7 de John Glenn, sans la tour de sauvetage ; le bloc de rétrofusées est séparé d\'après la hauteur de chaque face. Allégée pour ce site. Échelle : 1,8 m de diamètre.', 'John Glenn\'s Friendship 7 capsule, without the escape tower; the retro pack is separated from the height of each face. Lightened for this site. Scale: 1.8 m diameter.') }),
+    view:{ az:0.6, el:0.2, dist:2.2 }, sun:[0.6, 0.5, 0.6],
+    desc:L('La première capsule américaine, pour un astronaute. Deux vols suborbitaux en 1961, puis quatre vols en orbite, dont celui de John Glenn, premier Américain en orbite le 20 février 1962. Le dernier vol, en mai 1963, a duré plus d\'une journée.',
+      'The first American capsule, for one astronaut. Two suborbital flights in 1961, then four orbital flights, including John Glenn\'s, the first American in orbit on 20 February 1962. The last flight, in May 1963, lasted more than a day.'),
+    checked:'2026-11-30',
+    refs:{ wp:WP('Project_Mercury') },
+    parts:[
+      { key:'capsule', name:L('Capsule', 'Capsule'), desc:L('Cabine conique où l\'astronaute est allongé sur un siège moulé ; le bouclier thermique est à la base, les parachutes dans le cylindre du haut. Les petits moteurs d\'orientation brûlent du peroxyde d\'hydrogène.', 'Conical cabin where the astronaut lies on a moulded couch; the heat shield is at the base, the parachutes in the top cylinder. The small attitude thrusters burn hydrogen peroxide.'),
+        facts:[[L('Volume habitable : 2,8 m³', 'Habitable volume: 2.8 m³'), 'wp'], [L('Longueur : 3,3 m ; 7,9 m avec la tour de sauvetage', 'Length: 3.3 m; 7.9 m with the escape tower'), 'wp']] },
+      { key:'retro', name:L('Bloc de rétrofusées', 'Retro pack'), desc:L('Trois petites fusées à poudre sanglées sur le bouclier : elles freinent la capsule pour quitter l\'orbite, puis le bloc est largué.', 'Three small solid rockets strapped over the heat shield: they slow the capsule to leave orbit, then the pack is jettisoned.'),
+        facts:[[L('3 rétrofusées', '3 retro rockets'), 'wp']] }
+    ],
+    sections:[
+      { title:L('Vaisseau', 'Spacecraft'), rows:[ [L('Équipage', 'Crew'), '1', 'wp'], [L('Longueur', 'Length'), L('3,3 m (7,9 m avec la tour)', '3.3 m (7.9 m with the tower)'), 'wp'], [L('Diamètre', 'Diameter'), L('1,8 m', '1.8 m'), 'wp'], [L('Masse', 'Mass'), L('jusqu\'à 1 400 kg (Faith 7)', 'up to 1,400 kg (Faith 7)'), 'wp'] ]},
+      { title:L('Carrière', 'Career'), rows:[ [L('Vols habités', 'Crewed flights'), L('6, du 5 mai 1961 au 15 mai 1963', '6, from 5 May 1961 to 15 May 1963'), 'wp'], [L('Lanceurs', 'Launchers'), L('Mercury-Redstone et Atlas LV-3B', 'Mercury-Redstone and Atlas LV-3B'), 'wp'] ]}
+    ],
+    crews:[]
+  },
+  {
+    id:'gemini', name:'Gemini', short:'Gemini', year:'1965', group:'us', kind:'capsule',
+    agency:L('NASA ; construit par McDonnell', 'NASA; built by McDonnell'),
+    first:'1965-03-23', firstRef:'wp', last:'1966-11-11', lastRef:'wp', crew:2,
+    dims:{ len:{ v:5.61, ref:'wp' }, d:{ v:3.0, ref:'wp' }, mass:{ v:3.79, ref:'wp' } },
+    launchers:L('Titan II GLV, depuis Cap Canaveral (LC-19)', 'Titan II GLV, from Cape Canaveral (LC-19)'),
+    file:'models/gemini.glb', bytes:2757336, unit:0.42,
+    model:Object.assign(NASA3D('Gemini', 'Gemini'), { note:L('Capsule et adaptateur séparés d\'après la hauteur de chaque face ; échelle : 3 m de diamètre.', 'Capsule and adapter separated from the height of each face; scale: 3 m diameter.') }),
+    view:{ az:0.6, el:0.2, dist:2.2 }, sun:[0.6, 0.5, 0.6],
+    desc:L('Le vaisseau à deux places qui a préparé Apollo : premiers rendez-vous et amarrages en orbite, premières sorties américaines dans l\'espace, et des vols de près de deux semaines. Dix vols habités en vingt mois, en 1965 et 1966.',
+      'The two-seat spacecraft that paved the way for Apollo: first rendezvous and dockings in orbit, first American spacewalks, and flights of nearly two weeks. Ten crewed flights in twenty months, in 1965 and 1966.'),
+    checked:'2026-11-30',
+    refs:{ wp:WP('Project_Gemini') },
+    parts:[
+      { key:'rm', name:L('Capsule de rentrée', 'Reentry module'), desc:L('Les deux astronautes côte à côte, chacun sous sa trappe et sur un siège éjectable ; le bouclier est à la base.', 'The two astronauts side by side, each under a hatch and on an ejection seat; the heat shield is at the base.'), facts:[] },
+      { key:'adapter', name:L('Adaptateur (rétrofusées et équipements)', 'Adapter (retro and equipment)'), desc:L('Le cône blanc, largué avant la rentrée : quatre rétrofusées à poudre, les 16 moteurs de manœuvre OAMS, les réservoirs et, à partir de Gemini 5, des piles à combustible.', 'The white cone, jettisoned before re-entry: four solid retro rockets, the 16 OAMS manoeuvring thrusters, the tanks and, from Gemini 5 on, fuel cells.'),
+        facts:[[L('16 moteurs de manœuvre (OAMS)', '16 manoeuvring thrusters (OAMS)'), 'wp'], [L('4 rétrofusées à poudre', '4 solid retro rockets'), 'wp']] }
+    ],
+    sections:[
+      { title:L('Vaisseau', 'Spacecraft'), rows:[ [L('Équipage', 'Crew'), '2', 'wp'], [L('Longueur', 'Length'), L('5,61 m', '5.61 m'), 'wp'], [L('Diamètre', 'Diameter'), L('3,0 m', '3.0 m'), 'wp'], [L('Masse', 'Mass'), L('3 220 à 3 790 kg', '3,220 to 3,790 kg'), 'wp'] ]},
+      { title:L('Carrière', 'Career'), rows:[ [L('Vols habités', 'Crewed flights'), L('10, de Gemini 3 (23 mars 1965) à Gemini 12 (11 novembre 1966)', '10, from Gemini 3 (23 March 1965) to Gemini 12 (11 November 1966)'), 'wp'], [L('Plus long vol', 'Longest flight'), L('Gemini 7, près de 14 jours', 'Gemini 7, nearly 14 days'), 'wp'] ]}
+    ],
+    crews:[]
+  },
+  {
+    id:'apollo', name:'Apollo', short:'Apollo', year:'1968', group:'us', kind:'capsule',
+    agency:L('NASA ; vaisseau North American, module lunaire Grumman', 'NASA; spacecraft by North American, lunar module by Grumman'),
+    first:'1968-10-11', firstRef:'csm', last:'1975-07-15', lastRef:'csm', crew:3,
+    dims:{ len:{ v:11.0, ref:'csm' }, d:{ v:3.9, ref:'csm' }, mass:{ v:28.8, ref:'csm' }, vol:{ v:5.9, ref:'csm' } },
+    launchers:L('Saturn V pour la Lune, Saturn IB en orbite terrestre', 'Saturn V to the Moon, Saturn IB in Earth orbit'),
+    file:'models/apollo.glb', bytes:857700, unit:0.0347,
+    model:{ src:L('« Apollo-Soyuz Test Project », uperesito (Sketchfab) ; « Apollo Lunar Module », NASA 3D Resources', '“Apollo-Soyuz Test Project”, uperesito (Sketchfab); “Apollo Lunar Module”, NASA 3D Resources'), license:L('CC BY 4.0 ; module lunaire libre de droits (NASA)', 'CC BY 4.0; lunar module no copyright (NASA)'), u:'https://sketchfab.com/3d-models/apollo-soyuz-test-project-50f7ea48da2a4de98257a6476ca657dc',
+      note:L('Vaisseau d\'Apollo-Soyouz (1975) et module lunaire de NASA 3D Resources, posés côte à côte à la même échelle (en vol, ils sont amarrés nez à nez). Modules séparés d\'après la hauteur de chaque face. Échelle approchée.', 'Apollo-Soyuz (1975) spacecraft and the NASA 3D Resources lunar module, placed side by side at the same scale (in flight they are docked nose to nose). Modules separated from the height of each face. Approximate scale.') },
+    view:{ az:0.5, el:0.2, dist:2.1 }, sun:[0.6, 0.5, 0.6],
+    desc:L('Le vaisseau des missions lunaires : un module de commande pour trois astronautes et son module de service, et un module lunaire pour en poser deux sur la Lune. Six alunissages réussis de 1969 à 1972 ; Apollo 13 a dû faire demi-tour. Le dernier vol, Apollo-Soyouz en 1975, s\'est amarré à un vaisseau soviétique.',
+      'The spacecraft of the lunar missions: a command module for three astronauts and its service module, and a lunar module to land two of them on the Moon. Six successful landings from 1969 to 1972; Apollo 13 had to turn back. The last flight, Apollo-Soyuz in 1975, docked with a Soviet spacecraft.'),
+    checked:'2026-11-30',
+    refs:{ csm:WP('Apollo_command_and_service_module'), lm:WP('Apollo_Lunar_Module') },
+    parts:[
+      { key:'cm', name:L('Module de commande', 'Command module'), desc:L('La capsule conique des trois astronautes, la seule partie qui revient sur Terre.', 'The conical capsule of the three astronauts, the only part that returns to Earth.'),
+        facts:[[L('Diamètre 3,91 m, hauteur 3,48 m', 'Diameter 3.91 m, height 3.48 m'), 'csm'], [L('Masse : 5 560 kg', 'Mass: 5,560 kg'), 'csm'], [L('Volume habitable : 5,9 m³', 'Habitable volume: 5.9 m³'), 'csm']] },
+      { key:'sm', name:L('Module de service', 'Service module'), desc:L('Cylindre avec le moteur SPS (mise en orbite lunaire et retour), l\'oxygène et trois piles à combustible.', 'Cylinder with the SPS engine (lunar orbit insertion and return), oxygen and three fuel cells.'),
+        facts:[[L('Moteur SPS : 91,19 kN', 'SPS engine: 91.19 kN'), 'csm'], [L('Longueur : 7,49 m avec la tuyère', 'Length: 7.49 m with the nozzle'), 'csm']] },
+      { key:'ascent', name:L('Module lunaire : étage de remontée', 'Lunar module: ascent stage'), desc:L('Cabine des deux astronautes sur la Lune ; son moteur les ramène en orbite lunaire, jusqu\'au module de commande.', 'Cabin of the two astronauts on the Moon; its engine takes them back to lunar orbit, to the command module.'),
+        facts:[[L('Moteur de remontée : 16 kN', 'Ascent engine: 16 kN'), 'lm'], [L('Masse au départ : 4 700 kg', 'Mass at lift-off: 4,700 kg'), 'lm']] },
+      { key:'descent', name:L('Module lunaire : étage de descente', 'Lunar module: descent stage'), desc:L('Le moteur réglable et les quatre pieds qui posent le module sur la Lune ; il sert ensuite de rampe de lancement et reste sur place.', 'The throttleable engine and the four legs that set the module on the Moon; it then serves as a launch pad and stays there.'),
+        facts:[[L('Moteur de descente : 45,04 kN, réglable de 10 à 60 %', 'Descent engine: 45.04 kN, throttleable from 10 to 60%'), 'lm'], [L('Masse avec ergols : 10 334 kg', 'Mass with propellant: 10,334 kg'), 'lm']] }
+    ],
+    sections:[
+      { title:L('Vaisseau (modules de commande et de service)', 'Spacecraft (command and service modules)'), rows:[ [L('Équipage', 'Crew'), '3', 'csm'], [L('Longueur', 'Length'), L('11,0 m', '11.0 m'), 'csm'], [L('Diamètre', 'Diameter'), L('3,9 m', '3.9 m'), 'csm'], [L('Masse (missions lunaires)', 'Mass (lunar missions)'), L('28 800 kg', '28,800 kg'), 'csm'], [L('Autonomie', 'Endurance'), L('14 jours', '14 days'), 'csm'] ]},
+      { title:L('Module lunaire', 'Lunar module'), rows:[ [L('Équipage', 'Crew'), '2', 'lm'], [L('Hauteur', 'Height'), L('7,04 m', '7.04 m'), 'lm'], [L('Largeur, pieds déployés', 'Width, legs deployed'), L('9,4 m', '9.4 m'), 'lm'], [L('Masse', 'Mass'), L('15 200 kg (16 400 kg pour les missions longues)', '15,200 kg (16,400 kg for the extended missions)'), 'lm'], [L('Alunissages', 'Landings'), L('6, de 1969 à 1972', '6, from 1969 to 1972'), 'lm'] ]},
+      { title:L('Carrière', 'Career'), rows:[ [L('Vols habités', 'Crewed flights'), L('15, d\'Apollo 7 (11 octobre 1968) à Apollo-Soyouz (15 juillet 1975)', '15, from Apollo 7 (11 October 1968) to Apollo-Soyuz (15 July 1975)'), 'csm'] ]}
+    ],
+    crews:[]
+  },
+  {
+    id:'shuttle', name:L('Navette spatiale (orbiteur)', 'Space Shuttle (orbiter)'), short:L('Navette', 'Shuttle'), year:'1981', group:'us', kind:'orbiter',
+    agency:L('NASA ; orbiteurs construits par Rockwell', 'NASA; orbiters built by Rockwell'),
+    first:'1981-04-12', firstRef:'wp', last:'2011-07-08', lastRef:'wp', crew:7,
+    dims:{ len:{ v:37.24, ref:'wp' }, d:{ v:23.79, ref:'wp' }, mass:{ v:110, ref:'wp' } },
+    launchers:L('Navette spatiale (l\'orbiteur est l\'étage habité du lanceur)', 'Space Shuttle (the orbiter is the crewed stage of the launcher)'),
+    file:'models/shuttle.glb', bytes:2218240, unit:1.264,
+    model:Object.assign(NASA3D('Space Shuttle (A)', 'Space%20Shuttle%20(A)'), { note:L('Orbiteur seul, tiré de la maquette du site Lanceurs (réservoir externe et propulseurs retirés). Couleurs approchées ; échelle approchée, prise sur la longueur du réservoir externe (47 m).', 'Orbiter alone, taken from the Launchers site\'s model (external tank and boosters removed). Approximate colours; approximate scale, taken from the external tank length (47 m).') }),
+    view:{ az:0.6, el:0.25, dist:2.0 }, sun:[0.6, 0.5, 0.6],
+    desc:L('Un avion spatial réutilisable : il décollait comme une fusée et se posait sur une piste. Cinq orbiteurs ont fait 135 missions de 1981 à 2011, pour mettre en orbite des satellites et le télescope Hubble, et pour assembler la Station spatiale internationale. Deux ont été perdus avec leurs équipages : Challenger en 1986 et Columbia en 2003.',
+      'A reusable spaceplane: it took off like a rocket and landed on a runway. Five orbiters flew 135 missions from 1981 to 2011, to launch satellites and the Hubble telescope, and to assemble the International Space Station. Two were lost with their crews: Challenger in 1986 and Columbia in 2003.'),
+    checked:'2026-11-30',
+    refs:{ wp:WP('Space_Shuttle_orbiter') },
+    parts:[
+      { key:'orbiter', name:L('Orbiteur', 'Orbiter'), desc:L('Cabine à deux niveaux pour l\'équipage, grande soute de 18,3 m, ailes delta couvertes de tuiles thermiques, trois moteurs principaux alimentés par le réservoir externe pendant la montée.', 'Two-deck crew cabin, 18.3 m payload bay, delta wings covered in heat-shield tiles, three main engines fed by the external tank during ascent.'),
+        facts:[[L('Soute : 18,3 × 4,6 m', 'Payload bay: 18.3 × 4.6 m'), 'wp'], [L('3 moteurs RS-25 : 1 860 kN chacun', '3 RS-25 engines: 1,860 kN each'), 'wp'], [L('2 moteurs de manœuvre OMS : 26,7 kN chacun', '2 OMS manoeuvring engines: 26.7 kN each'), 'wp']] }
+    ],
+    sections:[
+      { title:L('Orbiteur', 'Orbiter'), rows:[ [L('Équipage', 'Crew'), L('2 pilotes et jusqu\'à 6 autres personnes', '2 pilots and up to 6 others'), 'wp'], [L('Longueur', 'Length'), L('37,24 m', '37.24 m'), 'wp'], [L('Envergure', 'Wingspan'), L('23,79 m', '23.79 m'), 'wp'], [L('Masse au décollage', 'Lift-off mass'), L('110 000 kg', '110,000 kg'), 'wp'], [L('Charge en orbite basse', 'Payload to low orbit'), L('24 310 kg', '24,310 kg'), 'wp'] ]},
+      { title:L('Carrière', 'Career'), rows:[ [L('Missions', 'Missions'), L('135, du 12 avril 1981 (STS-1) au 8 juillet 2011 (STS-135)', '135, from 12 April 1981 (STS-1) to 8 July 2011 (STS-135)'), 'wp'], ['Columbia', L('28 missions ; perdue le 1er février 2003', '28 missions; lost on 1 February 2003'), 'wp'], ['Challenger', L('10 missions ; perdue le 28 janvier 1986', '10 missions; lost on 28 January 1986'), 'wp'], ['Discovery', L('39 missions', '39 missions'), 'wp'], ['Atlantis', L('33 missions', '33 missions'), 'wp'], ['Endeavour', L('25 missions', '25 missions'), 'wp'] ]}
+    ],
+    crews:[]
+  },
+  {
+    id:'dragon', name:'Crew Dragon', short:'Crew Dragon', year:'2020', group:'us', kind:'capsule',
+    agency:L('SpaceX ; vols pour la NASA et vols privés', 'SpaceX; flights for NASA and private flights'),
+    first:'2020-05-30', firstRef:'wp', crew:4,
+    dims:{ len:{ v:8.1, ref:'wp' }, d:{ v:4.0, ref:'wp' }, mass:{ v:12.5, ref:'wp' } },
+    launchers:L('Falcon 9, depuis la Floride', 'Falcon 9, from Florida'),
+    file:'models/dragon.glb', bytes:2330516, unit:10,
+    model:{ src:'« Dragon 2 », KUBAHA (Sketchfab)', license:'CC BY 4.0', u:'https://sketchfab.com/3d-models/dragon-2-1b125e30a2cb442288580290536fbe5d',
+      note:L('Capsule et coffre séparés d\'après la hauteur de chaque face ; échelle : 8,1 m avec le coffre.', 'Capsule and trunk separated from the height of each face; scale: 8.1 m with the trunk.') },
+    view:{ az:0.6, el:0.2, dist:2.2 }, sun:[0.6, 0.5, 0.6],
+    desc:L('La capsule de SpaceX, premier vaisseau privé à emmener des astronautes en orbite, le 30 mai 2020 (Demo-2). Elle assure depuis la relève des équipages de la Station spatiale internationale pour la NASA, et des vols privés. Elle revient en mer sous quatre parachutes et resservira.',
+      'SpaceX\'s capsule, the first private spacecraft to carry astronauts to orbit, on 30 May 2020 (Demo-2). Since then it rotates crews to the International Space Station for NASA, and flies private missions. It splashes down under four parachutes and is reused.'),
+    checked:'2026-11-30',
+    refs:{ wp:WP('SpaceX_Dragon_2') },
+    parts:[
+      { key:'capsule', name:L('Capsule', 'Capsule'), desc:L('Cabine pressurisée, avec le système d\'amarrage sous le nez articulé et huit moteurs SuperDraco dans la paroi pour s\'éloigner du lanceur en cas de problème.', 'Pressurised cabin, with the docking system under the hinged nose cone and eight SuperDraco engines in the wall to pull away from the launcher in an emergency.'),
+        facts:[[L('8 moteurs SuperDraco : 71 kN chacun', '8 SuperDraco engines: 71 kN each'), 'wp'], [L('16 moteurs Draco : 400 N chacun', '16 Draco thrusters: 400 N each'), 'wp']] },
+      { key:'trunk', name:L('Coffre', 'Trunk'), desc:L('Partie non pressurisée, avec les panneaux solaires sur sa paroi et les ailerons ; larguée avant la rentrée.', 'Unpressurised section, with solar cells on its wall and fins; jettisoned before re-entry.'), facts:[] }
+    ],
+    sections:[
+      { title:L('Vaisseau', 'Spacecraft'), rows:[ [L('Équipage', 'Crew'), L('4 (7 au plus)', '4 (7 at most)'), 'wp'], [L('Hauteur', 'Height'), L('4,5 m ; 8,1 m avec le coffre', '4.5 m; 8.1 m with the trunk'), 'wp'], [L('Diamètre', 'Diameter'), L('4 m', '4 m'), 'wp'], [L('Masse au lancement', 'Launch mass'), L('12 500 kg', '12,500 kg'), 'wp'] ]},
+      { title:L('Carrière', 'Career'), rows:[ [L('Premier vol habité', 'First crewed flight'), L('Demo-2, 30 mai 2020', 'Demo-2, 30 May 2020'), 'wp'], [L('Lanceur', 'Launcher'), 'Falcon 9 Block 5', 'wp'] ]}
+    ],
+    crews:[]
+  },
+  {
+    id:'starliner', name:'Starliner', short:'Starliner', year:'2024', group:'us', kind:'capsule',
+    agency:L('Boeing, pour la NASA', 'Boeing, for NASA'),
+    first:'2024-06-05', firstRef:'wp', crew:4,
+    dims:{ len:{ v:5.03, ref:'wp' }, d:{ v:4.56, ref:'wp' } },
+    launchers:L('Atlas V N22, depuis la Floride', 'Atlas V N22, from Florida'),
+    file:'models/starliner.glb', bytes:1449300, unit:4.49,
+    model:{ src:'« CST-100 Starliner Capsule », agreene (Sketchfab)', license:'CC BY 4.0', u:'https://sketchfab.com/3d-models/cst-100-starliner-capsule-98fa744560df458891f673a55a7f00af',
+      note:L('Capsule et module de service séparés d\'après la hauteur de chaque face, allégée pour ce site ; échelle : 5,03 m de haut.', 'Capsule and service module separated from the height of each face, lightened for this site; scale: 5.03 m tall.') },
+    view:{ az:0.6, el:0.2, dist:2.2 }, sun:[0.6, 0.5, 0.6],
+    desc:L('La capsule de Boeing, deuxième vaisseau commercial de la NASA. Son premier vol habité, en juin 2024, a connu des fuites d\'hélium et des pannes de moteurs : les deux astronautes sont rentrés à bord d\'un Crew Dragon, et la capsule est revenue vide le 7 septembre 2024.',
+      'Boeing\'s capsule, NASA\'s second commercial spacecraft. Its first crewed flight, in June 2024, suffered helium leaks and thruster failures: the two astronauts came home aboard a Crew Dragon, and the capsule returned empty on 7 September 2024.'),
+    checked:'2026-11-30',
+    refs:{ wp:WP('Boeing_Starliner') },
+    parts:[
+      { key:'cm', name:L('Capsule', 'Crew module'), desc:L('Cabine de l\'équipage ; elle revient sur la terre ferme, freinée par des parachutes et des coussins gonflables.', 'Crew cabin; it lands on solid ground, slowed by parachutes and airbags.'), facts:[[L('12 moteurs d\'orientation : 440 N chacun', '12 attitude thrusters: 440 N each'), 'wp']] },
+      { key:'sm', name:L('Module de service', 'Service module'), desc:L('Moteurs de manœuvre et de sauvetage, réservoirs, panneaux solaires sur le dessous ; largué avant la rentrée.', 'Manoeuvring and abort engines, tanks, solar cells underneath; jettisoned before re-entry.'),
+        facts:[[L('4 moteurs de sauvetage RS-88 : 180 kN chacun', '4 RS-88 abort engines: 180 kN each'), 'wp'], [L('20 moteurs OMAC : 6,7 kN chacun', '20 OMAC thrusters: 6.7 kN each'), 'wp']] }
+    ],
+    sections:[
+      { title:L('Vaisseau', 'Spacecraft'), rows:[ [L('Équipage', 'Crew'), L('4 pour la NASA (7 au plus)', '4 for NASA (7 at most)'), 'wp'], [L('Hauteur', 'Height'), L('5,03 m', '5.03 m'), 'wp'], [L('Diamètre', 'Diameter'), L('4,56 m', '4.56 m'), 'wp'] ]},
+      { title:L('Carrière', 'Career'), rows:[ [L('Premier vol habité', 'First crewed flight'), L('Crew Flight Test, 5 juin 2024', 'Crew Flight Test, 5 June 2024'), 'wp'], [L('Retour de la capsule', 'Capsule return'), L('sans équipage, 7 septembre 2024', 'uncrewed, 7 September 2024'), 'wp'] ]}
+    ],
+    crews:[]
+  },
+  {
+    id:'orion', name:'Orion', short:'Orion', year:'2026', group:'us', kind:'capsule',
+    agency:L('NASA ; capsule Lockheed Martin, module de service européen (ESA, Airbus)', 'NASA; capsule by Lockheed Martin, European service module (ESA, Airbus)'),
+    first:'2026-04-01', firstRef:'a2', crew:4,
+    dims:{ len:{ v:3.3, ref:'wp' }, d:{ v:5.03, ref:'wp' }, mass:{ v:26.52, ref:'wp' } },
+    launchers:L('SLS, depuis le Centre spatial Kennedy', 'SLS, from the Kennedy Space Center'),
+    file:'models/orion.glb', bytes:2090964, unit:2.3,
+    model:{ src:'« Orion », ojahawden (Sketchfab)', license:'CC BY 4.0', u:'https://sketchfab.com/3d-models/orion-02d9e8a78ba64fbd9aa77d190fd1d5c9',
+      note:L('Capsule et module de service séparés d\'après la hauteur de chaque face ; échelle approchée : 5,03 m de diamètre de capsule.', 'Capsule and service module separated from the height of each face; approximate scale: 5.03 m capsule diameter.') },
+    view:{ az:0.6, el:0.25, dist:2.2 }, sun:[0.6, 0.5, 0.6],
+    desc:L('Le vaisseau du programme Artemis, pour quatre astronautes au-delà de l\'orbite terrestre. Après un vol d\'essai en 2014 et le tour de la Lune sans équipage d\'Artemis I, il a emmené quatre astronautes autour de la Lune avec Artemis II, du 1er au 11 avril 2026. Son module de service est fourni par l\'Europe.',
+      'The spacecraft of the Artemis programme, for four astronauts beyond Earth orbit. After a test flight in 2014 and Artemis I\'s uncrewed trip around the Moon, it carried four astronauts around the Moon on Artemis II, from 1 to 11 April 2026. Its service module is supplied by Europe.'),
+    checked:'2026-11-30',
+    refs:{ wp:WP('Orion_(spacecraft)'), a2:WP('Artemis_II') },
+    parts:[
+      { key:'cm', name:L('Capsule (module d\'équipage)', 'Crew module'), desc:L('La capsule des quatre astronautes, protégée par le plus grand bouclier thermique jamais construit ; elle revient en mer.', 'The capsule of the four astronauts, protected by the largest heat shield ever built; it splashes down.'),
+        facts:[[L('Masse : 10 400 kg', 'Mass: 10,400 kg'), 'wp']] },
+      { key:'esm', name:L('Module de service européen', 'European Service Module'), desc:L('Moteur principal, réservoirs, eau et oxygène de l\'équipage, et les quatre ailes de panneaux solaires ; fourni par l\'ESA, construit par Airbus.', 'Main engine, tanks, the crew\'s water and oxygen, and the four solar array wings; supplied by ESA, built by Airbus.'), facts:[] }
+    ],
+    sections:[
+      { title:L('Vaisseau', 'Spacecraft'), rows:[ [L('Équipage', 'Crew'), '4', 'wp'], [L('Capsule', 'Capsule'), L('3,3 m de haut, 5,03 m de diamètre', '3.3 m tall, 5.03 m diameter'), 'wp'], [L('Masse avec le module de service', 'Mass with the service module'), L('26 520 kg', '26,520 kg'), 'wp'], [L('Masse avec la tour de sauvetage', 'Mass with the launch abort system'), L('33 446 kg', '33,446 kg'), 'wp'] ]},
+      { title:L('Carrière', 'Career'), rows:[ [L('Premier vol (sans équipage)', 'First flight (uncrewed)'), L('EFT-1, 5 décembre 2014', 'EFT-1, 5 December 2014'), 'wp'], [L('Premier vol habité', 'First crewed flight'), L('Artemis II, 1er avril 2026', 'Artemis II, 1 April 2026'), 'a2'] ]}
+    ],
+    crews:[]
+  },
+  /* ---------------- International ---------------- */
+  {
+    id:'iss', name:L('Station spatiale internationale', 'International Space Station'), short:'ISS', year:'1998', group:'int', kind:'station',
+    agency:L('NASA, Roscosmos, ESA, JAXA, ASC', 'NASA, Roscosmos, ESA, JAXA, CSA'),
+    first:'1998-11-20', firstRef:'as', crew:7,
+    dims:{ len:{ v:109, ref:'wp' }, d:{ v:73, ref:'wp' }, mass:{ v:419.7, ref:'wp', approx:true }, vol:{ v:1005, ref:'wp' } },
+    launchers:L('Proton-K et Proton-M, navette spatiale, Soyouz ; aujourd\'hui Falcon 9 et Soyouz-2.1a pour les équipages', 'Proton-K and Proton-M, Space Shuttle, Soyuz; today Falcon 9 and Soyuz-2.1a for the crews'),
+    norad:[25544],
+    file:'models/iss.glb', bytes:4044856, unit:10.8,
+    model:Object.assign(NASA3D('International Space Station (ISS)', 'International%20Space%20Station%20(ISS)'), { note:L('Maquette IGOAL de la NASA (état de 2023 environ), regroupée en 45 éléments datés ; petits détails (rampes, connecteurs, charges utiles externes) retirés et formes simplifiées pour ce site. Les panneaux solaires d\'origine sont rattachés à leur segment de poutre. Échelle approchée : 109 m de large.', 'NASA IGOAL model (around 2023 configuration), grouped into 45 dated elements; small details (handrails, connectors, external payloads) removed and shapes simplified for this site. The original solar arrays belong to their truss segment. Approximate scale: 109 m across.') }),
+    view:{ az:0.6, el:0.45, dist:1.6 }, sun:[0.6, 0.5, 0.6],
+    desc:L('Le plus grand objet jamais assemblé dans l\'espace, par cinq agences, depuis le lancement de Zarya le 20 novembre 1998. Elle est habitée sans interruption depuis le 2 novembre 2000. Le curseur des années montre son assemblage, élément par élément. Son exploitation est prévue jusqu\'à fin 2030, puis un véhicule américain la fera rentrer dans l\'atmosphère.',
+      'The largest object ever assembled in space, by five agencies, since the launch of Zarya on 20 November 1998. It has been continuously inhabited since 2 November 2000. The year slider shows its assembly, element by element. It is planned to operate until the end of 2030; an American vehicle will then bring it down into the atmosphere.'),
+    checked:'2026-11-30',
+    refs:{ wp:WP('International_Space_Station'), as:WP('Assembly_of_the_International_Space_Station'), its:WP('Integrated_Truss_Structure'), pma:WP('Pressurized_Mating_Adapter'), kibo:WP('Kibo_(ISS_module)'), cup:WP('Cupola_(ISS_module)'), elc:WP('ExPRESS_Logistics_Carrier'), esp:WP('External_Stowage_Platform'), mss:WP('Mobile_Servicing_System'),
+      ct:{ t:L('Éléments orbitaux GP de l\'ISS (n° NORAD 25544)', 'GP orbital elements of the ISS (NORAD no. 25544)'), p:'CelesTrak', u:'https://celestrak.org/NORAD/elements/gp.php?CATNR=25544&FORMAT=TLE' } },
+    parts:[],   /* remplis plus bas (ISS_PARTS) */
+    sections:[
+      { title:L('Station', 'Station'), rows:[ [L('Équipage', 'Crew'), L('7 en général', 'usually 7'), 'wp'], [L('Dimensions', 'Dimensions'), L('109 × 73 m ; poutre de 94 m', '109 × 73 m; 94 m truss'), 'wp'], [L('Masse', 'Mass'), L('≈ 419 725 kg', '≈ 419,725 kg'), 'wp'], [L('Volume pressurisé', 'Pressurised volume'), '1 005 m³', 'wp'], [L('Orbite', 'Orbit'), L('413 à 422 km, inclinaison 51,64°', '413 to 422 km, inclination 51.64°'), 'wp'] ]},
+      { title:L('Carrière', 'Career'), rows:[ [L('Premier élément', 'First element'), L('Zarya, 20 novembre 1998', 'Zarya, 20 November 1998'), 'as'], [L('Occupée depuis', 'Inhabited since'), L('2 novembre 2000', '2 November 2000'), 'wp'], [L('Fin prévue', 'Planned end'), L('fin 2030, puis rentrée guidée', 'end of 2030, then guided re-entry'), 'wp'] ]}
+    ],
+    crews:[]
+  },
+  /* ---------------- Chine ---------------- */
+  {
+    id:'tiangong', name:L('Station spatiale chinoise Tiangong', 'Tiangong space station'), short:'Tiangong', year:'2021', group:'cn', kind:'station',
+    agency:L('CMSA (Agence chinoise des vols habités)', 'CMSA (China Manned Space Agency)'),
+    first:'2021-04-29', firstRef:'wp', crew:3,
+    dims:{ len:{ v:16.6, ref:'wp' }, d:{ v:4.2, ref:'wp' }, mass:{ v:100, ref:'wp', approx:true }, vol:{ v:340, ref:'wp' } },
+    launchers:L('Longue Marche 5B pour les modules, Longue Marche 2F pour les équipages', 'Long March 5B for the modules, Long March 2F for the crews'),
+    norad:[48274],
+    file:'models/tiangong.glb', bytes:709984, unit:0.00097,
+    model:{ src:'« Tianhe », BGBS (Sketchfab)', license:'CC BY 4.0', u:'https://sketchfab.com/3d-models/tianhe-a1ee21cce5174f4e9349bfaa4e164a05',
+      note:L('Le module central Tianhe seul, panneaux solaires repliés : les modules Wentian et Mengtian (2022) manquent, faute de maquette libre. Échelle : 16,6 m de long.', 'The Tianhe core module alone, solar panels folded: the Wentian and Mengtian modules (2022) are missing, for lack of a free model. Scale: 16.6 m long.') },
+    view:{ az:0.6, el:0.3, dist:2.0 }, sun:[0.6, 0.5, 0.6],
+    desc:L('La station chinoise, assemblée en 2021 et 2022 à partir de trois modules lancés par Longue Marche 5B. Habitée en permanence depuis 2022 par des équipages de trois taïkonautes, relevés tous les six mois par les vaisseaux Shenzhou.',
+      'China\'s station, assembled in 2021 and 2022 from three modules launched by Long March 5B. Permanently inhabited since 2022 by crews of three taikonauts, rotated every six months by Shenzhou spacecraft.'),
+    checked:'2026-11-30',
+    refs:{ wp:WP('Tiangong_space_station'),
+      ct:{ t:L('Éléments orbitaux GP de Tianhe (n° NORAD 48274)', 'GP orbital elements of Tianhe (NORAD no. 48274)'), p:'CelesTrak', u:'https://celestrak.org/NORAD/elements/gp.php?CATNR=48274&FORMAT=TLE' } },
+    parts:[
+      { key:'tianhe', name:L('Module central Tianhe', 'Tianhe core module'), desc:L('Le premier module et le cœur de la station : postes de vie et de commande, et cinq ports d\'amarrage.', 'The first module and the heart of the station: living and control quarters, and five docking ports.'),
+        facts:[[L('16,6 m de long, 4,2 m de diamètre', '16.6 m long, 4.2 m diameter'), 'wp'], [L('Masse : 22 500 kg', 'Mass: 22,500 kg'), 'wp']], date:'2021-04-29', dateRef:'wp' }
+    ],
+    sections:[
+      { title:L('Station', 'Station'), rows:[ [L('Équipage', 'Crew'), '3', 'wp'], [L('Masse', 'Mass'), L('≈ 100 000 kg', '≈ 100,000 kg'), 'wp'], [L('Volume pressurisé', 'Pressurised volume'), L('340 m³ (122 m³ habitables)', '340 m³ (122 m³ habitable)'), 'wp'], [L('Orbite', 'Orbit'), L('386 à 392 km, inclinaison 41,47°', '386 to 392 km, inclination 41.47°'), 'wp'] ]},
+      { title:L('Modules', 'Modules'), rows:[ ['Tianhe', L('29 avril 2021 ; 16,6 m, 22 500 kg', '29 April 2021; 16.6 m, 22,500 kg'), 'wp'], ['Wentian', L('24 juillet 2022 ; 17,9 m, 23 200 kg (pas dans la maquette)', '24 July 2022; 17.9 m, 23,200 kg (not in the model)'), 'wp'], ['Mengtian', L('31 octobre 2022 ; 17,9 m, ≈ 23 000 kg (pas dans la maquette)', '31 October 2022; 17.9 m, ≈ 23,000 kg (not in the model)'), 'wp'] ]}
+    ],
+    crews:[]
+  }
+];
+
+/* ---------- ISS : 45 éléments de la maquette, avec leur date de lancement ----------
+   [clé, nom, date (AAAA-MM-JJ), source, description courte] ; « ≈ » dans la description quand la date est approchée. */
+var ISS_PARTS = [
+  ['zarya', 'Zarya (FGB)', '1998-11-20', 'as', L('Premier module, russe, financé par la NASA : propulsion et énergie des débuts.', 'First module, Russian-built and NASA-funded: early propulsion and power.')],
+  ['unity', L('Unity (nœud 1)', 'Unity (Node 1)'), '1998-12-04', 'as', L('Premier nœud américain, qui relie les segments russe et américain.', 'First American node, linking the Russian and US segments.')],
+  ['pma1', 'PMA-1', '1998-12-04', 'pma', L('Adaptateur entre Unity et Zarya.', 'Adapter between Unity and Zarya.')],
+  ['pma2', 'PMA-2', '1998-12-04', 'pma', L('Adaptateur d\'amarrage à l\'avant de la station.', 'Docking adapter at the front of the station.')],
+  ['zvezda', L('Zvezda (module de service)', 'Zvezda (service module)'), '2000-07-12', 'as', L('Cœur du segment russe : postes de vie, moteurs et commande.', 'Heart of the Russian segment: living quarters, engines and control.')],
+  ['z1', L('Poutre Z1', 'Z1 truss'), '2000-10-11', 'its', L('Premier élément de poutre, au-dessus d\'Unity.', 'First truss element, above Unity.')],
+  ['pma3', 'PMA-3', '2000-10-11', 'pma', L('Troisième adaptateur d\'amarrage.', 'Third docking adapter.')],
+  ['p6', L('Poutre P6 et ses panneaux', 'P6 truss and its arrays'), '2000-11-30', 'its', L('Premiers grands panneaux solaires américains, posés d\'abord sur Z1, puis déplacés au bout de la poutre en 2007 (la maquette les montre à leur place finale).', 'First large US solar arrays, first mounted on Z1, then moved to the end of the truss in 2007 (the model shows them in their final position).')],
+  ['destiny', L('Destiny (laboratoire américain)', 'Destiny (US laboratory)'), '2001-02-07', 'as', L('Laboratoire principal de la NASA.', 'NASA\'s main laboratory.')],
+  ['esp1', 'ESP-1', '2001-03-08', 'esp', L('Plateforme de rangement externe, installée le 13 mars 2001 (≈ date de lancement de STS-102).', 'External stowage platform, installed on 13 March 2001 (≈ STS-102 launch date).')],
+  ['canadarm2', 'Canadarm2', '2001-04-19', 'mss', L('Bras robotique canadien de 17 m.', 'Canadian 17 m robotic arm.')],
+  ['quest', L('Quest (sas)', 'Quest (airlock)'), '2001-07-12', 'as', L('Sas des sorties dans l\'espace en scaphandre américain.', 'Airlock for spacewalks in US suits.')],
+  ['s0', L('Poutre S0', 'S0 truss'), '2002-04-08', 'its', L('Segment central de la poutre, posé sur Destiny.', 'Central truss segment, on top of Destiny.')],
+  ['mbs', L('Base mobile (MBS)', 'Mobile Base System'), '2002-06-05', 'mss', L('Chariot qui promène Canadarm2 le long de la poutre (≈ : juin 2002, STS-111).', 'Cart that carries Canadarm2 along the truss (≈: June 2002, STS-111).')],
+  ['s1', L('Poutre S1', 'S1 truss'), '2002-10-07', 'its', L('Segment tribord, avec ses radiateurs.', 'Starboard segment, with its radiators.')],
+  ['p1', L('Poutre P1', 'P1 truss'), '2002-11-23', 'its', L('Segment bâbord, avec ses radiateurs.', 'Port segment, with its radiators.')],
+  ['esp2', 'ESP-2', '2005-07-26', 'esp', L('Deuxième plateforme de rangement (STS-114).', 'Second stowage platform (STS-114).')],
+  ['p34', L('Poutres P3/P4 et panneaux', 'P3/P4 truss and arrays'), '2006-09-09', 'its', L('Joint tournant bâbord et deux ailes de panneaux.', 'Port rotary joint and two array wings.')],
+  ['p5', L('Poutre P5', 'P5 truss'), '2006-12-09', 'its', L('Entretoise entre P4 et P6.', 'Spacer between P4 and P6.')],
+  ['s34', L('Poutres S3/S4 et panneaux', 'S3/S4 truss and arrays'), '2007-06-08', 'its', L('Joint tournant tribord et deux ailes de panneaux.', 'Starboard rotary joint and two array wings.')],
+  ['s5', L('Poutre S5', 'S5 truss'), '2007-08-08', 'its', L('Entretoise entre S4 et S6.', 'Spacer between S4 and S6.')],
+  ['esp3', 'ESP-3', '2007-08-08', 'esp', L('Troisième plateforme de rangement, installée le 14 août 2007 (≈ date de lancement de STS-118).', 'Third stowage platform, installed on 14 August 2007 (≈ STS-118 launch date).')],
+  ['harmony', L('Harmony (nœud 2)', 'Harmony (Node 2)'), '2007-10-23', 'as', L('Nœud qui relie les laboratoires européen et japonais.', 'Node linking the European and Japanese laboratories.')],
+  ['columbus', L('Columbus (laboratoire européen)', 'Columbus (European laboratory)'), '2008-02-07', 'as', L('Laboratoire de l\'ESA.', 'ESA\'s laboratory.')],
+  ['jemps', L('Kibō : module logistique', 'Kibō: logistics module'), '2008-03-11', 'kibo', L('Petit module de rangement posé sur le laboratoire japonais.', 'Small storage module on top of the Japanese laboratory.')],
+  ['dextre', 'Dextre', '2008-03-11', 'mss', L('Robot canadien à deux bras, pour les petits travaux.', 'Canadian two-armed robot, for fine work.')],
+  ['jempm', L('Kibō : laboratoire', 'Kibō: laboratory'), '2008-05-31', 'as', L('Le plus grand module pressurisé, japonais, avec son petit bras.', 'The largest pressurised module, Japanese, with its small arm.')],
+  ['s6', L('Poutre S6 et panneaux', 'S6 truss and arrays'), '2009-03-15', 'its', L('Dernière paire de panneaux d\'origine.', 'Last pair of original arrays.')],
+  ['jemef', L('Kibō : plateforme externe', 'Kibō: exposed facility'), '2009-07-15', 'as', L('Terrasse pour les expériences exposées au vide.', 'Porch for experiments exposed to vacuum.')],
+  ['poisk', L('Poisk (MRM-2)', 'Poisk (MRM-2)'), '2009-11-10', 'as', L('Petit module russe d\'amarrage et de sortie.', 'Small Russian docking and airlock module.')],
+  ['elc12', 'ELC-1, ELC-2', '2009-11-16', 'elc', L('Plateformes de pièces de rechange sur la poutre.', 'Spare-parts carriers on the truss.')],
+  ['tranquility', L('Tranquility (nœud 3)', 'Tranquility (Node 3)'), '2010-02-08', 'as', L('Nœud des systèmes de vie (eau, air, toilettes).', 'Node of the life-support systems (water, air, toilet).')],
+  ['cupola', L('Coupole', 'Cupola'), '2010-02-08', 'cup', L('Sept hublots tournés vers la Terre, construits en Europe.', 'Seven windows facing the Earth, built in Europe.')],
+  ['rassvet', L('Rassvet (MRM-1)', 'Rassvet (MRM-1)'), '2010-05-14', 'as', L('Module russe d\'amarrage et de rangement.', 'Russian docking and storage module.')],
+  ['elc4', 'ELC-4', '2011-02-24', 'elc', L('Plateforme de pièces de rechange.', 'Spare-parts carrier.')],
+  ['pmm', L('Leonardo (PMM)', 'Leonardo (PMM)'), '2011-02-24', 'as', L('Module de rangement, ancien module cargo de la navette.', 'Storage module, a former Shuttle cargo module.')],
+  ['elc3', 'ELC-3', '2011-05-16', 'elc', L('Plateforme de pièces de rechange.', 'Spare-parts carrier.')],
+  ['ams', 'AMS-02', '2011-05-16', 'as', L('Spectromètre qui cherche l\'antimatière et la matière noire dans les rayons cosmiques.', 'Spectrometer looking for antimatter and dark matter in cosmic rays.')],
+  ['beam', 'BEAM', '2016-04-08', 'as', L('Module gonflable expérimental.', 'Experimental inflatable module.')],
+  ['ida2', 'IDA-2', '2016-07-18', 'pma', L('Adaptateur d\'amarrage international, posé sur PMA-2 (≈ : SpX-9, juillet 2016).', 'International docking adapter, on PMA-2 (≈: SpX-9, July 2016).')],
+  ['ida3', 'IDA-3', '2019-07-25', 'pma', L('Deuxième adaptateur international, sur PMA-3 (≈ : SpX-18, juillet 2019).', 'Second international adapter, on PMA-3 (≈: SpX-18, July 2019).')],
+  ['bishop', L('Bishop (sas commercial)', 'Bishop (commercial airlock)'), '2020-12-06', 'as', L('Sas privé pour sortir de petits satellites et des expériences.', 'Private airlock to put out small satellites and experiments.')],
+  ['irosa', L('Panneaux iROSA', 'iROSA arrays'), '2021-06-03', 'wp', L('Panneaux enroulables ajoutés devant les anciens, de 2021 à 2023 (≈ : date du premier lot).', 'Roll-out arrays added in front of the old ones, from 2021 to 2023 (≈: date of the first batch).')],
+  ['nauka', L('Nauka (MLM)', 'Nauka (MLM)'), '2021-07-21', 'as', L('Laboratoire russe polyvalent.', 'Russian multipurpose laboratory.')],
+  ['prichal', L('Prichal (nœud russe)', 'Prichal (Russian node)'), '2021-11-24', 'as', L('Nœud sphérique à six ports, sous Nauka.', 'Spherical node with six ports, below Nauka.')]
+];
+MISSIONS.filter(function(m){ return m.id === 'iss'; })[0].parts = ISS_PARTS.map(function(p){
+  return { key:p[0], name:p[1], desc:p[4], date:p[2], dateRef:p[3], facts:[[L('Lancement : ', 'Launch: ') + p[2], p[3]]] };
+});
+
+/* ---------- équipages : noms, agences et dates seulement (vol, date du lancement, noms, source) ----------
+   Seuls les équipages que la source cite nommément sont listés ; les autres vols ne sont que comptés dans la fiche. */
+var URSS = L('URSS', 'USSR');
+var CREWS = {
+  vostok:[ ['Vostok 1', '1961-04-12', 'Youri Gagarine (' + URSS + ')', 'wp'], ['Vostok 6', '1963-06-16', 'Valentina Terechkova (' + URSS + ')', 'wp'] ],
+  soyuz:[ [L('Soyouz 1', 'Soyuz 1'), '1967-04-23', L('Vladimir Komarov (URSS), mort au retour : le parachute ne s\'est pas ouvert', 'Vladimir Komarov (USSR), killed on return: the parachute failed to open'), 'wp'] ],
+  mir:[ [L('Premier équipage, arrivé par Soyouz T-15 (date de l\'amarrage)', 'First crew, arrived by Soyuz T-15 (docking date)'), '1986-03-15', L('Leonid Kizim, Vladimir Soloviov (URSS)', 'Leonid Kizim, Vladimir Solovyov (USSR)'), 'wp'] ],
+  mercury:[ ['Freedom 7', '1961-05-05', 'Alan Shepard (NASA)', 'wp'], ['Liberty Bell 7', '1961-07-21', 'Virgil Grissom (NASA)', 'wp'], ['Friendship 7', '1962-02-20', 'John Glenn (NASA)', 'wp'],
+    ['Aurora 7', '1962-05-24', 'Scott Carpenter (NASA)', 'wp'], ['Sigma 7', '1962-10-03', 'Walter Schirra (NASA)', 'wp'], ['Faith 7', '1963-05-15', 'Gordon Cooper (NASA)', 'wp'] ],
+  gemini:[ ['Gemini 3', '1965-03-23', 'Virgil Grissom, John Young'], ['Gemini 4', '1965-06-03', 'James McDivitt, Edward White'], ['Gemini 5', '1965-08-21', 'Gordon Cooper, Charles Conrad'],
+    ['Gemini 7', '1965-12-04', 'Frank Borman, James Lovell'], ['Gemini 6A', '1965-12-15', 'Walter Schirra, Thomas Stafford'], ['Gemini 8', '1966-03-16', 'Neil Armstrong, David Scott'],
+    ['Gemini 9A', '1966-06-03', 'Thomas Stafford, Eugene Cernan'], ['Gemini 10', '1966-07-18', 'John Young, Michael Collins'], ['Gemini 11', '1966-09-12', 'Charles Conrad, Richard Gordon'],
+    ['Gemini 12', '1966-11-11', 'James Lovell, Edwin Aldrin'] ].map(function(c){ return [c[0], c[1], c[2] + ' (NASA)', 'wp']; }),
+  apollo:[ ['Apollo 1', '1967-01-27', L('Virgil Grissom, Edward White, Roger Chaffee (NASA), morts dans l\'incendie de la cabine pendant une répétition au sol', 'Virgil Grissom, Edward White, Roger Chaffee (NASA), killed in a cabin fire during a ground rehearsal'), 'csm'],
+    ['Apollo 11', '1969-07-16', L('Neil Armstrong (commandant), Michael Collins (pilote du module de commande), Buzz Aldrin (pilote du module lunaire), NASA', 'Neil Armstrong (commander), Michael Collins (command module pilot), Buzz Aldrin (lunar module pilot), NASA'), 'a11'] ],
+  shuttle:[ ['STS-51-L (Challenger)', '1986-01-28', L('sept astronautes, tous tués peu après le décollage', 'seven astronauts, all killed shortly after lift-off'), 'wp'] ],
+  dragon:[ ['Demo-2', '2020-05-30', 'Robert Behnken, Douglas Hurley (NASA)', 'wp'] ],
+  starliner:[ ['Crew Flight Test', '2024-06-05', L('Barry Wilmore (commandant), Sunita Williams (pilote), NASA', 'Barry Wilmore (commander), Sunita Williams (pilot), NASA'), 'wp'] ],
+  orion:[ ['Artemis II', '2026-04-01', L('Reid Wiseman (commandant), Victor Glover (pilote), Christina Koch (NASA), Jeremy Hansen (ASC)', 'Reid Wiseman (commander), Victor Glover (pilot), Christina Koch (NASA), Jeremy Hansen (CSA)'), 'a2'] ],
+  iss:[ [L('Expédition 1', 'Expedition 1'), '2000-11-02', L('premier équipage résident (date d\'arrivée)', 'first resident crew (arrival date)'), 'wp'] ],
+  tiangong:[ ['Shenzhou 12', '2021-06-17', L('Nie Haisheng (commandant), Liu Boming, Tang Hongbo (CMSA)', 'Nie Haisheng (commander), Liu Boming, Tang Hongbo (CMSA)'), 'wp'] ]
+};
+MISSIONS.forEach(function(m){ m.crews = (CREWS[m.id] || []).map(function(c){ return { f:c[0], d:c[1], n:c[2], ref:c[3] }; }); });
+MISSIONS.filter(function(m){ return m.id === 'apollo'; })[0].refs.a11 = WP('Apollo_11');
+var EN_MISSIONS = {};
+
+/* =================================================================
+   VOLS RACONTÉS ÉTAPE PAR ÉTAPE — Apollo 11 et Artemis II.
+   Chaque étape : t (date et heure TU, ISO ; approx:true si l'heure est approchée), title, text, ref, et pos : position de l'étape
+   sur le schéma Terre-Lune (0 à 1 le long du tracé). Le tracé n'est PAS une trajectoire calculée : c'est un schéma de principe,
+   ni les distances ni les formes ne sont à l'échelle (signalé sous la figure).
+================================================================= */
+var FLIGHTS = [
+  {
+    id:'apollo11', name:'Apollo 11', vehicle:'apollo', path:'lunar',
+    lead:L('Le premier alunissage habité, du 16 au 24 juillet 1969 : Neil Armstrong et Buzz Aldrin se posent dans la mer de la Tranquillité pendant que Michael Collins reste en orbite lunaire.',
+      'The first crewed Moon landing, from 16 to 24 July 1969: Neil Armstrong and Buzz Aldrin land in the Sea of Tranquility while Michael Collins stays in lunar orbit.'),
+    facts:[ [L('Lanceur', 'Launcher'), L('Saturn V (SA-506), aire 39A du Centre spatial Kennedy', 'Saturn V (SA-506), Kennedy Space Center pad 39A'), 'a11'],
+      [L('Vaisseaux', 'Spacecraft'), L('module de commande Columbia (CSM-107), module lunaire Eagle (LM-5)', 'command module Columbia (CSM-107), lunar module Eagle (LM-5)'), 'a11'],
+      [L('Équipage', 'Crew'), L('Neil Armstrong (commandant), Michael Collins (pilote du module de commande), Buzz Aldrin (pilote du module lunaire), NASA', 'Neil Armstrong (commander), Michael Collins (command module pilot), Buzz Aldrin (lunar module pilot), NASA'), 'a11'],
+      [L('Durée', 'Duration'), L('8 j 3 h 18 min 35 s', '8 d 3 h 18 min 35 s'), 'a11'],
+      [L('Échantillons rapportés', 'Samples returned'), L('21,55 kg', '21.55 kg'), 'a11'] ],
+    refs:{ a11:WP('Apollo_11') },
+    steps:[
+      { t:'1969-07-16T13:32:00Z', pos:0.00, title:L('Décollage', 'Launch'), text:L('Saturn V quitte le Centre spatial Kennedy. Moins de 12 minutes plus tard, le vaisseau est en orbite autour de la Terre.', 'The Saturn V leaves the Kennedy Space Center. Less than 12 minutes later, the spacecraft is in Earth orbit.'), ref:'a11' },
+      { t:'1969-07-16T16:16:00Z', approx:true, pos:0.10, title:L('Injection vers la Lune', 'Translunar injection'), text:L('Le troisième étage se rallume et lance le vaisseau vers la Lune ; l\'équipage extrait ensuite le module lunaire de son logement.', 'The third stage reignites and sends the spacecraft towards the Moon; the crew then pulls the lunar module out of its housing.'), ref:'a11' },
+      { t:'1969-07-19T17:21:50Z', pos:0.45, title:L('Mise en orbite lunaire', 'Lunar orbit insertion'), text:L('Derrière la Lune, le moteur du module de service freine le vaisseau, qui se place en orbite autour d\'elle.', 'Behind the Moon, the service module engine slows the spacecraft, which enters orbit around it.'), ref:'a11' },
+      { t:'1969-07-20T20:17:40Z', pos:0.55, title:L('Alunissage', 'Landing'), text:L('Eagle se pose sur la base de la Tranquillité (0°40′27″ N, 23°28′23″ E). La sortie sur la Lune durera 2 h 31 min 40 s.', 'Eagle lands at Tranquility Base (0°40′27″ N, 23°28′23″ E). The moonwalk will last 2 h 31 min 40 s.'), ref:'a11' },
+      { t:'1969-07-21T17:54:00Z', pos:0.62, title:L('Départ de la Lune', 'Lunar lift-off'), text:L('L\'étage de remontée d\'Eagle décolle et rejoint Columbia en orbite lunaire ; l\'étage de descente reste sur place.', 'Eagle\'s ascent stage lifts off and rejoins Columbia in lunar orbit; the descent stage stays behind.'), ref:'a11' },
+      { t:'1969-07-22T04:55:42Z', pos:0.70, title:L('Retour vers la Terre', 'Trans-Earth injection'), text:L('Le moteur du module de service quitte l\'orbite lunaire et met le vaisseau sur la route du retour.', 'The service module engine leaves lunar orbit and puts the spacecraft on its way home.'), ref:'a11' },
+      { t:'1969-07-24T16:50:35Z', pos:1.00, title:L('Amerrissage', 'Splashdown'), text:L('Columbia se pose dans le Pacifique (13°19′ N, 169°9′ O) ; l\'équipage est récupéré par le porte-avions USS Hornet.', 'Columbia splashes down in the Pacific (13°19′ N, 169°9′ W); the crew is recovered by the carrier USS Hornet.'), ref:'a11' }
+    ]
+  },
+  {
+    id:'artemis2', name:'Artemis II', vehicle:'orion', path:'freereturn',
+    lead:L('Le premier vol habité vers la Lune depuis 1972, du 1er au 11 avril 2026 : quatre astronautes font le tour de la Lune à bord d\'Orion, sans s\'y poser, sur une trajectoire de retour libre.',
+      'The first crewed flight to the Moon since 1972, from 1 to 11 April 2026: four astronauts fly around the Moon aboard Orion, without landing, on a free-return trajectory.'),
+    facts:[ [L('Lanceur', 'Launcher'), L('SLS, aire 39B du Centre spatial Kennedy', 'SLS, Kennedy Space Center pad 39B'), 'a2'],
+      [L('Équipage', 'Crew'), L('Reid Wiseman (commandant), Victor Glover (pilote), Christina Koch (NASA), Jeremy Hansen (ASC)', 'Reid Wiseman (commander), Victor Glover (pilot), Christina Koch (NASA), Jeremy Hansen (CSA)'), 'a2'],
+      [L('Durée', 'Duration'), L('9 j 1 h 32 min 15 s', '9 d 1 h 32 min 15 s'), 'a2'],
+      [L('Plus courte distance à la Lune', 'Closest approach to the Moon'), L('6 545 km', '6,545 km'), 'a2'] ],
+    refs:{ a2:WP('Artemis_II') },
+    steps:[
+      { t:'2026-04-01T22:35:12Z', pos:0.00, title:L('Décollage', 'Launch'), text:L('Le SLS quitte l\'aire 39B du Centre spatial Kennedy.', 'The SLS leaves pad 39B at the Kennedy Space Center.'), ref:'a2' },
+      { t:'2026-04-02T22:35:00Z', approx:true, pos:0.12, title:L('Départ vers la Lune', 'Leaving for the Moon'), text:L('Après environ une journée sur une orbite très allongée autour de la Terre, pour vérifier le vaisseau, Orion part vers la Lune (heure approchée).', 'After about a day on a highly elongated orbit around the Earth, to check out the spacecraft, Orion heads for the Moon (approximate time).'), ref:'a2' },
+      { t:'2026-04-06T23:00:00Z', pos:0.50, title:L('Passage derrière la Lune', 'Lunar flyby'), text:L('Orion passe derrière la Lune, à 6 545 km de sa surface au plus près ; la gravité de la Lune le renvoie vers la Terre sans allumage de moteur (retour libre).', 'Orion swings behind the Moon, 6,545 km from its surface at closest; the Moon\'s gravity sends it back towards the Earth with no engine burn (free return).'), ref:'a2' },
+      { t:'2026-04-11T00:07:27Z', pos:1.00, title:L('Amerrissage', 'Splashdown'), text:L('La capsule se pose dans le Pacifique au sud-ouest de San Diego ; l\'équipage est récupéré par l\'USS John P. Murtha.', 'The capsule splashes down in the Pacific south-west of San Diego; the crew is recovered by USS John P. Murtha.'), ref:'a2' }
+    ]
+  }
+];
+
+/* Textes d'interface en anglais : EN_UI['texte français'] = 'English text' (appliqué par socle/page/i18n.js, OBS_T).
+   Les textes du registre et des pages sont écrits dans les deux langues sur place, avec L('français', 'English'). */
+var EN_UI = {
+  "Vols habités":"Crewed Spaceflight", "Véhicule":"Vehicle", "Vues d'ensemble":"Overviews",
+  "Page d'accueil des sites":"Home page of the sites", "Passer au thème clair":"Switch to light theme", "Passer au thème sombre":"Switch to dark theme",
+  "Maquette":"Model", "Licence":"Licence", "registre des crédits":"credits register",
+  "Mise à jour automatique en retard : cette donnée date de {n} jours.":"Automatic update overdue: this data is {n} days old."
+};
+
+/* =================================================================
+   ANGLAIS — applique les textes de src/en/ quand OBS_LANG vaut « en ».
+   1. Contenu structuré (fiches des missions) : remplacé champ par champ avant le premier rendu.
+   2. Textes d'interface écrits dans le code ou dans body.html : traduits par dictionnaire (EN_UI).
+      Toute chaîne absente du dictionnaire reste en français : tools/i18n-scan.js liste ce qui manque.
+================================================================= */
+var OBS_T = function(s){ return s; }, OBS_I18N = { static:function(){} };
+(function(){
+  if (OBS_LANG !== 'en') return;
+  window.__i18nMiss = window.__i18nMiss || {};
+  MISSIONS.forEach(function(m){
+    var e = EN_MISSIONS[m.id]; if (!e) return;
+    var frSec = m.sections;
+    ['name','agency','desc','sections','targets'].forEach(function(k){ if (e[k]) m[k] = e[k]; });
+    (m.sections || []).forEach(function(sec, i){ sec.rows.forEach(function(r, j){ var o = frSec && frSec[i] && frSec[i].rows[j]; if (o && o[2]) r[2] = o[2]; }); });
+    if (e.refs) Object.keys(e.refs).forEach(function(k){ if (m.refs[k]) m.refs[k].t = e.refs[k]; });
+    if (e.model){ m.model.license = e.model.license; if (e.model.src) m.model.src = e.model.src; }
+    (m.parts || []).forEach(function(p){ var q = e.parts && e.parts[p.key]; if (!q) return; p.name = q.name; p.desc = q.desc; if (q.facts) p.facts = p.facts.map(function(f, j){ return [q.facts[j] || f[0], f[1]]; }); });
+  });
+  OBS_T = function(s){ if (EN_UI[s] != null) return EN_UI[s]; window.__i18nMiss[s] = 1; return s; };
+  /* body.html : attributs et textes fixes */
+  OBS_I18N.static = function(){
+    document.querySelectorAll('[aria-label],[title]').forEach(function(el){ ['aria-label','title'].forEach(function(a){ var v = el.getAttribute(a); if (v) el.setAttribute(a, OBS_T(v)); }); });
+    var h = document.querySelector('.home-link'); if (h) h.textContent = OBS_T(h.textContent);
+  };
+})();
+
+/* Données vivantes (socle) : une donnée mise à jour automatiquement affiche sa date ; si la mise à jour prend du retard,
+   la page le dit au lieu de présenter la donnée comme actuelle.
+   LIVE.age(date)            âge en jours (date ISO « 2026-11-25 » ou « 2026-11-25T08:23Z »), null si illisible
+   LIVE.warn(date, maxJours)  '' si la donnée a moins de maxJours, sinon un avertissement en ligne (<strong>, traduit par OBS_T),
+                              à placer en tête de la note qui donne la date de la donnée */
+var LIVE = (function(){
+  function age(s){
+    var t = Date.parse(/^\d{4}-\d\d-\d\d$/.test(s || '') ? s + 'T00:00:00Z' : String(s || '').replace(/Z?$/, 'Z').replace(/(T\d\d:\d\d)Z$/, '$1:00Z'));
+    return isNaN(t) ? null : (Date.now() - t) / 864e5;
+  }
+  function warn(s, max){
+    var a = age(s); if (a == null || a <= max) return '';
+    return '<strong class="live-old">' + OBS_T('Mise à jour automatique en retard : cette donnée date de {n} jours.').replace('{n}', Math.floor(a)) + '</strong> ';
+  }
+  return { age:age, warn:warn };
+})();
+
+/* Liens vers le site des lanceurs (https://rolgim.github.io/Launchers/) : dans un texte déjà échappé (fiche, déroulé de mission),
+   le nom d'un lanceur présent sur ce site devient un lien vers sa page, dans la langue de la page.
+   LaunchLinks.html(texteÉchappé) -> HTML ; un lien par lanceur et par texte au plus.
+   Prudence : « Soyouz-Fregat » n'est relié à Soyouz-2 que depuis Kourou (Soyouz ST, de la famille Soyouz-2) ; les Soyouz-FG/Fregat
+   de Baïkonour (Mars Express, Venus Express) n'en sont pas. Vega (sans « -C ») n'a pas de page. */
+var LaunchLinks = (function(){
+  var L = [
+    [/Falcon Heavy/, 'falconheavy'],
+    [/Falcon 9/, 'falcon9'],
+    [/Ariane 6(?:2|4)?\b/, 'ariane6'],
+    [/Ariane 5(?: ECA| ES| GS| G\+?)?/, 'ariane5'],
+    [/Vega-C/, 'vegac'],
+    [/\bSLS\b/, 'sls'],
+    [/Soyouz-2(?:\.1[ab])?|Soyuz-2(?:\.1[ab])?|(?:Soyouz|Soyuz)[- ]Fr[ée]gat[e]?(?=,? (?:depuis |from )?Kourou)/, 'soyuz2'],
+    [/Longue Marche 5B?|Long March 5B?/, 'cz5'],
+    [/\bVega\b(?![- ]?C\b)/, 'vega'], [/Saturn V\b/, 'saturnv'],
+    [/[Nn]avette(?: spatiale)?(?: (?:Atlantis|Discovery|Columbia|Endeavour|Challenger))?|Space Shuttle(?: (?:Atlantis|Discovery|Columbia|Endeavour|Challenger))?/, 'shuttle'],
+    [/Delta II\b(?: Heavy| \d{4}H?(?:-\d+L)?)?/, 'delta2'], [/Atlas V\b(?: \d{3})?/, 'atlas5'], [/Titan IVB?(?:\/Centaur)?/, 'titan4'],
+    [/Proton-M(?:\/(?:Briz|Breeze)-M)?/, 'protonm'], [/\bH-IIA\b/, 'h2a'], [/\bPSLV(?:-C\d+|-XL)?\b/, 'pslv']
+  ];
+  function html(h){
+    var en = typeof OBS_LANG !== 'undefined' && OBS_LANG === 'en', title = en ? 'Launcher page, on the Launchers site' : 'Page du lanceur, sur le site Lanceurs';
+    L.forEach(function(p){
+      h = h.replace(p[0], function(m){ return '<a class="ln-link" href="https://rolgim.github.io/Launchers/#' + (en ? 'en' : 'fr') + '-' + p[1] + '" title="' + title + '">' + m + '</a>'; });
+    });
+    return h;
+  }
+  return { html:html };
+})();
+
+/* =================================================================
+   VUE 3D — maquette d'une sonde : rotation, zoom, pièces cliquables, vue éclatée.
+   Version allégée de la vue d'Observatories v1.0 (src/app.js là-bas) : même lecture des maquettes quantifiées
+   (positions converties en flottants pour le lancer de rayon), mêmes règles de surlignage.
+   Viewer.open(stageEl, mission, { onPick(key|null), onState(text) }) ; Viewer.select(key) ; Viewer.explode(0..1) ; Viewer.parts([clés] | null) : pièces affichées.
+================================================================= */
+var Viewer = (function(){
+'use strict';
+var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var renderer = null, scene, camera, key, fill, hemi, loader, M = null, host = null, opts = {}, raf = 0, sel = null, hov = null, spin = !REDUCED, ex = 0, vis = null;
+var C = { az:0.5, el:0.25, dist:20 };
+var models = {}, globe = null, globeFor = null, ring = null;
+/* corps survolé et orbite (schéma de principe) : le corps est au centre de la scène, la sonde tourne autour de lui sur une orbite circulaire,
+   côté instruments (nadir) toujours tourné vers le centre. Deux vues : « sonde » (caméra attachée à la sonde, le sol défile dessous) et
+   « orbite » (caméra loin du corps, sonde agrandie). Ni les tailles, ni l'altitude, ni la vitesse, ni l'inclinaison ne sont à l'échelle. */
+var O = { on:false, th:0.6, view:'probe', rb:1, inc:90, last:0, run:!REDUCED, k:1 }, carrier = null, sunDir = null;
+var V2 = { az:0.4, el:0.35, dist:5 };   /* caméra de la vue d'orbite, en rayons du corps */
+function setBody(t, R){
+  if (globe){ scene.remove(globe); globe = null; } if (ring){ scene.remove(ring); ring = null; }
+  var meta = t.body && (window.DATA_FILES || {})['tex-' + t.body.tex];
+  O.on = !!meta;
+  if (!meta) return false;
+  O.rb = R * 30; O.inc = t.body.inc == null ? 90 : t.body.inc; O.k = O.rb * 0.14 / R;
+  var tex = new THREE.TextureLoader().load('data/tex-' + t.body.tex + '.jpg'); tex.encoding = THREE.sRGBEncoding; tex.anisotropy = 4;
+  globe = new THREE.Mesh(new THREE.SphereGeometry(O.rb, 128, 64), new THREE.MeshStandardMaterial({ map:tex, color:0x9a9a9a, roughness:1, metalness:0 }));
+  scene.add(globe); globeFor = t.id;
+  /* trace de l'orbite, visible en vue d'orbite seulement */
+  var i = O.inc * Math.PI / 180, pts = [], ro = O.rb + R * O.k * 2.2;
+  for (var a = 0; a <= 128; a++){ var th = a / 128 * 2 * Math.PI; pts.push(new THREE.Vector3(Math.cos(th) * ro, Math.sin(th) * Math.sin(i) * ro, Math.sin(th) * Math.cos(i) * ro)); }
+  ring = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color:0x8fb8ff, transparent:true, opacity:0.55 }));
+  scene.add(ring);   /* à part du globe : le globe tourne, pas l'orbite */
+  return true;
+}
+/* repère de l'orbite au temps th : position p, direction du mouvement vel, verticale locale up */
+function orbitFrame(){
+  var i = O.inc * Math.PI / 180, u = new THREE.Vector3(1, 0, 0), v = new THREE.Vector3(0, Math.sin(i), Math.cos(i));
+  var up = u.clone().multiplyScalar(Math.cos(O.th)).addScaledVector(v, Math.sin(O.th));
+  var vel = u.clone().multiplyScalar(-Math.sin(O.th)).addScaledVector(v, Math.cos(O.th));
+  var alt = O.view === 'orbit' ? M.radius * O.k * 2.2 : M.radius * 2.4;
+  var q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(vel, up, vel.clone().cross(up)));
+  return { p:up.clone().multiplyScalar(O.rb + alt), up:up, q:q };
+}
+
+function ok(){ return !!(window.THREE && THREE.GLTFLoader); }
+function init(){
+  if (renderer || !ok()) return !!renderer;
+  try { renderer = new THREE.WebGLRenderer({ antialias:true }); } catch(e){ renderer = null; return false; }
+  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); renderer.outputEncoding = THREE.sRGBEncoding;
+  scene = new THREE.Scene(); camera = new THREE.PerspectiveCamera(35, 1, 0.05, 2000);
+  key = new THREE.DirectionalLight(0xffffff, 2.6); fill = new THREE.DirectionalLight(0x8fb0e8, 0.45); hemi = new THREE.HemisphereLight(0xffffff, 0x223344, 0.5);
+  scene.add(key, fill, hemi);
+  loader = new THREE.GLTFLoader();
+  var cv = renderer.domElement, drag = null;
+  cv.setAttribute('aria-hidden', 'true');
+  cv.addEventListener('pointerdown', function(e){ drag = { x:e.clientX, y:e.clientY, moved:false }; cv.setPointerCapture(e.pointerId); spin = false; });
+  cv.addEventListener('pointermove', function(e){
+    if (drag){ var dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true;
+      var c = cam(); c.az -= dx * 0.008; c.el = Math.max(globe && O.view === 'probe' ? -0.3 : -1.4, Math.min(1.4, c.el + dy * 0.006)); drag.x = e.clientX; drag.y = e.clientY; cv.classList.add('dragging'); return; }
+    var k = pick(e); if (k !== hov){ hov = k; highlight(); cv.classList.toggle('over-part', !!k); }
+  });
+  cv.addEventListener('pointerup', function(e){ cv.classList.remove('dragging'); if (drag && !drag.moved){ var k = pick(e); select(sel === k ? null : k); if (opts.onPick) opts.onPick(sel); } drag = null; });
+  cv.addEventListener('pointerleave', function(){ if (hov){ hov = null; highlight(); } });
+  cv.addEventListener('wheel', function(e){ e.preventDefault(); if (!M) return; var f = 1 + Math.sign(e.deltaY) * 0.1;
+    if (cam() === V2) V2.dist = Math.max(1.6, Math.min(10, V2.dist * f)); else C.dist = Math.max(M.radius * 1.1, Math.min(M.radius * 8, C.dist * f)); }, { passive:false });
+  return true;
+}
+function cam(){ return O.on && O.view === 'orbit' ? V2 : C; }
+function pick(e){
+  if (!M) return null;
+  var r = renderer.domElement.getBoundingClientRect(), v = new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  var rc = new THREE.Raycaster(); rc.setFromCamera(v, camera);
+  var hit = rc.intersectObjects(M.meshes.filter(function(o){ return o.visible; }), false)[0];
+  return hit ? hit.object.userData.part || null : null;
+}
+function prepare(t, gltf){
+  var inner = gltf.scene, root = new THREE.Group();
+  /* three r128 ne dénormalise pas les attributs entiers côté CPU (lancer de rayon, boîtes) : positions converties en flottants */
+  inner.traverse(function(o){
+    if (!o.isMesh) return; var g = o.geometry, pa = g.attributes.position;
+    if (!pa || !(pa.normalized || pa.isInterleavedBufferAttribute)) return;
+    var arr = pa.array || pa.data.array, nm = pa.normalized, den = arr instanceof Int16Array ? 32767 : arr instanceof Uint16Array ? 65535 : arr instanceof Int8Array ? 127 : arr instanceof Uint8Array ? 255 : 1;
+    var out = new Float32Array(pa.count * 3);
+    for (var i = 0; i < pa.count; i++){ var x = pa.getX(i), y = pa.getY(i), z = pa.getZ(i); if (nm){ x = Math.max(x/den, -1); y = Math.max(y/den, -1); z = Math.max(z/den, -1); } out[i*3] = x; out[i*3+1] = y; out[i*3+2] = z; }
+    g.setAttribute('position', new THREE.BufferAttribute(out, 3)); g.boundingBox = null; g.boundingSphere = null; g.computeBoundingSphere();
+  });
+  inner.updateMatrixWorld(true);
+  var box = new THREE.Box3().setFromObject(inner), size = box.getSize(new THREE.Vector3()), ctr = box.getCenter(new THREE.Vector3());
+  if (t.view && t.view.r){   /* longues antennes : on centre sur le module (pièce « bus ») plutôt que sur la boîte entière */
+    var bb = new THREE.Box3(); inner.traverse(function(o){ if (!o.isMesh) return; for (var p = o; p && p !== inner; p = p.parent) if (/^bus(_\d+)?$/.test(p.name || '')){ bb.expandByObject(o); return; } });
+    if (!bb.isEmpty()) bb.getCenter(ctr);
+  }
+  var s = t.unit || (t.axis ? t.size / size[t.axis] : 1);   /* unit : mètres par unité de la maquette ; sinon size le long de axis */
+  inner.scale.setScalar(s); inner.position.copy(ctr).multiplyScalar(-s); root.add(inner); root.updateMatrixWorld(true);
+  var R = { root:root, radius:(t.view && t.view.r) || size.length() * s / 2, meshes:[], parts:{} };   /* view.r : rayon de cadrage (antennes très longues exclues) */
+  t.parts.forEach(function(p){ R.parts[p.key] = { meshes:[], box:new THREE.Box3() }; });
+  inner.traverse(function(o){
+    if (!o.isMesh) return;
+    var k = null; for (var p = o; p && p !== root && !k; p = p.parent) if (R.parts[(p.name || '').replace(/_\d+$/, '')]) k = (p.name || '').replace(/_\d+$/, '');
+    o.material = o.material.clone(); o.material.side = THREE.DoubleSide; o.userData.part = k; R.meshes.push(o);
+    if (k){ R.parts[k].meshes.push(o); R.parts[k].box.expandByObject(o); }
+  });
+  /* vue éclatée : chaque pièce s'écarte du centre le long de la direction de son propre centre (schéma de principe) */
+  for (var k in R.parts){ var P = R.parts[k]; if (P.box.isEmpty()) continue;
+    var dir = P.box.getCenter(new THREE.Vector3()); if (dir.length() < R.radius * 0.15) dir.set(0, 0, 0); else dir.normalize().multiplyScalar(R.radius * 0.5);
+    P.meshes.forEach(function(o){ o.userData.base = o.position.clone(); o.userData.ex = dir.clone().divideScalar(s); }); }   /* nœuds de la maquette sans rotation propre (seg_lib.js) */
+  /* la maquette est tournée pour que le côté des instruments (nadir) regarde vers le bas : le corps survolé est toujours sous la sonde */
+  R.q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3().fromArray(t.body ? t.body.nadir : [0, -1, 0]).normalize(), new THREE.Vector3(0, -1, 0));
+  var top = new THREE.Group(); top.quaternion.copy(R.q); top.add(root); R.root = top;
+  return R;
+}
+/* sonde sans maquette libre de droits : un point lumineux à la couleur de surlignage (schéma de principe) */
+function placeholder(t){
+  var g = new THREE.Mesh(new THREE.SphereGeometry(0.6, 24, 16), new THREE.MeshBasicMaterial({ color:0x3D7BFF }));
+  var halo = new THREE.Mesh(new THREE.SphereGeometry(1.2, 24, 16), new THREE.MeshBasicMaterial({ color:0x8fb8ff, transparent:true, opacity:0.35, depthWrite:false }));
+  var top = new THREE.Group(); top.add(g, halo);
+  return { root:top, radius:(t.view && t.view.r) || 3, meshes:[], parts:{}, q:new THREE.Quaternion() };
+}
+function highlight(){
+  if (!M) return;
+  M.meshes.forEach(function(o){ var m = o.material, k = o.userData.part; if (!m.emissive) return;
+    if (m.userData.c0 === undefined){ m.userData.c0 = m.color.clone(); m.userData.e0 = m.emissive.clone(); }
+    m.emissive.copy(m.userData.e0); m.color.copy(m.userData.c0);
+    if (k && k === sel){ m.emissive.setHex(0x9B6BFF); m.emissiveIntensity = 0.35; }
+    else if (k && k === hov){ m.emissive.setHex(0xffffff); m.emissiveIntensity = 0.1; }
+    else if (sel) m.color.multiplyScalar(0.5); });
+}
+function resize(){ if (!host || !renderer) return; var w = host.clientWidth, h = host.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / Math.max(1, h); camera.updateProjectionMatrix(); }
+function frame(now){
+  raf = requestAnimationFrame(frame);
+  if (!M || !host || !host.isConnected) return;
+  var dt = O.last ? Math.min(0.1, (now - O.last) / 1000) : 0; O.last = now;
+  M.meshes.forEach(function(o){ if (o.userData.base) o.position.copy(o.userData.base).addScaledVector(o.userData.ex, ex); });
+  if (!O.on){
+    if (spin) C.az += 0.0025;
+    carrier.position.set(0, 0, 0); carrier.quaternion.identity(); carrier.scale.setScalar(1);
+    var ce = Math.cos(C.el); camera.up.set(0, 1, 0); camera.position.set(Math.sin(C.az) * ce * C.dist, Math.sin(C.el) * C.dist, Math.cos(C.az) * ce * C.dist); camera.lookAt(0, 0, 0);
+    return renderer.render(scene, camera);
+  }
+  if (O.run) O.th += dt * 2 * Math.PI / (O.view === 'orbit' ? 40 : 120);   /* un tour en 2 min (vue sonde) ou 40 s (vue d'orbite) : accéléré */
+  if (O.run) globe.rotation.y += dt * 2 * Math.PI / 90;   /* le corps tourne aussi sur lui-même, vers l'est (un tour en 90 s : accéléré, schéma de principe) */
+  var F = orbitFrame(), big = O.view === 'orbit';
+  carrier.position.copy(F.p); carrier.quaternion.copy(F.q); carrier.scale.setScalar(big ? O.k : 1); ring.visible = big;
+  if (big){
+    var c2 = Math.cos(V2.el), d = V2.dist * O.rb; camera.up.set(0, 1, 0);
+    camera.position.set(Math.sin(V2.az) * c2 * d, Math.sin(V2.el) * d, Math.cos(V2.az) * c2 * d); camera.lookAt(0, 0, 0);
+  } else {
+    var ce2 = Math.cos(C.el), off = new THREE.Vector3(Math.sin(C.az) * ce2, Math.sin(C.el), Math.cos(C.az) * ce2).multiplyScalar(C.dist).applyQuaternion(F.q);
+    camera.up.copy(F.up); camera.position.copy(F.p).add(off); camera.lookAt(F.p);
+  }
+  renderer.render(scene, camera);
+}
+function open(el, t, o){
+  opts = o || {}; host = el;
+  if (!init()){ if (opts.onState) opts.onState('nogl'); return; }
+  el.insertBefore(renderer.domElement, el.firstChild); resize();
+  if (!raf) { window.addEventListener('resize', resize); frame(); }
+  sel = null; hov = null; ex = 0; vis = null;
+  if (M && carrier) carrier.remove(M.root);
+  var show = function(R){ M = R; if (!carrier){ carrier = new THREE.Group(); scene.add(carrier); } carrier.add(M.root); C.az = t.view.az; C.el = t.view.el; C.dist = M.radius * 2 * t.view.dist;
+    var hasBody = setBody(t, M.radius); O.last = 0;
+    /* Soleil : direction fixe dans l'espace, surtout hors du plan de l'orbite pour que la sonde reste éclairée (schéma de principe) */
+    if (hasBody){ var i = O.inc * Math.PI / 180; sunDir = new THREE.Vector3(0.55, 0, 0).add(new THREE.Vector3(0, -Math.cos(i), Math.sin(i)).multiplyScalar(0.8)).add(new THREE.Vector3(0, 0.25, 0)).normalize(); key.position.copy(sunDir).multiplyScalar(O.rb * 4); fill.position.copy(sunDir).multiplyScalar(-O.rb * 4); }
+    else { key.position.fromArray(t.sun).applyQuaternion(M.q).multiplyScalar(M.radius * 4); fill.position.set(-0.6, -0.2, -0.5); }
+    highlight(); applyVis();
+    camera.near = M.radius * 0.02; camera.far = (hasBody ? O.rb * 20 : M.radius * 200); camera.updateProjectionMatrix();
+    if (opts.onState) opts.onState('ready', hasBody); };
+  if (models[t.id]) return show(models[t.id]);
+  if (!t.file) return show(models[t.id] = placeholder(t));
+  if (opts.onState) opts.onState('loading');
+  var url = t.file;
+  fetch(url).then(function(r){ if (!r.ok) throw new Error(r.status); return /\.txt$/.test(url) ? r.text().then(function(b){ var s = atob(b.trim()), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a.buffer; }) : r.arrayBuffer(); })
+    .then(function(buf){ loader.parse(buf, '', function(g){ show(models[t.id] = prepare(t, g)); }, function(e){ if (opts.onState) opts.onState('error'); }); })
+    .catch(function(){ if (opts.onState) opts.onState('error'); });
+}
+function select(k){ sel = k || null; highlight(); }
+/* pièces affichées : liste de clés (les autres sont cachées, les maillages sans pièce restent), null pour tout montrer ;
+   sert aux stations montrées module par module selon la date (site des vols habités) */
+function applyVis(){ if (M) M.meshes.forEach(function(o){ o.visible = !vis || !o.userData.part || vis.indexOf(o.userData.part) >= 0; }); }
+return { open:open, select:select, parts:function(keys){ vis = keys || null; applyVis(); }, explode:function(v){ ex = v; }, spin:function(v){ spin = v && !REDUCED; },
+  reset:function(t){ if (M){ C.az = t.view.az; C.el = t.view.el; C.dist = M.radius * 2 * t.view.dist; V2.az = 0.4; V2.el = 0.35; V2.dist = 5; } },
+  view:function(v){ if (v) O.view = v; return O.view; }, run:function(v){ if (v != null){ O.run = !!v; spin = !!v && !REDUCED; } return O.run; },
+  hasOrbit:function(){ return O.on; }, available:ok };
+})();
+
+/* =================================================================
+   POSITION DU JOUR — stations (champ norad du registre) : position actuelle et trace au sol, calculées dans le navigateur par SGP4
+   (satellite.js) à partir des éléments orbitaux de CelesTrak téléchargés chaque jour (data/tle.json, workflow « Données réelles »),
+   comme la page « Orbite » d'EarthObservers. La position est recalculée toutes les 5 secondes tant que l'onglet est ouvert.
+   Pos.html(m) -> HTML ; Pos.start(m) après insertion ; Pos.stop().
+================================================================= */
+var Pos = (function(){
+'use strict';
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+var W = 720, H = 360, timer = 0, RE = 6378.137;
+function num(v, d){ var s = v.toFixed(d); return OBS_LANG === 'en' ? s.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : s.replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+function rec(m){ var d = (window.DATA_FILES || {}).tle; if (!d || !window.satellite || !m.norad) return null;
+  var e = d.sats[String(m.norad[0])]; if (!e) return null; var r = satellite.twoline2satrec(e.l1, e.l2); return r.error ? null : { e:e, r:r, fetched:d.fetched }; }
+function geo(x, t){ var p = satellite.propagate(x.r, t); if (!p || !p.position || typeof p.position !== 'object') return null;
+  var g = satellite.eciToGeodetic(p.position, satellite.gstime(t)), v = p.velocity;
+  return { lo:satellite.degreesLong(g.longitude), la:satellite.degreesLat(g.latitude), h:g.height, v:Math.sqrt(v.x * v.x + v.y * v.y + v.z * v.z) }; }
+function xy(g){ return [(g.lo + 180) / 360 * W, (90 - g.la) / 180 * H]; }
+function track(x, t0){
+  var per = 2 * Math.PI / x.r.no, d = '', prev = null;
+  for (var k = -40; k <= 160; k++){ var t = new Date(t0.getTime() + k / 120 * per * 60000), g = geo(x, t); if (!g) continue;
+    var p = xy(g); d += (prev === null || Math.abs(g.lo - prev) > 180 ? 'M' : 'L') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); prev = g.lo; }
+  return d;
+}
+function draw(m, x){
+  var now = new Date(), g = geo(x, now), box = document.getElementById('pos-live'); if (!box || !g) return;
+  var p = xy(g);
+  document.getElementById('pos-trk').setAttribute('d', track(x, now));
+  var dot = document.getElementById('pos-dot'); dot.setAttribute('cx', p[0].toFixed(1)); dot.setAttribute('cy', p[1].toFixed(1));
+  var ns = g.la >= 0 ? L('N', 'N') : L('S', 'S'), ew = g.lo >= 0 ? L('E', 'E') : L('O', 'W');
+  box.innerHTML = '<tr><th scope="row">' + L('Heure du calcul', 'Computed at') + '</th><td>' + esc(now.toISOString().slice(11, 19)) + (OBS_LANG === 'en' ? ' UTC' : ' TU') + '</td></tr>' +
+    '<tr><th scope="row">' + L('Latitude, longitude', 'Latitude, longitude') + '</th><td>' + num(Math.abs(g.la), 1) + '° ' + ns + ', ' + num(Math.abs(g.lo), 1) + '° ' + ew + '</td></tr>' +
+    '<tr><th scope="row">' + L('Altitude (≈)', 'Altitude (≈)') + '</th><td>' + num(g.h, 0) + ' km</td></tr>' +
+    '<tr><th scope="row">' + L('Vitesse', 'Speed') + '</th><td>' + num(g.v * 3600, 0) + ' km/h</td></tr>';
+  var svg = document.getElementById('pos-svg'); if (svg) svg.setAttribute('aria-label', L('Position de ', 'Position of ') + m.short + ' : ' + num(Math.abs(g.la), 1) + '° ' + ns + ', ' + num(Math.abs(g.lo), 1) + '° ' + ew);
+}
+function html(m){
+  var x = rec(m);
+  if (!x) return '<p class="note">' + L('Éléments orbitaux pas encore téléchargés (workflow « Données réelles »), ou calcul indisponible dans ce navigateur.', 'Orbital elements not downloaded yet (“Real data” workflow), or computation unavailable in this browser.') + '</p>';
+  var r = m.refs.ct, tex = (window.DATA_FILES || {})['tex-earth'];
+  return '<p class="desc">' + L('Où se trouve la station en ce moment, et sa trace au sol sur un peu plus d\'un tour (le trait épais : le passé récent et les 80 prochaines minutes environ).', 'Where the station is right now, and its ground track over a little more than one orbit (recent past and roughly the next 80 minutes).') + '</p>' +
+    '<figure class="pos-fig"><svg id="pos-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="">' +
+    (tex ? '<image href="data/tex-earth.jpg" x="0" y="0" width="' + W + '" height="' + H + '" preserveAspectRatio="none" opacity="0.85"/>' : '<rect width="' + W + '" height="' + H + '" class="gt-bg"/>') +
+    '<path id="pos-trk" class="pos-trk" d=""/><circle id="pos-dot" class="pos-dot" r="7" cx="-20" cy="-20"/></svg>' +
+    '<figcaption>' + LIVE.warn(x.e.epoch, 4) + L('Calculé par SGP4 (satellite.js) à partir des éléments orbitaux ', 'Computed by SGP4 (satellite.js) from the orbital elements ') + '<a href="' + esc(r.u) + '" rel="noopener" target="_blank">' + esc(r.p) + '</a>' +
+    L(' de l\'époque ', ' with epoch ') + esc(x.e.epoch.replace('T', ' ').replace('Z', OBS_LANG === 'en' ? ' UTC' : ' TU')) + L(', téléchargés le ', ', downloaded on ') + esc(String(x.fetched).slice(0, 10)) +
+    ' (<a href="https://celestrak.org/usage-policy.php" rel="noopener" target="_blank">' + L('diffusion libre, sans licence écrite', 'freely distributed, no written licence') + '</a>). ' +
+    L('Précision de quelques kilomètres : les éléments vieillissent et la station manœuvre de temps en temps. Carte : NASA (domaine public), projection équirectangulaire.', 'Accurate to a few kilometres: the elements age and the station manoeuvres from time to time. Map: NASA (public domain), equirectangular projection.') + '</figcaption></figure>' +
+    '<table class="sk-table"><tbody id="pos-live"></tbody></table>';
+}
+function start(m){ stop(); var x = rec(m); if (!x) return; draw(m, x); timer = setInterval(function(){ if (!document.getElementById('pos-live')) return stop(); draw(m, x); }, 5000); }
+function stop(){ if (timer) clearInterval(timer); timer = 0; }
+return { html:html, start:start, stop:stop };
+})();
+
+/* =================================================================
+   VUES D'ENSEMBLE — « Comparer » (tableaux), « Chronologie » (frise des périodes de service) et les vols racontés étape par étape
+   (Apollo 11, Artemis II : src/data-flights.js). Tout part de MISSIONS (src/data-crewed.js) et de FLIGHTS.
+   Views.page(route) -> HTML ou null ; Views.mount(route) après insertion.
+================================================================= */
+var Views = (function(){
+'use strict';
+var T = function(s){ return OBS_T(s); };
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function n(v, d){ if (v == null) return '—'; var s = (d != null ? v.toFixed(d) : String(v)); if (OBS_LANG === 'en') return s.replace(/\B(?=(\d{3})+(?!\d))/g, ','); return s.replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+function src(refs, k){ var r = k && refs[k]; return r ? ' <a class="src" href="' + esc(r.u) + '" rel="noopener" target="_blank" title="' + esc(r.t) + '">' + esc(r.p) + '</a>' : ''; }
+function approx(o){ return o && o.approx ? '≈ ' : ''; }
+function date(s){ var d = new Date(s + (s.length === 10 ? 'T00:00:00Z' : '')); return d.toLocaleDateString(OBS_LANG === 'en' ? 'en-GB' : 'fr-FR', { day:'numeric', month:'long', year:'numeric', timeZone:'UTC' }); }
+
+/* ---------- familles : URSS puis Russie, États-Unis, international, Chine ; puis par début de service ---------- */
+var GROUPS = [['su', L('URSS et Russie', 'USSR and Russia')], ['us', L('États-Unis', 'United States')], ['int', L('International', 'International')], ['cn', L('Chine', 'China')]];
+var GI = {}; GROUPS.forEach(function(g, i){ GI[g[0]] = i; });
+MISSIONS.sort(function(a, b){ return (GI[a.group] - GI[b.group]) || (a.first < b.first ? -1 : a.first > b.first ? 1 : 0); });
+function groupName(id){ for (var i = 0; i < GROUPS.length; i++) if (GROUPS[i][0] === id) return GROUPS[i][1]; return ''; }
+function byGroup(list){ var out = []; (list || MISSIONS).forEach(function(m){ var l = out[out.length - 1]; if (!l || l[0] !== m.group) out.push(l = [m.group, []]); l[1].push(m); }); return out; }
+function grpRow(g, k){ return '<tr class="grp"><th scope="colgroup" colspan="' + k + '">' + esc(groupName(g)) + '</th></tr>'; }
+function links(t){ return typeof LaunchLinks !== 'undefined' ? LaunchLinks.html(esc(t)) : esc(t); }
+
+/* ---------- Comparer ---------- */
+function dim(m, k, unit, d){ var x = m.dims[k]; return x ? approx(x) + n(x.v, d) + ' ' + unit + src(m.refs, x.ref) : '—'; }
+function comparer(){
+  var ships = MISSIONS.filter(function(m){ return m.kind !== 'station'; }), st = MISSIONS.filter(function(m){ return m.kind === 'station'; });
+  var head = function(c){ return '<thead><tr>' + c.map(function(x, i){ return '<th scope="col"' + (i && i < c.length - 1 ? ' class="num"' : '') + '>' + x + '</th>'; }).join('') + '</tr></thead>'; };
+  var rowS = function(m){ return '<tr><th scope="row"><a href="#' + m.id + '">' + esc(m.name) + '</a></th><td class="num">' + m.crew + '</td><td class="num">' + dim(m, 'len', 'm') + '</td><td class="num">' + dim(m, 'd', 'm') + '</td><td class="num">' + dim(m, 'mass', 't') + '</td><td class="num">' + dim(m, 'vol', 'm³') + '</td><td>' + links(m.launchers) + '</td></tr>'; };
+  var cols = [L('Véhicule', 'Vehicle'), L('Équipage', 'Crew'), L('Longueur', 'Length'), L('Diamètre', 'Diameter'), L('Masse', 'Mass'), L('Volume habitable', 'Habitable volume'), L('Lanceurs', 'Launchers')];
+  var colsSt = [L('Station', 'Station'), L('Équipage', 'Crew'), L('Longueur', 'Length'), L('Largeur', 'Width'), L('Masse', 'Mass'), L('Volume pressurisé', 'Pressurised volume'), L('Lanceurs', 'Launchers')];
+  /* volumes habitables à la même échelle : un carré par m³ arrondi, pour les vaisseaux dont le volume est cité */
+  var vb = ships.filter(function(m){ return m.dims.vol; }).map(function(m){ var v = m.dims.vol.v, w = Math.sqrt(v) * 26;
+    return '<div class="vol"><div class="vol-sq" style="width:' + w.toFixed(0) + 'px;height:' + w.toFixed(0) + 'px"></div><div class="vol-l"><a href="#' + m.id + '">' + esc(m.short) + '</a><br>' + approx(m.dims.vol) + n(v) + ' m³</div></div>'; }).join('');
+  return '<div class="sk wide"><h2>' + L('Comparer', 'Compare') + '</h2>' +
+    '<p class="lead">' + L('Les véhicules habités côte à côte : équipage, dimensions, masse, volume et lanceurs. Un nom de lanceur souligné mène à sa page sur le site Lanceurs.', 'The crewed vehicles side by side: crew, dimensions, mass, volume and launchers. An underlined launcher name leads to its page on the Launchers site.') + '</p>' +
+    '<h3>' + L('Vaisseaux', 'Spacecraft') + '</h3><div class="tab-wrap"><table class="sk-table cmp-tab">' + head(cols) + '<tbody>' + byGroup(ships).map(function(G){ return grpRow(G[0], 7) + G[1].map(rowS).join(''); }).join('') + '</tbody></table></div>' +
+    '<p class="note">' + L('Longueur et diamètre du vaisseau complet en vol (capsule et module de service) ; navette : longueur et envergure de l\'orbiteur. Masse au lancement. Volume habitable de la capsule, quand la source le donne (Soyouz : module orbital et capsule).', 'Length and diameter of the complete spacecraft in flight (capsule and service module); Shuttle: length and wingspan of the orbiter. Launch mass. Habitable volume of the capsule, where the source gives it (Soyuz: orbital module and capsule).') + '</p>' +
+    '<figure class="vol-fig" role="group" aria-label="' + L('Volumes habitables à la même échelle', 'Habitable volumes at the same scale') + '">' + vb + '</figure>' +
+    '<p class="note">' + L('Chaque carré a une surface proportionnelle au volume habitable (schéma).', 'Each square has an area proportional to the habitable volume (diagram).') + '</p>' +
+    '<h3>' + L('Stations', 'Stations') + '</h3><div class="tab-wrap"><table class="sk-table cmp-tab">' + head(colsSt) + '<tbody>' + st.map(rowS).join('') + '</tbody></table></div>' +
+    '<p class="note">' + L('Tiangong : longueur et diamètre du module central Tianhe seul.', 'Tiangong: length and diameter of the Tianhe core module alone.') + '</p></div>';
+}
+
+/* ---------- Chronologie ---------- */
+function chrono(){
+  var GR = byGroup(), Lm = MISSIONS;
+  var y0 = 1960, y1 = new Date().getUTCFullYear() + 1, W = 900, left = 150, right = 20, rowH = 34, gH = 30, top = 26;
+  var X = function(d){ var t = typeof d === 'string' ? (+d.slice(0, 4) + ((+d.slice(5, 7) || 1) - 1) / 12) : d; return left + (t - y0) / (y1 - y0) * (W - left - right); };
+  var H = top + Lm.length * rowH + GR.length * gH + 4, g = '';
+  for (var y = y0; y <= y1; y += 10){ g += '<line class="fl-grid" x1="' + X(y).toFixed(1) + '" x2="' + X(y).toFixed(1) + '" y1="' + (top - 6) + '" y2="' + (H - 6) + '"/><text class="fl-year" x="' + X(y).toFixed(1) + '" y="' + (top - 10) + '" text-anchor="middle">' + y + '</text>'; }
+  var today = new Date().toISOString().slice(0, 10), yy = top;
+  GR.forEach(function(G){
+    yy += gH; g += '<text class="fl-grp" x="0" y="' + (yy - 9) + '">' + esc(groupName(G[0])) + '</text><line class="fl-gl" x1="0" x2="' + (W - right) + '" y1="' + (yy - 4) + '" y2="' + (yy - 4) + '"/>';
+    G[1].forEach(function(m){
+      var c = yy + 14, a = X(m.first), b = X(m.last || today);
+      g += '<a href="#' + m.id + '"><text class="fl-lab" x="' + (left - 10) + '" y="' + (c + 4) + '" text-anchor="end">' + esc(m.short) + '</text></a>' +
+        '<rect class="fl-bar' + (m.last ? ' off' : '') + '" x="' + a.toFixed(1) + '" y="' + (c - 5) + '" width="' + Math.max(3, b - a).toFixed(1) + '" height="10"><title>' + esc(m.name) + '</title></rect>' +
+        '<circle class="fl-mark" cx="' + a.toFixed(1) + '" cy="' + c + '" r="5"/>';
+      yy += rowH;
+    });
+  });
+  var rows = GR.map(function(G){ return grpRow(G[0], 4) + G[1].map(function(m){
+    return '<tr><th scope="row"><a href="#' + m.id + '">' + esc(m.name) + '</a></th><td>' + esc(m.agency) + '</td><td>' + esc(date(m.first)) + src(m.refs, m.firstRef) + '</td><td>' + (m.last ? esc(date(m.last)) + src(m.refs, m.lastRef) : L('en service', 'in service')) + '</td></tr>'; }).join(''); }).join('');
+  return '<div class="sk wide"><h2>' + L('Chronologie', 'Timeline') + '</h2><p class="lead">' + L('La période de service de chaque véhicule : du premier au dernier vol habité pour les vaisseaux, du lancement du premier module à la rentrée pour les stations.', 'The service period of each vehicle: from the first to the last crewed flight for spacecraft, from the launch of the first module to re-entry for stations.') + '</p>' +
+    '<figure class="fl-fig"><svg viewBox="0 0 ' + W + ' ' + H + '" role="group" aria-label="' + L('Frise des véhicules habités', 'Timeline of the crewed vehicles') + '">' + g + '</svg></figure>' +
+    '<p class="note">' + L('Barre foncée : en service ; barre claire : retiré. Point de couleur : début de service.', 'Dark bar: in service; light bar: retired. Coloured dot: start of service.') + '</p>' +
+    '<div class="tab-wrap"><table class="sk-table cmp-tab"><thead><tr><th scope="col">' + L('Véhicule', 'Vehicle') + '</th><th scope="col">' + L('Agence, constructeur', 'Agency, builder') + '</th><th scope="col">' + L('Début', 'Start') + '</th><th scope="col">' + L('Fin', 'End') + '</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>';
+}
+
+/* ---------- vols racontés étape par étape ---------- */
+/* tracé du schéma Terre-Lune : morceaux paramétrés, s de 0 à 1 ; ce n'est pas une trajectoire calculée */
+var E = [110, 160], MO = [640, 150];
+function bez(a, c, b, u){ var v = 1 - u; return [v * v * a[0] + 2 * v * u * c[0] + u * u * b[0], v * v * a[1] + 2 * v * u * c[1] + u * u * b[1]]; }
+function circ(o, r, t){ return [o[0] + r * Math.cos(t), o[1] + r * Math.sin(t)]; }
+var PATHS = {
+  lunar:[ [0.10, function(u){ return circ(E, 50, -Math.PI / 2 + u * 2 * Math.PI); }],
+    [0.45, function(u){ return bez([E[0], E[1] - 50], [380, 10], [MO[0], MO[1] - 30], u); }],
+    [0.70, function(u){ return circ(MO, 30, -Math.PI / 2 + u * 3 * Math.PI); }],
+    [1.00, function(u){ return bez([MO[0], MO[1] + 30], [380, 300], [E[0] + 26, E[1] + 26], u); }] ],
+  freereturn:[ [0.12, function(u){ return [E[0] + 70 * Math.cos(Math.PI / 2 + u * 2 * Math.PI) + 20, E[1] + 50 * Math.sin(Math.PI / 2 + u * 2 * Math.PI)]; }],
+    [0.42, function(u){ return bez([E[0] + 20, E[1] + 50], [380, 230], [MO[0] - 12, MO[1] - 36], u); }],
+    [0.58, function(u){ var a = -1.88 + u * 3.76; return circ(MO, 38, a); }],
+    [1.00, function(u){ return bez([MO[0] - 12, MO[1] + 36], [380, 90], [E[0], E[1] - 34], u); }] ]   /* aller et retour se croisent : le « 8 » du retour libre */
+};
+function at(kind, s){ var P = PATHS[kind], a = 0; for (var i = 0; i < P.length; i++){ if (s <= P[i][0] + 1e-9 || i === P.length - 1) return P[i][1](Math.min(1, Math.max(0, (s - a) / (P[i][0] - a)))); a = P[i][0]; } }
+var FS = {};   /* étape choisie de chaque vol */
+function flightSvg(f, k){
+  var d = '', N = 400; for (var i = 0; i <= N; i++){ var p = at(f.path, i / N); d += (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }
+  var dots = f.steps.map(function(s, i){ var p = at(f.path, s.pos); return '<circle class="st-dot' + (i === k ? ' on' : '') + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (i === k ? 8 : 5) + '"/>' +
+    '<text class="st-n" x="' + p[0].toFixed(1) + '" y="' + (p[1] + 3.5).toFixed(1) + '" text-anchor="middle">' + (i === k ? i + 1 : '') + '</text>'; }).join('');
+  return '<svg viewBox="0 0 760 310" role="img" aria-label="' + esc(L('Schéma du vol ', 'Diagram of the flight ') + f.name + ' : ' + L('étape ', 'step ') + (k + 1) + ', ' + f.steps[k].title) + '">' +
+    '<circle class="fx-earth" cx="' + E[0] + '" cy="' + E[1] + '" r="34"/><text class="fx-lab" x="' + E[0] + '" y="' + (E[1] + 60 + 20) + '" text-anchor="middle">' + L('Terre', 'Earth') + '</text>' +
+    '<circle class="fx-moon" cx="' + MO[0] + '" cy="' + MO[1] + '" r="12"/><text class="fx-lab" x="' + MO[0] + '" y="' + (MO[1] + 62) + '" text-anchor="middle">' + L('Lune', 'Moon') + '</text>' +
+    '<path class="fx-path" d="' + d + '"/>' + dots + '</svg>';
+}
+function elapsed(f, s){ var ms = Date.parse(s.t) - Date.parse(f.steps[0].t), h = Math.round(ms / 36e5), j = Math.floor(h / 24);
+  return 'T+ ' + (j ? j + L(' j ', ' d ') : '') + (h % 24) + ' h'; }
+function utc(s){ var d = new Date(s.t); return (s.approx ? '≈ ' : '') + d.toLocaleString(OBS_LANG === 'en' ? 'en-GB' : 'fr-FR', { day:'numeric', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit', timeZone:'UTC' }) + (OBS_LANG === 'en' ? ' UTC' : ' TU'); }
+function flightBody(f){
+  var k = FS[f.id] || 0, s = f.steps[k];
+  return '<figure class="fx-fig">' + flightSvg(f, k) + '<figcaption>' + L('Schéma de principe : ni les distances, ni les tailles, ni la forme exacte du trajet ne sont à l\'échelle. Les dates et heures des étapes viennent de la source citée.', 'Principle diagram: neither distances, sizes nor the exact shape of the path are to scale. The step dates and times come from the cited source.') + '</figcaption></figure>' +
+    '<div class="st-nav"><button class="m-b" data-step="' + (k - 1) + '"' + (k ? '' : ' disabled') + '>' + L('◀ Étape précédente', '◀ Previous step') + '</button><span class="st-count">' + L('Étape ', 'Step ') + (k + 1) + ' / ' + f.steps.length + '</span>' +
+    '<button class="m-b" data-step="' + (k + 1) + '"' + (k < f.steps.length - 1 ? '' : ' disabled') + '>' + L('Étape suivante ▶', 'Next step ▶') + '</button></div>' +
+    '<div class="st-card" aria-live="polite"><div class="st-time">' + esc(utc(s)) + ' · ' + esc(elapsed(f, s)) + '</div><h3>' + esc(s.title) + '</h3><p>' + links(s.text) + src(f.refs, s.ref) + '</p></div>' +
+    '<ol class="st-list">' + f.steps.map(function(x, i){ return '<li><button data-step="' + i + '" aria-current="' + (i === k ? 'step' : 'false') + '"><span class="st-i">' + (i + 1) + '</span><span>' + esc(x.title) + '<small>' + esc(utc(x)) + '</small></span></button></li>'; }).join('') + '</ol>';
+}
+function flightPage(f){
+  var v = MISSIONS.filter(function(m){ return m.id === f.vehicle; })[0];
+  return '<div class="sk wide flight" data-flight="' + f.id + '"><h2>' + esc(f.name) + '</h2><p class="lead">' + esc(f.lead) + '</p>' +
+    '<div id="fx-body">' + flightBody(f) + '</div>' +
+    '<h3>' + L('En bref', 'In brief') + '</h3><table class="sk-table"><tbody>' + f.facts.map(function(r){ return '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + links(OBS_NUM(r[1])) + src(f.refs, r[2]) + '</td></tr>'; }).join('') + '</tbody></table>' +
+    (v ? '<button class="cta" data-go="' + v.id + '">' + esc(v.name) + '<small>' + L('Le vaisseau en 3D, module par module.', 'The spacecraft in 3D, module by module.') + '</small></button>' : '') + '</div>';
+}
+function flight(id){ for (var i = 0; i < FLIGHTS.length; i++) if (FLIGHTS[i].id === id) return FLIGHTS[i]; return null; }
+document.addEventListener('click', function(e){
+  var b = e.target.closest && e.target.closest('.flight [data-step]'); if (!b || b.disabled) return;
+  var f = flight(b.closest('.flight').getAttribute('data-flight')); if (!f) return;
+  FS[f.id] = Math.max(0, Math.min(f.steps.length - 1, +b.getAttribute('data-step')));
+  document.getElementById('fx-body').innerHTML = flightBody(f);
+  var nb = document.querySelector('.flight [data-step="' + FS[f.id] + '"][aria-current]') || document.querySelector('.st-card'); if (nb && nb.focus) nb.focus();
+});
+
+var PAGES = { comparer:comparer, chronologie:chrono };
+return {
+  groupName:groupName,
+  flights:FLIGHTS,
+  page:function(r){ var f = flight(r); return f ? flightPage(f) : PAGES[r] ? PAGES[r]() : null; },
+  mount:function(){}
+};
+})();
+
+/* =================================================================
+   APPLICATION — en-tête, routage par ancre, page d'un véhicule (vue 3D + panneau).
+   Reprise du site Lanceurs (src/app.js là-bas). Tout part de MISSIONS (src/data-crewed.js).
+   En plus : onglet « Équipages », curseur d'années des stations (pièces datées, Viewer.parts) et onglet « Position »
+   (position du jour calculée par SGP4 à partir des éléments orbitaux de data/tle.json, comme EarthObservers).
+   Pages d'ensemble (Comparer, Chronologie, vols racontés) : src/views.js.
+================================================================= */
+(function(){
+'use strict';
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+/* titre et maison de l'en-tête : page d'accueil commune des sites (https://rolgim.github.io/), dans la même langue */
+document.querySelectorAll('.hub-link, .home-link').forEach(function(a){ a.href = 'https://rolgim.github.io/#' + OBS_LANG; });
+function launcher(id){ for (var i = 0; i < MISSIONS.length; i++) if (MISSIONS[i].id === id) return MISSIONS[i]; return null; }
+var T = OBS_T;
+/* anglais : nom court et note de la maquette (champs que socle/page/i18n.js ne reprend pas) */
+
+function isDark(){ var a = document.documentElement.getAttribute('data-theme'); return a ? a === 'dark' : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); }
+(function(){ try { var v = localStorage.getItem('cs-theme'); if (v === 'dark' || v === 'light') document.documentElement.setAttribute('data-theme', v); } catch(e){} })();
+
+/* vues d'ensemble : boutons fixes en haut à droite, même graisse quel que soit l'état */
+var VIEWS = [['vehicules', L('Véhicules', 'Vehicles')], ['comparer', L('Comparer', 'Compare')], ['chronologie', L('Chronologie', 'Timeline')], ['apollo11', 'Apollo 11'], ['artemis2', 'Artemis II']];
+function renderHeader(route){
+  var cur = launcher(route);
+  /* onglets rangés par famille (ordre fixé par views.js) : un écart avant le premier lanceur de chaque famille, dont le nom est dans l'infobulle */
+  var prev = null;
+  $('tabs').innerHTML = cur ? '<div class="trow" role="tablist" aria-label="' + L('Véhicule', 'Vehicle') + '">' + MISSIONS.map(function(m){
+    var g0 = m.group !== prev; prev = m.group;
+    return '<button class="tab' + (g0 ? ' g0' : '') + '" role="tab" title="' + esc(Views.groupName(m.group)) + '" data-go="' + m.id + '" aria-selected="' + (m.id === cur.id) + '">' + esc(m.short || m.name) + '<small>' + esc(m.year || '') + '</small></button>';
+  }).join('') + '</div>' : '';
+  $('views').innerHTML = '<div class="views">' + VIEWS.map(function(v){
+    var on = route === v[0] || (v[0] === 'vehicules' && cur);
+    return '<button class="vbtn" data-go="' + v[0] + '" aria-pressed="' + !!on + '">' + esc(v[1]) + '</button>';
+  }).join('') + '</div>';
+  var ll = OBS_LANG === 'en' ? 'Lire en français' : 'Read in English';
+  var h = '<button class="tab util lang" id="b-lang" title="' + ll + '" aria-label="' + ll + '" lang="' + (OBS_LANG === 'en' ? 'fr' : 'en') + '"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="10" r="7.6"/><path d="M2.4 10h15.2M10 2.4c2.2 2.1 3.3 4.6 3.3 7.6s-1.1 5.5-3.3 7.6M10 2.4C7.8 4.5 6.7 7 6.7 10s1.1 5.5 3.3 7.6"/></svg><span>' + (OBS_LANG === 'en' ? 'FR' : 'EN') + '</span></button>';
+  var dk = isDark(), lab = T(dk ? 'Passer au thème clair' : 'Passer au thème sombre');
+  h += '<button class="tab util theme" id="b-theme" title="' + lab + '" aria-label="' + lab + '"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">' +
+       (dk ? '<circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6"/>'
+           : '<path d="M16.6 12.1A7 7 0 0 1 7.9 3.4a7 7 0 1 0 8.7 8.7z" stroke-linejoin="round"/>') + '</svg></button>';
+  $('utils').innerHTML = h;
+}
+
+/* ---------- page d'un lanceur ---------- */
+var CREDITS_URL = 'https://github.com/Rolgim/CrewedSpaceflight/blob/main/CREDITS.md';
+function src(m, k){
+  var r = k && m.refs && m.refs[k];
+  return r ? ' <a class="src" href="' + esc(r.u) + '" rel="noopener" target="_blank" title="' + esc(r.t) + '">' + esc(r.p) + '</a>' : '';
+}
+function fiche(m){
+  var h = '<p class="desc">' + LaunchLinks.html(esc(m.desc || '')) + '</p>';
+  (m.sections || []).forEach(function(sec){
+    h += '<h3>' + esc(sec.title) + '</h3><table class="sk-table"><tbody>' + sec.rows.map(function(r){
+      return '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + LaunchLinks.html(esc(OBS_NUM(r[1]))) + src(m, r[2]) + '</td></tr>';
+    }).join('') + '</tbody></table>';
+  });
+  h += '<h3>' + L('Lanceurs', 'Launchers') + '</h3><p>' + LaunchLinks.html(esc(m.launchers)) + '</p>';
+  var fl = Views.flights.filter(function(f){ return f.vehicle === m.id; });
+  return h + '<p class="note">' + L('Valeurs vérifiées le', 'Values checked on') + ' ' + esc(m.checked) + '. ' + L('« ≈ » : valeur approchée. Un nom de lanceur souligné mène à sa page sur le site Lanceurs.', '“≈”: approximate value. An underlined launcher name leads to its page on the Launchers site.') + '</p>' +
+    fl.map(function(f){ return '<button class="cta" data-go="' + f.id + '">' + esc(f.name) + '<small>' + L('Le vol raconté étape par étape.', 'The flight told step by step.') + '</small></button>'; }).join('') +
+    '<button class="cta" data-go="comparer">' + L('Comparer', 'Compare') + '<small>' + L('Tous les véhicules habités : équipage, dimensions, masse, lanceurs.', 'All crewed vehicles: crew, dimensions, mass, launchers.') + '</small></button>';
+}
+function partsHtml(m, sel){
+  return '<ul class="parts">' + m.parts.map(function(p){
+    var on = p.key === sel;
+    return '<li class="part' + (on ? ' on' : '') + (p.date && MS.year && +p.date.slice(0, 4) > MS.year ? ' later' : '') + '"><button data-part="' + p.key + '" aria-expanded="' + on + '">' + esc(p.name) + (p.date ? ' <small>' + p.date.slice(0, 4) + '</small>' : '') + '</button>' +
+      (on ? '<div class="part-body"><p>' + esc(p.desc) + '</p>' + (p.facts.length ? '<ul>' + p.facts.map(function(f){ return '<li>' + esc(OBS_NUM(f[0])) + src(m, f[1]) + '</li>'; }).join('') + '</ul>' : '') + '</div>' : '') + '</li>';
+  }).join('') + '</ul>' + modelNote(m);
+}
+function modelNote(m){
+  return m.file ? '<p class="note">' + T('Maquette') + ' : <a href="' + esc(m.model.u) + '" rel="noopener" target="_blank">' + esc(m.model.src) + '</a> · ' + T('Licence') + ' : ' + esc(m.model.license) + ' · <a href="' + CREDITS_URL + '" rel="noopener" target="_blank">' + T('registre des crédits') + '</a>' + (m.model.note ? '<br>' + esc(m.model.note) : '') + '</p>'
+    : '';
+}
+var MS = { tab:'fiche', part:null, explode:0, year:0, run:!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) };
+/* stations : années où des éléments datés arrivent ; curseur de la première à l'année en cours */
+function years(m){ var d = m.parts.filter(function(p){ return p.date; }); if (d.length < 2) return null;
+  var y0 = Math.min.apply(null, d.map(function(p){ return +p.date.slice(0, 4); })); return [y0, new Date().getUTCFullYear()]; }
+function visibleKeys(m){ return MS.year ? m.parts.filter(function(p){ return !p.date || +p.date.slice(0, 4) <= MS.year; }).map(function(p){ return p.key; }) : null; }
+function yearLabel(m){ var k = visibleKeys(m), n = k ? k.length : m.parts.length;
+  return (MS.year || years(m)[1]) + ' · ' + n + ' ' + L(n > 1 ? 'éléments' : 'élément', n > 1 ? 'elements' : 'element'); }
+function tabs(m){ var t = ['fiche']; if (m.parts.length > 1) t.push('parts'); if (m.crews.length) t.push('crews'); if (m.norad) t.push('pos'); return t; }
+var TABN = { fiche:L('Fiche', 'Facts'), parts:L('Modules', 'Modules'), crews:L('Équipages', 'Crews'), pos:L('Position', 'Position') };
+function launcherPage(m){
+  if (MS.mid !== m.id){ MS.part = null; MS.mid = m.id; MS.year = 0; if (tabs(m).indexOf(MS.tab) < 0) MS.tab = 'fiche'; }   /* le module choisi ne passe pas d'un véhicule à l'autre */
+  var Y = years(m);
+  return '<div class="mission"><section id="stage" class="m-stage" aria-label="' + L('Vue 3D du véhicule', '3D view of the vehicle') + '">' +
+    '<div class="m-hud"><div class="m-name">' + esc(m.name) + '</div><div class="m-sub">' + esc(m.agency) + '</div></div>' +
+    '<p class="m-msg" id="m-msg" hidden></p>' +
+    '<div class="m-tools" role="toolbar" aria-label="' + L('Affichage', 'Display') + '">' +
+      (Y ? '<label class="m-ex m-year" title="' + L('Assemblage année par année', 'Assembly year by year') + '"><span class="lbl" id="m-ylab">' + esc(yearLabel(m)) + '</span><input id="m-year" type="range" min="' + Y[0] + '" max="' + Y[1] + '" step="1" value="' + (MS.year || Y[1]) + '" aria-label="' + L('Année de l\'assemblage', 'Assembly year') + '" aria-valuetext="' + esc(yearLabel(m)) + '"></label>' : '') +
+      (m.file && m.parts.length > 1 ? '<label class="m-ex" title="' + L('Écarter les modules', 'Move the modules apart') + '">' + ICO.ex + '<span class="lbl">' + L('Éclater', 'Explode') + '</span><input id="m-explode" type="range" min="0" max="100" value="' + Math.round(MS.explode*100) + '" aria-label="' + L('Écarter les modules', 'Move the modules apart') + '"></label>' : '') +
+      '<button class="m-b" id="m-reset" title="' + L('Recadrer', 'Reframe') + '">' + ICO.reset + '<span class="lbl">' + L('Recadrer', 'Reframe') + '</span></button>' +
+      '<button class="m-b" id="m-run" aria-pressed="' + !MS.run + '" title="' + L('Pause', 'Pause') + '">' + ICO.pause + '<span class="lbl">' + L('Pause', 'Pause') + '</span></button></div>' +
+    '<p class="m-hint">' + (m.parts.length > 1 ? L('Glisser pour tourner, molette pour zoomer, cliquer un module pour l\'identifier', 'Drag to rotate, scroll to zoom, click a module to identify it') : L('Glisser pour tourner, molette pour zoomer', 'Drag to rotate, scroll to zoom')) + '</p>' +
+    '</section><aside class="m-panel"><h2 class="sr-only">' + esc(m.name) + '</h2>' +
+    '<div class="ptl-row"><div class="ptl" role="tablist" aria-label="' + L('Contenu du panneau', 'Panel content') + '">' +
+      tabs(m).map(function(k){ return '<button class="ptab" role="tab" data-ptab="' + k + '" aria-selected="' + (MS.tab === k) + '">' + TABN[k] + (k === 'parts' ? ' <small>' + m.parts.length + '</small>' : '') + '</button>'; }).join('') +
+    '</div></div><div id="m-body">' + body(m) + '</div></aside></div>';
+}
+function body(m){ return MS.tab === 'parts' ? partsHtml(m, MS.part) : MS.tab === 'crews' ? crewsHtml(m) : MS.tab === 'pos' ? Pos.html(m) : fiche(m); }
+function crewsHtml(m){
+  return '<p class="desc">' + L('Équipages cités nommément par la source : noms, agences et dates de lancement seulement.', 'Crews named by the source: names, agencies and launch dates only.') + '</p><table class="sk-table crew-tab"><tbody>' +
+    m.crews.map(function(c){ return '<tr><th scope="row">' + esc(c.f) + '<small>' + esc(new Date(c.d + 'T00:00:00Z').toLocaleDateString(OBS_LANG === 'en' ? 'en-GB' : 'fr-FR', { day:'numeric', month:'long', year:'numeric', timeZone:'UTC' })) + '</small></th><td>' + esc(c.n) + src(m, c.ref) + '</td></tr>'; }).join('') + '</tbody></table>';
+}
+/* icônes de la barre d'outils de la vue 3D (mêmes traits que celles d'Observatories) */
+var ICO = (function(){ function i(d){ return '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false">' + d + '</svg>'; }
+  return { ex:i('<rect x="5.5" y="5.5" width="5" height="5"/><path d="M8 3.6V1M8 15v-2.6M3.6 8H1M15 8h-2.6"/>'), reset:i('<path d="M1.5 5.5v-4h4M14.5 5.5v-4h-4M1.5 10.5v4h4M14.5 10.5v4h-4"/>'), pause:i('<path d="M5.5 3.5v9M10.5 3.5v9"/>') }; })();
+var NOGL = L('La vue 3D demande WebGL, indisponible ici. La fiche reste lisible à droite.', 'The 3D view needs WebGL, which is unavailable here. The facts remain readable on the right.');
+function mountLauncher(m){
+  var msg = $('m-msg');
+  if (MS.tab === 'pos') Pos.start(m);
+  if (!Viewer.available()){ msg.hidden = false; msg.textContent = NOGL; return; }
+  Viewer.open($('stage'), m, {
+    onPick:function(k){ MS.part = k; MS.tab = 'parts'; renderPanel(m); },
+    onState:function(st){ msg.hidden = st === 'ready'; msg.textContent = st === 'loading' ? L('Chargement de la maquette…', 'Loading the model…') : st === 'nogl' ? NOGL : st === 'error' ? L('La maquette n\'a pas pu être chargée.', 'The model could not be loaded.') : ''; }
+  });
+  Viewer.select(MS.part); Viewer.explode(MS.explode); Viewer.run(MS.run); Viewer.parts(visibleKeys(m));
+  if ($('m-explode')) $('m-explode').addEventListener('input', function(e){ MS.explode = e.target.value / 100; Viewer.explode(MS.explode); });
+  /* curseur d'années : seuls les éléments arrivés à la fin de l'année choisie restent affichés */
+  if ($('m-year')) $('m-year').addEventListener('input', function(e){ var Y = years(m); MS.year = +e.target.value >= Y[1] ? 0 : +e.target.value;
+    Viewer.parts(visibleKeys(m)); var t = yearLabel(m); $('m-ylab').textContent = t; e.target.setAttribute('aria-valuetext', t); if (MS.tab === 'parts') renderPanel(m); });
+  $('m-reset').addEventListener('click', function(){ Viewer.reset(m); });
+  /* pause : arrête la rotation (WCAG 2.2.2) */
+  $('m-run').addEventListener('click', function(e){ MS.run = !MS.run; Viewer.run(MS.run); e.currentTarget.setAttribute('aria-pressed', String(!MS.run)); });
+}
+function renderPanel(m){
+  if (tabs(m).indexOf(MS.tab) < 0) MS.tab = 'fiche';
+  document.querySelectorAll('.m-panel [data-ptab]').forEach(function(b){ b.setAttribute('aria-selected', String(b.getAttribute('data-ptab') === MS.tab)); });
+  Pos.stop();
+  $('m-body').innerHTML = body(m);
+  if (MS.tab === 'pos') Pos.start(m);
+}
+
+function currentRoute(){ return (location.hash || '').replace(/^#/, '').replace(/^(en|fr)-/, ''); }
+function route(){
+  Pos.stop();
+  var r = currentRoute() || 'iss';
+  if (r === 'vehicules'){ r = window.LN_LAST || 'iss'; history.replaceState(null, '', '#' + ((location.hash.match(/^#((?:en|fr)-)/) || [])[1] || '') + r); }   /* « Véhicules » ouvre le dernier véhicule vu */
+  var m = launcher(r);
+  if (m) window.LN_LAST = m.id;
+  var xp = !m && Views.page(r);
+  if (!m && !xp){ r = 'comparer'; xp = Views.page(r); }
+  renderHeader(m ? m.id : r);
+  $('page').innerHTML = m ? launcherPage(m) : xp;
+  $('page').classList.toggle('is-mission', !!m);
+  if (m) mountLauncher(m); else Views.mount(r);
+  var h2 = $('page').querySelector('h2');
+  document.title = (h2 ? h2.textContent + ' · ' : '') + L('Vols habités', 'Crewed Spaceflight');
+  $('live').textContent = h2 ? h2.textContent : '';
+}
+
+document.addEventListener('click', function(e){
+  var el = e.target.closest ? e.target.closest('#b-lang,#b-theme,[data-go],[data-ptab],[data-part]') : null;
+  if (!el) return;
+  var cm = launcher(currentRoute());
+  if (el.hasAttribute('data-ptab') && cm){ MS.tab = el.getAttribute('data-ptab'); renderPanel(cm); return; }
+  if (el.hasAttribute('data-part') && cm){ var k = el.getAttribute('data-part'); MS.part = MS.part === k ? null : k; Viewer.select(MS.part); renderPanel(cm); var b = document.querySelector('[data-part="' + k + '"]'); if (b) b.focus(); return; }
+  if (el.id === 'b-lang'){ var nl = OBS_LANG === 'en' ? 'fr' : 'en'; try { localStorage.setItem('cs-lang', nl); } catch(x){} location.hash = nl + '-' + currentRoute(); location.reload(); return; }
+  if (el.id === 'b-theme'){ var nt = isDark() ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', nt); try { localStorage.setItem('cs-theme', nt); } catch(x){} route(); $('b-theme').focus(); return; }
+  if (el.tagName === 'A') return;
+  location.hash = el.getAttribute('data-go');
+});
+/* onglets des lanceurs : flèches gauche/droite, début, fin (motif « tablist ») */
+document.addEventListener('keydown', function(e){
+  var t = e.target.closest && e.target.closest('#tabs [role="tab"]'); if (!t) return;
+  var all = [].slice.call(document.querySelectorAll('#tabs [role="tab"]')), i = all.indexOf(t), n = all.length, j = -1;
+  if (e.key === 'ArrowRight') j = (i + 1) % n; else if (e.key === 'ArrowLeft') j = (i - 1 + n) % n; else if (e.key === 'Home') j = 0; else if (e.key === 'End') j = n - 1;
+  if (j < 0) return; e.preventDefault(); location.hash = all[j].getAttribute('data-go');
+  setTimeout(function(){ var a = document.querySelector('#tabs [aria-selected="true"]'); if (a) a.focus(); }, 0);
+});
+window.addEventListener('hashchange', route);
+OBS_I18N.static();
+route();
+window.__ln = { route:route, launcher:launcher };
+})();
+
+</script>
+</body>
+</html>
