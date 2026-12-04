@@ -32,7 +32,7 @@ function comparer(){
   /* volumes habitables à la même échelle : un carré par m³ arrondi, pour les vaisseaux dont le volume est cité */
   var vb = ships.filter(function(m){ return m.dims.vol; }).map(function(m){ var v = m.dims.vol.v, w = Math.sqrt(v) * 26;
     return '<div class="vol"><div class="vol-sq" style="width:' + w.toFixed(0) + 'px;height:' + w.toFixed(0) + 'px"></div><div class="vol-l"><a href="#' + m.id + '">' + esc(m.short) + '</a><br>' + approx(m.dims.vol) + n(v) + ' m³</div></div>'; }).join('');
-  return '<div class="sk wide"><h2>' + L('Comparer', 'Compare') + '</h2>' +
+  return '<div class="sk full"><h2>' + L('Comparer', 'Compare') + '</h2>' +
     '<p class="lead">' + L('Les véhicules habités côte à côte : équipage, dimensions, masse, volume et lanceurs. Un nom de lanceur souligné mène à sa page sur le site Lanceurs.', 'The crewed vehicles side by side: crew, dimensions, mass, volume and launchers. An underlined launcher name leads to its page on the Launchers site.') + '</p>' +
     '<h3>' + L('Vaisseaux', 'Spacecraft') + '</h3><div class="tab-wrap"><table class="sk-table cmp-tab">' + head(cols) + '<tbody>' + byGroup(ships).map(function(G){ return grpRow(G[0], 7) + G[1].map(rowS).join(''); }).join('') + '</tbody></table></div>' +
     '<p class="note">' + L('Longueur et diamètre du vaisseau complet en vol (capsule et module de service) ; navette : longueur et envergure de l\'orbiteur. Masse au lancement. Volume habitable de la capsule, quand la source le donne (Soyouz : module orbital et capsule).', 'Length and diameter of the complete spacecraft in flight (capsule and service module); Shuttle: length and wingspan of the orbiter. Launch mass. Habitable volume of the capsule, where the source gives it (Soyuz: orbital module and capsule).') + '</p>' +
@@ -45,7 +45,12 @@ function comparer(){
 /* ---------- Chronologie ---------- */
 function chrono(){
   var GR = byGroup(), Lm = MISSIONS;
-  var y0 = 1960, y1 = new Date().getUTCFullYear() + 1, W = 900, left = 150, right = 20, rowH = 34, gH = 30, top = 26;
+  /* la frise prend toute la largeur de la page et, si possible, toute la hauteur visible sous le titre (une unité SVG = un pixel) */
+  var pg = document.getElementById('page'), cs = pg && getComputedStyle(pg), W = 900, hAv = 600;
+  if (pg && pg.clientWidth){ W = pg.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); hAv = window.innerHeight - pg.getBoundingClientRect().top - 190; }
+  W = Math.max(600, Math.round(W));
+  var y0 = 1960, y1 = new Date().getUTCFullYear() + 1, left = 150, right = 20, gH = 30, top = 26;
+  var rowH = Math.max(30, Math.min(56, Math.floor((hAv - top - GR.length * gH) / Lm.length)));
   var X = function(d){ var t = typeof d === 'string' ? (+d.slice(0, 4) + ((+d.slice(5, 7) || 1) - 1) / 12) : d; return left + (t - y0) / (y1 - y0) * (W - left - right); };
   var H = top + Lm.length * rowH + GR.length * gH + 4, g = '';
   for (var y = y0; y <= y1; y += 10){ g += '<line class="fl-grid" x1="' + X(y).toFixed(1) + '" x2="' + X(y).toFixed(1) + '" y1="' + (top - 6) + '" y2="' + (H - 6) + '"/><text class="fl-year" x="' + X(y).toFixed(1) + '" y="' + (top - 10) + '" text-anchor="middle">' + y + '</text>'; }
@@ -62,8 +67,8 @@ function chrono(){
   });
   var rows = GR.map(function(G){ return grpRow(G[0], 4) + G[1].map(function(m){
     return '<tr><th scope="row"><a href="#' + m.id + '">' + esc(m.name) + '</a></th><td>' + esc(m.agency) + '</td><td>' + esc(date(m.first)) + src(m.refs, m.firstRef) + '</td><td>' + (m.last ? esc(date(m.last)) + src(m.refs, m.lastRef) : L('en service', 'in service')) + '</td></tr>'; }).join(''); }).join('');
-  return '<div class="sk wide"><h2>' + L('Chronologie', 'Timeline') + '</h2><p class="lead">' + L('La période de service de chaque véhicule : du premier au dernier vol habité pour les vaisseaux, du lancement du premier module à la rentrée pour les stations.', 'The service period of each vehicle: from the first to the last crewed flight for spacecraft, from the launch of the first module to re-entry for stations.') + '</p>' +
-    '<figure class="fl-fig"><svg viewBox="0 0 ' + W + ' ' + H + '" role="group" aria-label="' + L('Frise des véhicules habités', 'Timeline of the crewed vehicles') + '">' + g + '</svg></figure>' +
+  return '<div class="sk full"><h2>' + L('Chronologie', 'Timeline') + '</h2><p class="lead">' + L('La période de service de chaque véhicule : du premier au dernier vol habité pour les vaisseaux, du lancement du premier module à la rentrée pour les stations.', 'The service period of each vehicle: from the first to the last crewed flight for spacecraft, from the launch of the first module to re-entry for stations.') + '</p>' +
+    '<figure class="fl-fig"><svg viewBox="0 0 ' + W + ' ' + H + '" style="max-width:' + W + 'px" role="group" aria-label="' + L('Frise des véhicules habités', 'Timeline of the crewed vehicles') + '">' + g + '</svg></figure>' +
     '<p class="note">' + L('Barre foncée : en service ; barre claire : retiré. Point de couleur : début de service.', 'Dark bar: in service; light bar: retired. Coloured dot: start of service.') + '</p>' +
     '<div class="tab-wrap"><table class="sk-table cmp-tab"><thead><tr><th scope="col">' + L('Véhicule', 'Vehicle') + '</th><th scope="col">' + L('Agence, constructeur', 'Agency, builder') + '</th><th scope="col">' + L('Début', 'Start') + '</th><th scope="col">' + L('Fin', 'End') + '</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>';
 }
@@ -99,15 +104,15 @@ function elapsed(f, s){ var ms = Date.parse(s.t) - Date.parse(f.steps[0].t), h =
 function utc(s){ var d = new Date(s.t); return (s.approx ? '≈ ' : '') + d.toLocaleString(OBS_LANG === 'en' ? 'en-GB' : 'fr-FR', { day:'numeric', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit', timeZone:'UTC' }) + (OBS_LANG === 'en' ? ' UTC' : ' TU'); }
 function flightBody(f){
   var k = FS[f.id] || 0, s = f.steps[k];
-  return '<figure class="fx-fig">' + flightSvg(f, k) + '<figcaption>' + L('Schéma de principe : ni les distances, ni les tailles, ni la forme exacte du trajet ne sont à l\'échelle. Les dates et heures des étapes viennent de la source citée.', 'Principle diagram: neither distances, sizes nor the exact shape of the path are to scale. The step dates and times come from the cited source.') + '</figcaption></figure>' +
+  return '<div class="fx-grid"><figure class="fx-fig">' + flightSvg(f, k) + '<figcaption>' + L('Schéma de principe : ni les distances, ni les tailles, ni la forme exacte du trajet ne sont à l\'échelle. Les dates et heures des étapes viennent de la source citée.', 'Principle diagram: neither distances, sizes nor the exact shape of the path are to scale. The step dates and times come from the cited source.') + '</figcaption></figure><div class="fx-side">' +
     '<div class="st-nav"><button class="m-b" data-step="' + (k - 1) + '"' + (k ? '' : ' disabled') + '>' + L('◀ Étape précédente', '◀ Previous step') + '</button><span class="st-count">' + L('Étape ', 'Step ') + (k + 1) + ' / ' + f.steps.length + '</span>' +
     '<button class="m-b" data-step="' + (k + 1) + '"' + (k < f.steps.length - 1 ? '' : ' disabled') + '>' + L('Étape suivante ▶', 'Next step ▶') + '</button></div>' +
     '<div class="st-card" aria-live="polite"><div class="st-time">' + esc(utc(s)) + ' · ' + esc(elapsed(f, s)) + '</div><h3>' + esc(s.title) + '</h3><p>' + links(s.text) + src(f.refs, s.ref) + '</p></div>' +
-    '<ol class="st-list">' + f.steps.map(function(x, i){ return '<li><button data-step="' + i + '" aria-current="' + (i === k ? 'step' : 'false') + '"><span class="st-i">' + (i + 1) + '</span><span>' + esc(x.title) + '<small>' + esc(utc(x)) + '</small></span></button></li>'; }).join('') + '</ol>';
+    '<ol class="st-list">' + f.steps.map(function(x, i){ return '<li><button data-step="' + i + '" aria-current="' + (i === k ? 'step' : 'false') + '"><span class="st-i">' + (i + 1) + '</span><span>' + esc(x.title) + '<small>' + esc(utc(x)) + '</small></span></button></li>'; }).join('') + '</ol></div></div>';
 }
 function flightPage(f){
   var v = MISSIONS.filter(function(m){ return m.id === f.vehicle; })[0];
-  return '<div class="sk wide flight" data-flight="' + f.id + '"><h2>' + esc(f.name) + '</h2><p class="lead">' + esc(f.lead) + '</p>' +
+  return '<div class="sk full flight" data-flight="' + f.id + '"><h2>' + esc(f.name) + '</h2><p class="lead">' + esc(f.lead) + '</p>' +
     '<div id="fx-body">' + flightBody(f) + '</div>' +
     '<h3>' + L('En bref', 'In brief') + '</h3><table class="sk-table"><tbody>' + f.facts.map(function(r){ return '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + links(OBS_NUM(r[1])) + src(f.refs, r[2]) + '</td></tr>'; }).join('') + '</tbody></table>' +
     (v ? '<button class="cta" data-go="' + v.id + '">' + esc(v.name) + '<small>' + L('Le vaisseau en 3D, module par module.', 'The spacecraft in 3D, module by module.') + '</small></button>' : '') + '</div>';
@@ -122,8 +127,11 @@ document.addEventListener('click', function(e){
 });
 
 var PAGES = { comparer:comparer, chronologie:chrono };
+/* la frise se recalcule à la taille de la fenêtre */
+var rz = 0;
+window.addEventListener('resize', function(){ clearTimeout(rz); rz = setTimeout(function(){ var f = document.querySelector('#page .fl-fig'); if (f && window.__ln) window.__ln.route(); }, 200); });
 return {
-  groupName:groupName,
+  groupName:groupName, byGroup:byGroup,
   flights:FLIGHTS,
   page:function(r){ var f = flight(r); return f ? flightPage(f) : PAGES[r] ? PAGES[r]() : null; },
   mount:function(){}
