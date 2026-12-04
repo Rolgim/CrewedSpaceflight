@@ -22,12 +22,16 @@ function isDark(){ var a = document.documentElement.getAttribute('data-theme'); 
 var VIEWS = [['vehicules', L('Véhicules', 'Vehicles')], ['comparer', L('Comparer', 'Compare')], ['chronologie', L('Chronologie', 'Timeline')], ['apollo11', 'Apollo 11'], ['artemis2', 'Artemis II']];
 function renderHeader(route){
   var cur = launcher(route);
-  /* onglets rangés par famille (ordre fixé par views.js) : un écart avant le premier lanceur de chaque famille, dont le nom est dans l'infobulle */
-  var prev = null;
-  $('tabs').innerHTML = cur ? '<div class="trow" role="tablist" aria-label="' + L('Véhicule', 'Vehicle') + '">' + MISSIONS.map(function(m){
-    var g0 = m.group !== prev; prev = m.group;
-    return '<button class="tab' + (g0 ? ' g0' : '') + '" role="tab" title="' + esc(Views.groupName(m.group)) + '" data-go="' + m.id + '" aria-selected="' + (m.id === cur.id) + '">' + esc(m.short || m.name) + '<small>' + esc(m.year || '') + '</small></button>';
-  }).join('') + '</div>' : '';
+  /* véhicules regroupés par pays ou région : un bouton par groupe, qui déroule la liste de ses véhicules ;
+     un groupe d'un seul véhicule (ISS, Tiangong) est un bouton direct. Le groupe du véhicule affiché est en couleur. */
+  $('tabs').innerHTML = cur ? '<nav class="trow grow" aria-label="' + L('Véhicules', 'Vehicles') + '">' + Views.byGroup().map(function(G){
+    var ms = G[1], on = ms.indexOf(cur) >= 0;
+    if (ms.length === 1) return '<button class="tab" data-go="' + ms[0].id + '" aria-current="' + (on ? 'page' : 'false') + '">' + esc(ms[0].short || ms[0].name) + '<small>' + esc(ms[0].year || '') + '</small></button>';
+    return '<button class="tab gbtn" data-menu="' + G[0] + '" aria-haspopup="true" aria-expanded="false" aria-current="' + (on ? 'true' : 'false') + '">' + esc(Views.groupName(G[0])) +
+      '<small>' + (on ? esc(cur.short || cur.name) : ms.length + ' ' + L('véhicules', 'vehicles')) + '</small><svg class="caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>' +
+      '<div class="gmenu" id="gm-' + G[0] + '" hidden>' + ms.map(function(m){
+        return '<button data-go="' + m.id + '" aria-current="' + (m === cur ? 'page' : 'false') + '">' + esc(m.short || m.name) + '<small>' + esc(m.year || '') + '</small></button>'; }).join('') + '</div>';
+  }).join('') + '</nav>' : '';
   $('views').innerHTML = '<div class="views">' + VIEWS.map(function(v){
     var on = route === v[0] || (v[0] === 'vehicules' && cur);
     return '<button class="vbtn" data-go="' + v[0] + '" aria-pressed="' + !!on + '">' + esc(v[1]) + '</button>';
@@ -160,13 +164,29 @@ document.addEventListener('click', function(e){
   if (el.tagName === 'A') return;
   location.hash = el.getAttribute('data-go');
 });
-/* onglets des lanceurs : flèches gauche/droite, début, fin (motif « tablist ») */
+/* menus déroulants des groupes de véhicules : placés en position fixe sous leur bouton (la rangée d'onglets défile horizontalement) */
+function closeMenus(back){ var o = document.querySelector('#tabs .gbtn[aria-expanded="true"]'); if (!o) return; o.setAttribute('aria-expanded', 'false'); $('gm-' + o.getAttribute('data-menu')).hidden = true; if (back) o.focus(); }
+function openMenu(b, focusFirst){
+  closeMenus(); var mn = $('gm-' + b.getAttribute('data-menu')), r = b.getBoundingClientRect();
+  b.setAttribute('aria-expanded', 'true'); mn.hidden = false;
+  mn.style.top = Math.round(r.bottom) + 'px'; mn.style.left = Math.round(Math.max(4, Math.min(r.left, innerWidth - mn.offsetWidth - 4))) + 'px';
+  var f = mn.querySelector('[aria-current="page"]') || mn.querySelector('button'); if (focusFirst && f) f.focus();
+}
+document.addEventListener('click', function(e){
+  var b = e.target.closest && e.target.closest('#tabs .gbtn');
+  if (b){ if (b.getAttribute('aria-expanded') === 'true') closeMenus(); else openMenu(b, e.detail === 0); return; }
+  closeMenus();
+}, true);
+window.addEventListener('resize', function(){ closeMenus(); });
 document.addEventListener('keydown', function(e){
-  var t = e.target.closest && e.target.closest('#tabs [role="tab"]'); if (!t) return;
-  var all = [].slice.call(document.querySelectorAll('#tabs [role="tab"]')), i = all.indexOf(t), n = all.length, j = -1;
-  if (e.key === 'ArrowRight') j = (i + 1) % n; else if (e.key === 'ArrowLeft') j = (i - 1 + n) % n; else if (e.key === 'Home') j = 0; else if (e.key === 'End') j = n - 1;
-  if (j < 0) return; e.preventDefault(); location.hash = all[j].getAttribute('data-go');
-  setTimeout(function(){ var a = document.querySelector('#tabs [aria-selected="true"]'); if (a) a.focus(); }, 0);
+  if (e.key === 'Escape'){ closeMenus(true); return; }
+  var mn = e.target.closest && e.target.closest('.gmenu');
+  if (mn && (e.key === 'ArrowDown' || e.key === 'ArrowUp')){
+    var all = [].slice.call(mn.querySelectorAll('button')), i = all.indexOf(e.target);
+    e.preventDefault(); all[(i + (e.key === 'ArrowDown' ? 1 : all.length - 1)) % all.length].focus(); return;
+  }
+  var g = e.target.closest && e.target.closest('#tabs .gbtn');
+  if (g && e.key === 'ArrowDown'){ e.preventDefault(); openMenu(g, true); }
 });
 window.addEventListener('hashchange', route);
 OBS_I18N.static();
