@@ -1,7 +1,7 @@
 {
   "source": "https://github.com/Rolgim/rolgim.github.io",
   "path": "socle",
-  "commit": "14293c898a96e4201458d65bd6dd15dbedf8c326",
+  "commit": "7f9cc6c1c07b52692871d548f282805e9b4932a0",
   "files": {
     "README.md": "9cde5386c1fcfcd966c72e2d18fce709550195794b259c1d81265020bb10e3e5",
     "build.js": "1941d124e6deeca695e0b5aa75dc2aa3a907f218c0fa240fc95de9114c2162a3",
