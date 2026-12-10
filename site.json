@@ -33,5 +33,16 @@
     "position.js",
     "views.js",
     "app.js"
-  ]
+  ],
+  "timeline": {
+    "kind": [
+      "véhicules habités",
+      "crewed spacecraft"
+    ],
+    "js": [
+      "socle:lang.js",
+      "@registry",
+      "timeline.js"
+    ]
+  }
 }
