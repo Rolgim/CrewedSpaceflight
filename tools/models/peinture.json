@@ -1,0 +1,208 @@
+{
+ "_": "Règles de paint_islands.mjs pour les maquettes livrées sans couleurs (16/12/2026). Couleurs approchées, choisies d'après les photos ; signalées dans CREDITS.md. Rejouer : depuis socle/models, node ../../tools/models/paint_islands.mjs ../../models/<id>.glb ../../models/<id>.glb \"$(node -p \"JSON.stringify(require('../../tools/models/peinture.json').<id>)\")\" (sur la maquette non peinte).",
+ "tiangong": [
+  [
+   "i.flat<0.12 && i.d[0]>0.04 && i.d[1]>0.02",
+   {
+    "c": [
+     38,
+     52,
+     96
+    ],
+    "metal": 0.2,
+    "rough": 0.45,
+    "name": "panneaux solaires repliés"
+   }
+  ],
+  [
+   "i.d[0]>0.12",
+   {
+    "c": [
+     238,
+     238,
+     232
+    ],
+    "metal": 0,
+    "rough": 0.7,
+    "name": "coque blanche"
+   }
+  ],
+  [
+   "i.d[0]<0.03 || i.d[1]<0.01",
+   {
+    "c": [
+     95,
+     95,
+     100
+    ],
+    "metal": 0.5,
+    "rough": 0.4,
+    "name": "détails métalliques"
+   }
+  ],
+  [
+   "1",
+   {
+    "c": [
+     190,
+     190,
+     188
+    ],
+    "metal": 0.2,
+    "rough": 0.55,
+    "name": "équipements"
+   }
+  ]
+ ],
+ "mir": [
+  [
+   "i.flat<0.1 && i.d[0]>0.05",
+   {
+    "c": [
+     30,
+     45,
+     95
+    ],
+    "metal": 0.2,
+    "rough": 0.45,
+    "name": "panneaux solaires"
+   }
+  ],
+  [
+   "i.d[0]>0.06",
+   {
+    "c": [
+     232,
+     230,
+     220
+    ],
+    "metal": 0,
+    "rough": 0.7,
+    "name": "modules"
+   }
+  ],
+  [
+   "1",
+   {
+    "c": [
+     140,
+     140,
+     145
+    ],
+    "metal": 0.4,
+    "rough": 0.5,
+    "name": "détails métalliques"
+   }
+  ]
+ ],
+ "mercury": [
+  [
+   "i.part===\"retro\" && i.tris<400",
+   {
+    "c": [
+     205,
+     205,
+     210
+    ],
+    "metal": 0.6,
+    "rough": 0.35,
+    "name": "sangles"
+   }
+  ],
+  [
+   "i.part===\"retro\"",
+   {
+    "c": [
+     60,
+     60,
+     64
+    ],
+    "metal": 0.3,
+    "rough": 0.5,
+    "name": "bloc de rétrofusées"
+   }
+  ],
+  [
+   "i.d[0]>0.25 && i.flat<0.1",
+   {
+    "c": [
+     150,
+     110,
+     70
+    ],
+    "metal": 0.2,
+    "rough": 0.8,
+    "name": "bouclier thermique"
+   }
+  ],
+  [
+   "i.d[0]>0.15",
+   {
+    "c": [
+     34,
+     34,
+     38
+    ],
+    "metal": 0.3,
+    "rough": 0.45,
+    "name": "bardeaux noirs"
+   }
+  ],
+  [
+   "1",
+   {
+    "c": [
+     170,
+     170,
+     175
+    ],
+    "metal": 0.5,
+    "rough": 0.4,
+    "name": "détails métalliques"
+   }
+  ]
+ ],
+ "shuttle": [
+  [
+   "f:f.low[2] && !f.high[2] && f.c[2]<0.4",
+   {
+    "c": [
+     28,
+     28,
+     30
+    ],
+    "metal": 0,
+    "rough": 0.8,
+    "name": "tuiles noires (ventre)"
+   }
+  ],
+  [
+   "f:f.c[1]>0.965",
+   {
+    "c": [
+     28,
+     28,
+     30
+    ],
+    "metal": 0,
+    "rough": 0.8,
+    "name": "tuiles noires (nez)"
+   }
+  ]
+ ],
+ "soyuz": [
+  [
+   "i.mat===\"soyuz_green\"",
+   {
+    "c": [
+     188,
+     188,
+     180
+    ],
+    "metal": 0.2,
+    "rough": 0.6,
+    "name": "isolant gris (au lieu du vert de la maquette)"
+   }
+  ]
+ ]
+}
