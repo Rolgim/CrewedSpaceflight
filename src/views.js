@@ -1,5 +1,5 @@
 /* =================================================================
-   VUES D'ENSEMBLE — « Comparer » (tableaux), « Chronologie » (frise des périodes de service) et les vols racontés étape par étape
+   VUES D'ENSEMBLE — « Comparer » (tableaux), « Chronologie » (frise des périodes de service), « Astronautes » et les vols racontés étape par étape
    (Apollo 11, Artemis II : src/data-flights.js). Tout part de MISSIONS (src/data-crewed.js) et de FLIGHTS.
    Views.page(route) -> HTML ou null ; Views.mount(route) après insertion.
 ================================================================= */
@@ -126,7 +126,78 @@ document.addEventListener('click', function(e){
   var nb = document.querySelector('.flight [data-step="' + FS[f.id] + '"][aria-current]') || document.querySelector('.st-card'); if (nb && nb.focus) nb.focus();
 });
 
-var PAGES = { comparer:comparer, chronologie:chrono };
+/* ---------- Astronautes (src/data-astronauts.js) : fiches filtrables par pays, triables ; portraits sous licence libre (data/astronautes.json) ---------- */
+var AS = { g:'all', sort:'first' };
+function hm(t){ var d = t[0], h = t[1], m = t[2];
+  if (d >= 1) return n(d) + (OBS_LANG === 'en' ? (d > 1 ? ' days' : ' day') : (d > 1 ? ' jours' : ' jour')) + (h ? ' ' + h + ' h' : '');
+  return (h ? h + ' h ' : '') + m + ' min'; }
+function mins(a){ return a.time[0] * 1440 + a.time[1] * 60 + a.time[2]; }
+function firstYear(a){ return a.flights[0][1] * 100 + (a.m || 0); }
+/* noms propres français (ou espagnols) marqués dans leur langue : lecteurs d'écran, et contrôle de traduction (tools/i18n-scan.js) */
+function nameLang(a){ var l = a.lang || (a.g === 'fr' ? 'fr' : ''); return l && l !== OBS_LANG ? ' lang="' + l + '"' : ''; }
+function initials(s){ return s.split(/[\s-]+/).filter(Boolean).map(function(w){ return w[0]; }).slice(0, 2).join(''); }
+function portrait(a){
+  var P = ((window.DATA_FILES || {}).astronautes || { items:{} }).items[a.id];
+  if (P && P.status === 'ok') return '<figure class="as-ph"><img src="' + esc(P.file) + '" alt="' + esc(L('Portrait de ', 'Portrait of ') + a.name) + '" loading="lazy" width="' + (P.w || 240) + '" height="' + (P.h || 300) + '"></figure>';
+  return '<figure class="as-ph as-none"><span class="as-ini" aria-hidden="true">' + esc(initials(a.name)) + '</span><figcaption class="sr-only">' + L('Pas de portrait sous licence libre', 'No portrait under a free licence') + '</figcaption></figure>';
+}
+function photoCredit(a){
+  var P = ((window.DATA_FILES || {}).astronautes || { items:{} }).items[a.id];
+  if (!P || P.status !== 'ok') return '<p class="as-cr">' + L('Pas de portrait : aucun sous licence libre trouvé.', 'No portrait: none found under a free licence.') + '</p>';
+  return '<p class="as-cr">' + L('Photo', 'Photo') + ' : <span lang="und">' + esc(P.credit) + '</span> · <a href="' + esc(P.page) + '" rel="noopener" target="_blank">' + esc(P.license) + '</a>' + (P.cropped ? ' · ' + L('recadrée', 'cropped') : '') + '</p>';
+}
+function flightLink(f){
+  var lab = esc(f[0]) + (f[3] ? ' · ' + L('mission', 'mission') + ' <span lang="' + f[4] + '">' + esc(f[3]) + '</span>' : '') + ' <small>' + f[1] + '</small>';
+  return '<li>' + (f[2] ? '<a class="ln-link" href="#' + f[2] + '">' + lab + '</a>' : lab) + '</li>';
+}
+function card(a, max){
+  var w = Math.max(0.4, mins(a) / max * 100);
+  return '<li class="as-card">' + portrait(a) + '<div class="as-b"><h3' + nameLang(a) + '>' + esc(a.name) + '</h3>' +
+    '<p class="as-meta">' + esc(a.country) + ' · ' + esc(a.agency) + ' · ' + a.born + (a.died ? '–' + a.died : '') + '</p>' +
+    '<p class="as-first">' + esc(a.first) + '</p>' +
+    '<div class="as-k">' + L('Temps dans l\'espace', 'Time in space') + '</div><div class="as-t">' + (a.approx ? '≈ ' : '') + esc(hm(a.time)) + src({ r:a.ref }, 'r') + '</div>' +
+    '<div class="as-bar" aria-hidden="true"><span style="width:' + w.toFixed(2) + '%"></span></div>' +
+    '<div class="as-k">' + (a.flights.length > 1 ? L('Vols', 'Flights') : L('Vol', 'Flight')) + '</div><ul class="as-fl">' + a.flights.map(flightLink).join('') + '</ul>' +
+    photoCredit(a) + '</div></li>';
+}
+function astroList(){
+  var list = ASTRONAUTS.filter(function(a){ return AS.g === 'all' || a.g === AS.g; }).slice();
+  var gi = {}; ASTRO_GROUPS.forEach(function(g, i){ gi[g[0]] = i; });
+  list.sort(AS.sort === 'time' ? function(a, b){ return mins(b) - mins(a); } :
+    AS.sort === 'name' ? function(a, b){ return a.name.localeCompare(b.name, OBS_LANG); } :
+    function(a, b){ return firstYear(a) - firstYear(b); });
+  return list;
+}
+function astroGrid(){
+  var max = Math.max.apply(null, ASTRONAUTS.map(mins)), list = astroList();
+  return '<p class="as-count" id="as-count">' + list.length + ' ' + L(list.length > 1 ? 'astronautes' : 'astronaute', list.length > 1 ? 'astronauts' : 'astronaut') + '</p>' +
+    '<ul class="as-grid">' + list.map(function(a){ return card(a, max); }).join('') + '</ul>';
+}
+function astronautes(){
+  var cnt = function(g){ return ASTRONAUTS.filter(function(a){ return a.g === g; }).length; };
+  var chips = [['all', L('Tous', 'All'), ASTRONAUTS.length]].concat(ASTRO_GROUPS.map(function(g){ return [g[0], g[1], cnt(g[0])]; }));
+  return '<div class="sk full astro"><h2>' + L('Astronautes', 'Astronauts') + '</h2>' +
+    '<p class="lead">' + L('Une quarantaine de femmes et d\'hommes qui ont marqué les vols habités : les pionniers, les records, les astronautes français et les équipages des véhicules de ce site. Ce n\'est pas une liste complète : plus de 700 personnes sont allées dans l\'espace.', 'About forty women and men who shaped crewed spaceflight: the pioneers, the record holders, the French astronauts and the crews of the vehicles on this site. It is not a complete list: more than 700 people have been to space.') + '</p>' +
+    '<div class="as-tools"><div class="as-chips" role="group" aria-label="' + L('Filtrer par pays', 'Filter by country') + '">' +
+      chips.map(function(c){ return '<button class="as-chip" data-asg="' + c[0] + '" aria-pressed="' + (AS.g === c[0]) + '">' + esc(c[1]) + ' <small>' + c[2] + '</small></button>'; }).join('') + '</div>' +
+      '<label class="as-sort">' + L('Trier', 'Sort') + ' <select id="as-sort">' +
+        [['first', L('par date du premier vol', 'by date of first flight')], ['time', L('par temps passé dans l\'espace', 'by time spent in space')], ['name', L('par nom', 'by name')]].map(function(o){ return '<option value="' + o[0] + '"' + (AS.sort === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') +
+      '</select></label></div>' +
+    '<div id="as-list" aria-live="polite">' + astroGrid() + '</div>' +
+    '<p class="note">' + L('Valeurs vérifiées le', 'Values checked on') + ' ' + esc(ASTRO_CHECKED) + ', ' + L('d\'après l\'article de Wikipédia (en anglais) de chaque personne, lien à côté du temps passé dans l\'espace. « ≈ » : valeur approchée (arrondie, ou vol récent). La barre sous le temps est à l\'échelle du record (Oleg Kononenko). Un nom de vol souligné mène à la page du vaisseau, de la station ou du vol sur ce site.', 'according to each person\'s Wikipedia article (in English), linked next to the time in space. “≈”: approximate value (rounded, or recent flight). The bar under the time is to the scale of the record (Oleg Kononenko). An underlined flight name leads to the page of the spacecraft, station or flight on this site.') + '<br>' +
+      L('Portraits : Wikimedia Commons, sous licence libre seulement (auteur et licence sous chaque photo, détail dans le ', 'Portraits: Wikimedia Commons, under a free licence only (author and licence under each photo, details in the ') + '<a href="https://github.com/Rolgim/CrewedSpaceflight/blob/main/CREDITS.md" rel="noopener" target="_blank">' + L('registre des crédits', 'credits register') + '</a>). ' + L('Sans portrait libre, les initiales le remplacent.', 'Without a free portrait, the initials stand in.') + '</p></div>';
+}
+document.addEventListener('click', function(e){
+  var b = e.target.closest && e.target.closest('.astro [data-asg]'); if (!b) return;
+  AS.g = b.getAttribute('data-asg');
+  document.querySelectorAll('.astro [data-asg]').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+  document.getElementById('as-list').innerHTML = astroGrid();
+});
+document.addEventListener('change', function(e){
+  if (e.target.id !== 'as-sort') return; AS.sort = e.target.value; document.getElementById('as-list').innerHTML = astroGrid();
+});
+
+var PAGES = { comparer:comparer, chronologie:chrono, astronautes:astronautes };
 /* la frise se recalcule à la taille de la fenêtre */
 var rz = 0;
 window.addEventListener('resize', function(){ clearTimeout(rz); rz = setTimeout(function(){ var f = document.querySelector('#page .fl-fig'); if (f && window.__ln) window.__ln.route(); }, 200); });

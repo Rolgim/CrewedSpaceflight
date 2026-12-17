@@ -11,7 +11,10 @@ Vostok, Soyouz, Mir, Mercury, Gemini, Apollo (vaisseau et module lunaire), la na
   en ce moment, calculé dans le navigateur (SGP4, satellite.js) à partir des éléments orbitaux de CelesTrak téléchargés chaque jour.
   Même onglet pour Tiangong.
 - **Apollo 11 et Artemis II** racontés étape par étape, avec les heures de la source et un schéma Terre-Lune (schéma de principe, signalé).
-- **Équipages** : noms, agences et dates seulement, quand la source les cite ; aucune photo.
+- **Équipages** : noms, agences et dates seulement, quand la source les cite ; aucune photo dans les fiches des véhicules.
+- **Astronautes** : une quarantaine de figures (pionniers, records, astronautes français, équipages des véhicules du site), filtrables par pays
+  et triables : vols (liens vers les véhicules), temps passé dans l'espace, « première » ou record, source. Portraits de Wikimedia Commons
+  sous licence libre seulement (domaine public, CC0, CC BY, CC BY-SA), auteur et licence sous chaque photo ; sinon, les initiales.
 - **Lanceurs** : chaque nom de lanceur présent sur le site Lanceurs devient un lien vers sa page (`socle/page/launchlinks.js`).
 - « Comparer » (équipage, dimensions, masse, volume, lanceurs) et « Chronologie » (périodes de service).
 
@@ -26,10 +29,12 @@ code sous licence Apache 2.0, licence de chaque média vérifiée et tracée ([C
 | `socle/` | copie du socle commun ([Rolgim/rolgim.github.io](https://github.com/Rolgim/rolgim.github.io), dossier `socle/`) : ne pas modifier ici (`node socle/check.js`) |
 | `src/data-crewed.js` | registre des véhicules : fiches, modules (datés pour l'ISS), équipages, sources, maquettes ; textes en deux langues avec `L('fr', 'en')` |
 | `src/data-flights.js` | Apollo 11 et Artemis II, étape par étape |
+| `src/data-astronauts.js` | page « Astronautes » : une entrée par personne, valeurs tirées de son article de Wikipédia (en anglais) |
+| `tools/data/fetch_portraits.py` | portraits (workflow « Portraits ») : licence lue sur Commons, refus de tout ce qui n'est pas libre ; écrit `data/astronautes.json`, `data/astro-*.jpg` et `tools/data/astronautes-verif.md` (valeurs des infobox, à comparer au registre) |
 | `src/app.js`, `src/views.js`, `src/position.js` | page d'un véhicule (vue 3D + panneau), pages d'ensemble et vols, position du jour |
 | `data/` | `tle.json` (éléments orbitaux, workflow « Données réelles », chaque jour), `tex-earth.jpg` (carte), `credits.json` |
 | `models/` | maquettes préparées (voir ci-dessous) |
-| `tools/smoke.js`, `tools/a11y.js`, `tools/i18n-scan.js` | tests dans un vrai navigateur (workflow « Tests ») |
+| `tools/smoke.js`, `tools/a11y.js`, `tools/i18n-scan.js` | tests dans un vrai navigateur (workflow « Tests ») ; `i18n-scan.js` est une copie de celui du socle qui ignore les textes marqués d'une autre langue (`lang=` : noms propres) |
 | `tools/credits.js` | écrit `CREDITS.md` et `data/credits.json` |
 
 ## Maquettes

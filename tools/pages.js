@@ -4,6 +4,6 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const IDS = [...fs.readFileSync(path.join(ROOT, 'src', 'data-crewed.js'), 'utf8').matchAll(/^    id:'(\w+)'/gm)].map(m => m[1]);
 const FLIGHTS = [...fs.readFileSync(path.join(ROOT, 'src', 'data-flights.js'), 'utf8').matchAll(/^    id:'(\w+)'/gm)].map(m => m[1]);
-const VIEWS = ['comparer', 'chronologie', ...FLIGHTS];
+const VIEWS = ['comparer', 'chronologie', 'astronautes', ...FLIGHTS];
 const PAGES = [...VIEWS, ...IDS];
 module.exports = { ROOT, IDS, INST: [], VIEWS, PAGES, ALL: PAGES };
