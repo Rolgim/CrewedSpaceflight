@@ -5,7 +5,8 @@ Lit src/data-astronauts.js (id, wp, photo facultatif). Pour chaque personne :
   1. lit l'infobox de l'article de Wikipédia en anglais (wp) : image, temps dans l'espace, missions ;
   2. prend le fichier « photo » s'il est donné, sinon l'image de l'infobox ;
   3. lit sa licence sur Commons (extmetadata de l'API) et ne le télécharge que si elle est libre :
-     domaine public, CC0, CC BY ou CC BY-SA (jamais NC ni ND, jamais « fair use ») ;
+     domaine public, CC0, CC BY ou CC BY-SA (jamais NC ni ND, jamais « fair use ») ; un portrait écarté à la relecture
+     (champ nophoto du registre, avec sa raison) n'est pas téléchargé ;
   4. enregistre une vignette (largeur 240 px, JPEG) dans data/astro-<id>.jpg.
 Écrit data/astronautes.json (auteur, licence, page de chaque portrait ; lu par la page et par tools/credits.js)
 et tools/data/astronautes-verif.md (valeurs des infobox, à comparer au registre ; licences refusées).
@@ -21,8 +22,9 @@ people = []
 for line in src.splitlines():
     m = re.match(r"\s*\{ id:'([\w-]+)', wp:'([^']+)'", line)
     if m:
-        ph = re.search(r"photo:'([^']+)'", line)
-        people.append({"id": m.group(1), "wp": m.group(2), "photo": ph.group(1) if ph else None})
+        ph, no = re.search(r"\bphoto:'([^']+)'", line), re.search(r"nophoto:'([^']+)'", line)
+        people.append({"id": m.group(1), "wp": m.group(2), "photo": ph.group(1) if ph else None, "no": no.group(1) if no else None,
+                       "credit": (re.search(r"pcredit:'([^']+)'", line) or [None, None])[1]})
 
 FREE = re.compile(r"^(public domain|pd\b|pd-|cc0|cc[ -]by(-sa)?[ -]\d)", re.I)
 def strip(s): return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s or ""))).strip()
@@ -54,12 +56,13 @@ for p in people:
         ii = pg["imageinfo"][0]; md = ii.get("extmetadata", {})
         g = lambda k: strip((md.get(k) or {}).get("value", ""))
         lic = g("LicenseShortName")
+        if p["no"]: status = "écarté à la relecture : " + p["no"]; raise ValueError(p["no"])
         if not FREE.search(lic) or re.search(r"\b(NC|ND)\b|fair use|non-free", lic + " " + g("UsageTerms"), re.I):
             status = "refusée (licence non libre)"; raise ValueError(lic)
         img = Image.open(io.BytesIO(S.get(ii["thumburl"], timeout=120).content)).convert("RGB")
         if img.width > 240: img = img.resize((240, round(img.height * 240 / img.width)), Image.LANCZOS)
         img.save(os.path.join(ROOT, "data", "astro-" + p["id"] + ".jpg"), "JPEG", quality=82)
-        artist = g("Artist") or g("Credit") or "auteur non indiqué"
+        artist = p["credit"] or g("Artist") or g("Credit") or "auteur non indiqué"
         out["items"][p["id"]] = {"file": "data/astro-" + p["id"] + ".jpg", "title": "File:" + fname.replace("_", " "), "page": ii["descriptionurl"],
             "credit": artist[:160], "license": lic, "license_url": g("LicenseUrl") or None, "attribution_required": g("AttributionRequired"),
             "restrictions": g("Restrictions"), "w": img.width, "h": img.height, "status": "ok"}
