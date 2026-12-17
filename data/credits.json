@@ -24,7 +24,7 @@
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "credit": "uperesito, Sketchfab",
    "fetched": "2026-11-30",
-   "transform": "téléchargée par l'API de Sketchfab (sonde du site Lanceurs, fetch_sketchfab.py), extraite de la maquette Apollo-Soyouz et coupée en trois modules d'après la hauteur de chaque face (cut.js), retournée (rot.mjs x 180) ; transformations figées, couleurs de base assombries pour l'éclairage du site, textures réduites (JPEG, 256 ou 512 px), géométrie quantifiée (prep.mjs) ; Soyouz 19 (version 7K-TM de 1975), extrait de la maquette Apollo-Soyouz, coupé en trois modules d'après la hauteur de chaque face et retourné. Les Soyouz MS d'aujourd'hui ont la même architecture. Échelle approchée.",
+   "transform": "téléchargée par l'API de Sketchfab (sonde du site Lanceurs, fetch_sketchfab.py), extraite de la maquette Apollo-Soyouz et coupée en trois modules d'après la hauteur de chaque face (cut.js), retournée (rot.mjs x 180) ; isolant thermique repeint en gris au lieu du vert de la maquette d'origine, couleur approchée (paint_islands.mjs, règles dans peinture.json) ; transformations figées, couleurs de base assombries pour l'éclairage du site, textures réduites (JPEG, 256 ou 512 px), géométrie quantifiée (prep.mjs) ; Soyouz 19 (version 7K-TM de 1975), extrait de la maquette Apollo-Soyouz, coupé en trois modules d'après la hauteur de chaque face et retourné. Les Soyouz MS d'aujourd'hui ont la même architecture. Échelle approchée.",
    "status": "ok"
   },
   {

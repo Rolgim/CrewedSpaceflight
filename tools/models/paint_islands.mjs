@@ -7,7 +7,7 @@
    Règles : [[condition, réglages], …] ; condition = expression JavaScript sur l'îlot i :
      i.tris (faces), i.d (dimensions triées, de la plus grande à la plus petite, en fraction de la plus grande dimension de la maquette),
      i.c (centre, 0 à 1 dans la boîte de la maquette, axes x y z), i.lo, i.hi (coins, idem), i.flat (plus petite / plus grande dimension de l'îlot),
-     i.part (clé de la pièce) ; « 1 » pour la règle par défaut.
+     i.part (clé de la pièce), i.mat (nom du matériau d'origine) ; « 1 » pour la règle par défaut.
    Une condition qui commence par « f: » porte sur chaque face f de l'îlot i : f.n (normale unitaire, repère de la scène), f.c (centre, 0 à 1
    dans la boîte de la maquette), f.low[k] et f.high[k] (vrai si la face est la surface la plus basse, ou la plus haute, de la maquette le long
    de l'axe k à cet endroit : carte des hauteurs de 256 × 256 cases) ; pour peindre une partie d'un îlot (ventre noir de la navette, par exemple).
@@ -16,7 +16,10 @@ import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { prune, quantize, dequantize } from '@gltf-transform/functions';
 const [src, dst, rulesJ] = process.argv.slice(2);
-const rules = JSON.parse(rulesJ).map(([e, s]) => e.startsWith('f:') ? [new Function('f', 'i', 'return ' + e.slice(2)), s, true] : [new Function('i', 'return ' + e), s]);
+/* règles : une liste, ou { cuts:[[axe, valeur 0 à 1], …], rules:[…] } : les faces sont d'abord coupées par ces plans (motifs nets sur de
+   longues faces, comme les damiers noirs de Saturn V) */
+const RJ = JSON.parse(rulesJ), CUTS = Array.isArray(RJ) ? [] : RJ.cuts || [];
+const rules = (Array.isArray(RJ) ? RJ : RJ.rules).map(([e, s]) => e.startsWith('f:') ? [new Function('f', 'i', 'return ' + e.slice(2)), s, true] : [new Function('i', 'return ' + e), s]);
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS);
 const doc = await io.read(src), root = doc.getRoot();
 await doc.transform(dequantize());
@@ -68,14 +71,17 @@ for (const it of items) {
   const part = partOf(it.n), cls = new Map(); HM = hmOf(part);
   for (const [r, c] of comp) {
     const sz = c.hi.map((v, k) => v - c.lo[k]), srt = [...sz].sort((a, b) => b - a);
-    const I = { tris:c.tris, d:srt.map(v => v / gL), flat:srt[2] / (srt[0] || 1), part,
+    const I = { tris:c.tris, d:srt.map(v => v / gL), flat:srt[2] / (srt[0] || 1), part, mat:(prim.getMaterial() || { getName:() => '' }).getName(),
       c:c.lo.map((v, k) => ((v + c.hi[k]) / 2 - gmin[k]) / (gsz[k] || 1)), lo:c.lo.map((v, k) => (v - gmin[k]) / (gsz[k] || 1)), hi:c.hi.map((v, k) => (v - gmin[k]) / (gsz[k] || 1)) };
     cls.set(r, I);
   }
-  const ruleOf = (I, tri) => { let F = null;
+  /* sommets : recettes [[indice d'origine, poids], …] ; un sommet créé par une coupe est un mélange de deux autres */
+  const posOf = R => [0, 1, 2].map(q => R.reduce((a, [v, w]) => a + W[v][q] * w, 0));
+  const norOf = R => N ? [0, 1, 2].map(q => R.reduce((a, [v, w]) => a + N[v][q] * w, 0)) : null;
+  const ruleOf = (I, T3) => { let F = null;
     for (let k = 0; k < rules.length; k++) { const [f, , face] = rules[k];
-      if (face) { if (!F) { const [a, b, c] = tri.map(v => W[v]), u = a.map((x, q) => b[q] - x), w = a.map((x, q) => c[q] - x);
-          const nn = N ? [0, 1, 2].map(q => N[tri[0]][q] + N[tri[1]][q] + N[tri[2]][q])   /* normales de la maquette si elle en a (le sens des faces n'est pas toujours fiable) */
+      if (face) { if (!F) { const [a, b, c] = T3.map(posOf), u = a.map((x, q) => b[q] - x), w = a.map((x, q) => c[q] - x);
+          const nn = N ? [0, 1, 2].map(q => T3.map(norOf).reduce((s, n) => s + n[q], 0))   /* normales de la maquette si elle en a (le sens des faces n'est pas toujours fiable) */
             : [u[1]*w[2]-u[2]*w[1], u[2]*w[0]-u[0]*w[2], u[0]*w[1]-u[1]*w[0]], l = Math.hypot(...nn) || 1;
           const m = a.map((x, q) => (x + b[q] + c[q]) / 3), tol = 0.003 * gL;
           F = { n:nn.map(x => x / l), c:m.map((x, q) => (x - gmin[q]) / (gsz[q] || 1)),
@@ -83,18 +89,33 @@ for (const it of items) {
         if (f(F, I)) return k; }
       else if (f(I)) return k; }
     return -1; };
-  /* une primitive par règle : les faces de l'îlot y sont recopiées (mêmes attributs, indices refaits) */
+  const mix = (A, B, t) => { const m = new Map(); A.forEach(([v, w]) => m.set(v, (m.get(v) || 0) + w * (1 - t))); B.forEach(([v, w]) => m.set(v, (m.get(v) || 0) + w * t)); return [...m]; };
+  function cut(T3, ax, val){   /* coupe une face par le plan coordonnée[ax] = val ; rend 1 à 3 faces */
+    const d = T3.map(R => posOf(R)[ax] - val);
+    if (d.every(x => x >= 0) || d.every(x => x <= 0)) return [T3];
+    const i = [0, 1, 2].find(k => (d[k] > 0) !== (d[(k + 1) % 3] > 0) && (d[k] > 0) !== (d[(k + 2) % 3] > 0));   /* sommet seul de son côté */
+    const A = T3[i], B = T3[(i + 1) % 3], C = T3[(i + 2) % 3], dA = d[i], dB = d[(i + 1) % 3], dC = d[(i + 2) % 3];
+    const AB = mix(A, B, dA / (dA - dB)), AC = mix(A, C, dA / (dA - dC));
+    return [[A, AB, AC], [AB, B, C], [AB, C, AC]];
+  }
+  const cutsW = CUTS.map(([ax, v]) => [ax, gmin[ax] + v * gsz[ax]]);
+  /* une primitive par règle : les faces de l'îlot y sont recopiées (attributs mélangés pour les sommets créés, indices refaits) */
   const by = new Map();
-  for (let t = 0; t < T; t += 3) { const tri = [ia ? ia[t] : t, ia ? ia[t+1] : t+1, ia ? ia[t+2] : t+2], r = ruleOf(cls.get(find(tri[0])), tri);
-    if (!by.has(r)) by.set(r, []); by.get(r).push(...tri); }
+  for (let t = 0; t < T; t += 3) { const tri = [ia ? ia[t] : t, ia ? ia[t+1] : t+1, ia ? ia[t+2] : t+2], I = cls.get(find(tri[0]));
+    let faces = [tri.map(v => [[v, 1]])];
+    for (const [ax, v] of cutsW) faces = faces.flatMap(T3 => cut(T3, ax, v));
+    for (const T3 of faces) { const r = ruleOf(I, T3); if (!by.has(r)) by.set(r, []); by.get(r).push(...T3); } }
   const mesh = it.n.getMesh(), m0 = prim.getMaterial(), names = prim.listSemantics().filter(s => s !== 'COLOR_0');   /* couleurs par sommet d'origine (un gris uniforme) : retirées, sinon elles assombrissent la peinture */
-  for (const [r, tris] of by) {
-    const remap = new Map(), out = []; tris.forEach(v => { if (!remap.has(v)) remap.set(v, remap.size); out.push(remap.get(v)); });
+  for (const [r, verts] of by) {
+    const remap = new Map(), recipe = [], out = [];
+    verts.forEach(R => { const k = R.length === 1 ? String(R[0][0]) : R.map(([v, w]) => v + ':' + w.toFixed(6)).sort().join(',');
+      if (!remap.has(k)) { remap.set(k, recipe.length); recipe.push(R); } out.push(remap.get(k)); });
     const np = doc.createPrimitive().setMode(prim.getMode());
-    for (const s of names) { const a = prim.getAttribute(s), el = [], arr = new Float32Array(remap.size * a.getElementSize());
-      for (const [v, j] of remap) { a.getElement(v, el); arr.set(el, j * el.length); }
+    for (const s of names) { const a = prim.getAttribute(s), el = [], n = a.getElementSize(), arr = new Float32Array(recipe.length * n);
+      recipe.forEach((R, j) => { for (const [v, w] of R) { a.getElement(v, el); for (let q = 0; q < n; q++) arr[j * n + q] += el[q] * w; } });
+      if (s === 'NORMAL') for (let j = 0; j < recipe.length; j++) { const l = Math.hypot(arr[j*3], arr[j*3+1], arr[j*3+2]) || 1; for (let q = 0; q < 3; q++) arr[j*3+q] /= l; }
       np.setAttribute(s, doc.createAccessor().setType(a.getType()).setArray(arr).setBuffer(a.getBuffer())); }
-    np.setIndices(doc.createAccessor().setType('SCALAR').setArray(remap.size > 65535 ? new Uint32Array(out) : new Uint16Array(out)).setBuffer(idx ? idx.getBuffer() : root.listBuffers()[0]));
+    np.setIndices(doc.createAccessor().setType('SCALAR').setArray(recipe.length > 65535 ? new Uint32Array(out) : new Uint16Array(out)).setBuffer(idx ? idx.getBuffer() : root.listBuffers()[0]));
     const s = r >= 0 ? rules[r][1] : null; np.setMaterial(s ? matFor(m0, s) : m0);
     const nm = s ? (s.name || 'règle ' + r) : 'inchangé'; stats[nm] = (stats[nm] || 0) + out.length / 3;
     mesh.addPrimitive(np);

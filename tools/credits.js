@@ -8,7 +8,7 @@ const CC = { 'CC BY 4.0':'https://creativecommons.org/licenses/by/4.0/' };
 /* opérations faites sur chaque maquette (outils de tools/models/) */
 const OPS = {
   vostok:'redressée (rot.mjs x −90), coupée en deux modules d\'après la hauteur de chaque face (cut.js)',
-  soyuz:'extraite de la maquette Apollo-Soyouz et coupée en trois modules d\'après la hauteur de chaque face (cut.js), retournée (rot.mjs x 180)',
+  soyuz:'extraite de la maquette Apollo-Soyouz et coupée en trois modules d\'après la hauteur de chaque face (cut.js), retournée (rot.mjs x 180) ; isolant thermique repeint en gris au lieu du vert de la maquette d\'origine, couleur approchée (paint_islands.mjs, règles dans peinture.json)',
   mercury:'tour de sauvetage et lanceur écartés, bloc de rétrofusées séparé d\'après la hauteur (cut.js), simplifiée ; peinte pour ce site, la maquette d\'origine étant sans couleurs : couleurs approchées, choisies d\'après les photos (paint_islands.mjs, règles dans peinture.json)',
   gemini:'capsule et adaptateur séparés d\'après la hauteur (cut.js)',
   apollo:'vaisseau extrait de la maquette Apollo-Soyouz (cut.js), module lunaire coupé en deux étages (cut.js), les deux réunis côte à côte à la même échelle (merge2.mjs), simplifiée',
