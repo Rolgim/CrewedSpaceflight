@@ -24,7 +24,7 @@
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "credit": "uperesito, Sketchfab",
    "fetched": "2026-11-30",
-   "transform": "téléchargée par l'API de Sketchfab (sonde du site Lanceurs, fetch_sketchfab.py), extraite de la maquette Apollo-Soyouz et coupée en trois modules d'après la hauteur de chaque face (cut.js), retournée (rot.mjs x 180) ; transformations figées, couleurs de base assombries pour l'éclairage du site, textures réduites (JPEG, 256 ou 512 px), géométrie quantifiée (prep.mjs) ; Soyouz 19 (version 7K-TM de 1975), extrait de la maquette Apollo-Soyouz, coupé en trois modules d'après la hauteur de chaque face et retourné. Les Soyouz MS d'aujourd'hui ont la même architecture. Échelle approchée.",
+   "transform": "téléchargée par l'API de Sketchfab (sonde du site Lanceurs, fetch_sketchfab.py), extraite de la maquette Apollo-Soyouz et coupée en trois modules d'après la hauteur de chaque face (cut.js), retournée (rot.mjs x 180) ; isolant thermique repeint en gris au lieu du vert de la maquette d'origine, couleur approchée (paint_islands.mjs, règles dans peinture.json) ; transformations figées, couleurs de base assombries pour l'éclairage du site, textures réduites (JPEG, 256 ou 512 px), géométrie quantifiée (prep.mjs) ; Soyouz 19 (version 7K-TM de 1975), extrait de la maquette Apollo-Soyouz, coupé en trois modules d'après la hauteur de chaque face et retourné. Les Soyouz MS d'aujourd'hui ont la même architecture. Isolant thermique repeint en gris (vert sur la maquette d'origine), couleur approchée. Échelle approchée.",
    "status": "ok"
   },
   {
@@ -37,7 +37,7 @@
    "license_url": null,
    "credit": "NASA, NASA 3D Resources (GitHub)",
    "fetched": "2026-11-30",
-   "transform": "téléchargée depuis le dépôt nasa/NASA-3D-Resources, d'un seul tenant ; transformations figées, couleurs de base assombries pour l'éclairage du site, textures réduites (JPEG, 256 ou 512 px), géométrie quantifiée (prep.mjs) ; Maquette d'un seul tenant : les modules n'y sont pas séparés. Échelle approchée : 31 m d'envergure.",
+   "transform": "téléchargée depuis le dépôt nasa/NASA-3D-Resources, d'un seul tenant ; peinte pour ce site, la maquette d'origine étant sans couleurs : couleurs approchées, choisies d'après les photos (paint_islands.mjs, règles dans peinture.json) ; transformations figées, couleurs de base assombries pour l'éclairage du site, textures réduites (JPEG, 256 ou 512 px), géométrie quantifiée (prep.mjs) ; Maquette d'un seul tenant : les modules n'y sont pas séparés. Échelle approchée : 31 m d'envergure. Couleurs approchées, ajoutées pour ce site : la maquette d'origine n'en a pas.",
    "status": "ok"
   },
   {
@@ -50,7 +50,7 @@
    "license_url": null,
    "credit": "NASA, NASA 3D Resources (GitHub)",
    "fetched": "2026-11-30",
-   "transform": "téléchargée depuis le dépôt nasa/NASA-3D-Resources, tour de sauvetage et lanceur écartés, bloc de rétrofusées séparé d'après la hauteur (cut.js), simplifiée ; transformations figées, couleurs de base assombries pour l'éclairage du site, textures réduites (JPEG, 256 ou 512 px), géométrie quantifiée (prep.mjs) ; Capsule Friendship 7 de John Glenn, sans la tour de sauvetage ; le bloc de rétrofusées est séparé d'après la hauteur de chaque face. Allégée pour ce site. Échelle : 1,8 m de diamètre.",
+   "transform": "téléchargée depuis le dépôt nasa/NASA-3D-Resources, tour de sauvetage et lanceur écartés, bloc de rétrofusées séparé d'après la hauteur (cut.js), simplifiée ; peinte pour ce site, la maquette d'origine étant sans couleurs : couleurs approchées, choisies d'après les photos (paint_islands.mjs, règles dans peinture.json) ; transformations figées, couleurs de base assombries pour l'éclairage du site, textures réduites (JPEG, 256 ou 512 px), géométrie quantifiée (prep.mjs) ; Capsule Friendship 7 de John Glenn, sans la tour de sauvetage ; le bloc de rétrofusées est séparé d'après la hauteur de chaque face. Allégée pour ce site. Échelle : 1,8 m de diamètre. Couleurs approchées, ajoutées pour ce site : la maquette d'origine n'en a pas.",
    "status": "ok"
   },
   {
@@ -89,7 +89,7 @@
    "license_url": null,
    "credit": "NASA, NASA 3D Resources (GitHub)",
    "fetched": "2026-11-30",
-   "transform": "téléchargée depuis le dépôt nasa/NASA-3D-Resources, orbiteur seul, tiré de la maquette préparée pour le site Lanceurs (réservoir et propulseurs retirés, dropnodes.mjs) ; couleurs retouchées, approchées (paint.mjs) ; transformations figées, couleurs de base assombries pour l'éclairage du site, textures réduites (JPEG, 256 ou 512 px), géométrie quantifiée (prep.mjs) ; Orbiteur seul, tiré de la maquette du site Lanceurs (réservoir externe et propulseurs retirés). Couleurs approchées ; échelle approchée, prise sur la longueur du réservoir externe (47 m).",
+   "transform": "téléchargée depuis le dépôt nasa/NASA-3D-Resources, orbiteur seul, tiré de la maquette préparée pour le site Lanceurs (réservoir et propulseurs retirés, dropnodes.mjs) ; couleurs retouchées, approchées (paint.mjs), ventre et nez en tuiles noires (paint_islands.mjs, règles dans peinture.json) ; transformations figées, couleurs de base assombries pour l'éclairage du site, textures réduites (JPEG, 256 ou 512 px), géométrie quantifiée (prep.mjs) ; Orbiteur seul, tiré de la maquette du site Lanceurs (réservoir externe et propulseurs retirés). Couleurs approchées ; échelle approchée, prise sur la longueur du réservoir externe (47 m).",
    "status": "ok"
   },
   {
@@ -154,7 +154,7 @@
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "credit": "BGBS, Sketchfab",
    "fetched": "2026-11-30",
-   "transform": "téléchargée par l'API de Sketchfab (sonde du site Lanceurs, fetch_sketchfab.py), simplifiée ; transformations figées, couleurs de base assombries pour l'éclairage du site, textures réduites (JPEG, 256 ou 512 px), géométrie quantifiée (prep.mjs) ; Le module central Tianhe seul, panneaux solaires repliés : les modules Wentian et Mengtian (2022) manquent, faute de maquette libre. Échelle : 16,6 m de long.",
+   "transform": "téléchargée par l'API de Sketchfab (sonde du site Lanceurs, fetch_sketchfab.py), simplifiée ; peinte pour ce site, la maquette d'origine étant sans couleurs : couleurs approchées, choisies d'après les photos (paint_islands.mjs, règles dans peinture.json) ; transformations figées, couleurs de base assombries pour l'éclairage du site, textures réduites (JPEG, 256 ou 512 px), géométrie quantifiée (prep.mjs) ; Le module central Tianhe seul, panneaux solaires repliés : les modules Wentian et Mengtian (2022) manquent, faute de maquette libre. Échelle : 16,6 m de long. Couleurs approchées, ajoutées pour ce site : la maquette d'origine n'en a pas.",
    "status": "ok"
   },
   {
