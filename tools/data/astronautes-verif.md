@@ -40,7 +40,7 @@ Généré le 2026-12-17 par tools/data/fetch_portraits.py (workflow « Portraits
 | liu-yang | 195 days, 50 minutes | Shenzhou 9, Shenzhou 14 | Liu Yang - UNOOSA 50 Years of Women in Space NHM Vienna 2013 b.jpg | CC BY-SA 3.0 | ok |
 | wang-yaping | 197 days, 1 minute | Shenzhou 10, Shenzhou 13 | Wang Yaping in 2021.jpg | CC BY 4.0 | ok |
 | tamayo | 7d 20h 43m | Soyuz 38 | Arnaldo Tamayo Berlin 2018 - 2.jpg | CC BY-SA 4.0 | ok |
-| sharma | 7 days, 21 hours, 40 minutes | Soyuz T-11, Soyuz T-10 | Rakesh Sharma.jpg | Public domain | ok |
+| sharma | 7 days, 21 hours, 40 minutes | Soyuz T-11, Soyuz T-10 | Rakesh Sharma.jpg | Public domain | écarté à la relecture : portrait de 1984 versé sur Commons comme « œuvre personnelle » par un tiers, domaine public non établi |
 | shukla | 20 days, 2 hours, and 59 minutes | — | Wing Commander Shubhanshu Shukla.jpg | GODL-India | refusée (licence non libre) |
 | wakata | 504 days, 18 hours, 33 minutes | STS-72, STS-92, STS-119, STS-127, Expedition&nbsp;18, Expedition 19, Expedition 20, Soyuz TMA-11M, Expedition&nbsp;38, Expedition 39, SpaceX Crew-5, Expedition&nbsp;68 | Koichi Wakata Official Portrait (cropped) 2.jpg | Public domain | ok |
 | hadfield | 165 days, 16 hours, 18 minutes | — | Chris Hadfield 2011.jpg | Public domain | ok |

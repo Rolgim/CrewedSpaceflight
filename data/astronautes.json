@@ -19,7 +19,7 @@
    "file": "data/astro-terechkova.jpg",
    "title": "File:Valentina Tereshkova (2024-02-29) crop.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Valentina_Tereshkova_(2024-02-29)_crop.jpg",
-   "credit": "This file comes from the website of the President of the Russian Federation and is licensed under the Creative Commons Attribution 4.0 License. In short: you ar",
+   "credit": "Kremlin.ru (Administration présidentielle russe)",
    "license": "CC BY 4.0",
    "license_url": "https://creativecommons.org/licenses/by/4.0",
    "attribution_required": "true",
@@ -32,7 +32,7 @@
    "file": "data/astro-leonov.jpg",
    "title": "File:Alexei Leonov.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Alexei_Leonov.jpg",
-   "credit": "This image or video was catalogued by Lyndon B. Johnson Space Center of the United States National Aeronautics and Space Administration (NASA) under Photo ID: S",
+   "credit": "NASA, Johnson Space Center",
    "license": "Public domain",
    "license_url": null,
    "attribution_required": "false",
@@ -123,7 +123,7 @@
    "file": "data/astro-armstrong.jpg",
    "title": "File:Neil Armstrong pose.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Neil_Armstrong_pose.jpg",
-   "credit": "Unknown authorUnknown author",
+   "credit": "NASA",
    "license": "Public domain",
    "license_url": null,
    "attribution_required": "false",
@@ -471,17 +471,9 @@
    "status": "ok"
   },
   "sharma": {
-   "file": "data/astro-sharma.jpg",
    "title": "File:Rakesh Sharma.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Rakesh_Sharma.jpg",
-   "credit": "Subhav Sharma",
    "license": "Public domain",
-   "license_url": null,
-   "attribution_required": "false",
-   "restrictions": "",
-   "w": 240,
-   "h": 341,
-   "status": "ok"
+   "status": "écarté à la relecture : portrait de 1984 versé sur Commons comme « œuvre personnelle » par un tiers, domaine public non établi"
   },
   "shukla": {
    "title": "File:Wing Commander Shubhanshu Shukla.jpg",

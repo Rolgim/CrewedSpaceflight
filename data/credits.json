@@ -230,7 +230,7 @@
    "page": "https://commons.wikimedia.org/wiki/File:Neil_Armstrong_pose.jpg",
    "license": "Public domain",
    "license_url": null,
-   "credit": "Unknown authorUnknown author",
+   "credit": "NASA",
    "fetched": "2026-12-17",
    "transform": "vignette de 240 px de large (JPEG), recadrée à l'affichage (object-fit) ; auteur et licence écrits sous la photo, page « Astronautes »",
    "status": "ok"
@@ -503,7 +503,7 @@
    "page": "https://commons.wikimedia.org/wiki/File:Alexei_Leonov.jpg",
    "license": "Public domain",
    "license_url": null,
-   "credit": "This image or video was catalogued by Lyndon B. Johnson Space Center of the United States National Aeronautics and Space Administration (NASA) under Photo ID: S",
+   "credit": "NASA, Johnson Space Center",
    "fetched": "2026-12-17",
    "transform": "vignette de 240 px de large (JPEG), recadrée à l'affichage (object-fit) ; auteur et licence écrits sous la photo, page « Astronautes » ; restrictions signalées par Commons : communist",
    "status": "ok"
@@ -588,19 +588,6 @@
   },
   {
    "kind": "portrait",
-   "file": "data/astro-sharma.jpg",
-   "title": "File:Rakesh Sharma.jpg",
-   "source": "https://commons.wikimedia.org/wiki/File:Rakesh_Sharma.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Rakesh_Sharma.jpg",
-   "license": "Public domain",
-   "license_url": null,
-   "credit": "Subhav Sharma",
-   "fetched": "2026-12-17",
-   "transform": "vignette de 240 px de large (JPEG), recadrée à l'affichage (object-fit) ; auteur et licence écrits sous la photo, page « Astronautes »",
-   "status": "ok"
-  },
-  {
-   "kind": "portrait",
    "file": "data/astro-shepard.jpg",
    "title": "File:Business suit portrait of Al Shepard.jpg",
    "source": "https://commons.wikimedia.org/wiki/File:Business_suit_portrait_of_Al_Shepard.jpg",
@@ -633,7 +620,7 @@
    "page": "https://commons.wikimedia.org/wiki/File:Valentina_Tereshkova_(2024-02-29)_crop.jpg",
    "license": "CC BY 4.0",
    "license_url": "https://creativecommons.org/licenses/by/4.0",
-   "credit": "This file comes from the website of the President of the Russian Federation and is licensed under the Creative Commons Attribution 4.0 License. In short: you ar",
+   "credit": "Kremlin.ru (Administration présidentielle russe)",
    "fetched": "2026-12-17",
    "transform": "vignette de 240 px de large (JPEG), recadrée à l'affichage (object-fit) ; auteur et licence écrits sous la photo, page « Astronautes »",
    "status": "ok"
