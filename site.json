@@ -25,6 +25,7 @@
     "@data",
     "@registry",
     "data-flights.js",
+    "data-astronauts.js",
     "en/ui.js",
     "socle:i18n.js",
     "socle:live.js",

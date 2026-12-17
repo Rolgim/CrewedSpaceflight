@@ -191,3 +191,35 @@ figure{ margin:0 0 10px; } figcaption{ font-size:12.5px; line-height:1.45; color
   .fx-side .st-nav{ margin-top:0; }
   .fx-side .st-list{ grid-template-columns:1fr; }
 }
+
+/* ---------- Astronautes (src/views.js) : fiches en grille sur toute la largeur ---------- */
+.as-tools{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 20px; margin:8px 0 6px; }
+.as-chips{ display:flex; flex-wrap:wrap; gap:6px; }
+.as-chip{ border:1.5px solid var(--ink); background:transparent; color:var(--ink); font:600 13.5px var(--f); padding:5px 10px; cursor:pointer; }
+.as-chip small{ font-weight:400; color:var(--ink-2); margin-left:2px; }
+.as-chip:hover{ background:var(--sheet); }
+.as-chip[aria-pressed="true"]{ background:var(--mark); border-color:var(--mark); color:var(--on-mark); }
+.as-chip[aria-pressed="true"] small{ color:var(--on-mark); opacity:.85; }
+.as-sort{ font-size:13.5px; color:var(--ink-2); }
+.as-sort select{ font:inherit; color:var(--ink); background:var(--paper); border:1.5px solid var(--ink); padding:4px 6px; margin-left:4px; }
+.as-count{ font-size:13px; color:var(--ink-2); margin:6px 0 10px; }
+.as-grid{ list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(330px, 1fr)); gap:14px; }
+.as-card{ display:grid; grid-template-columns:96px minmax(0, 1fr); gap:14px; border:1px solid var(--rule); border-top:3px solid var(--mark); background:var(--sheet); padding:12px; }
+.as-ph{ margin:0; width:96px; height:120px; overflow:hidden; background:var(--rule); }
+.as-ph img{ display:block; width:100%; height:100%; object-fit:cover; object-position:50% 22%; }
+.as-none{ display:flex; align-items:center; justify-content:center; background:var(--mark); }
+.as-ini{ color:var(--on-mark); font-weight:800; font-stretch:75%; font-size:34px; letter-spacing:1px; }
+.as-b h3{ margin:0 0 2px; font-size:17px; font-weight:800; }
+.as-meta{ margin:0 0 6px; font-size:12.5px; color:var(--ink-2); }
+.as-first{ margin:0 0 8px; font-size:13.5px; line-height:1.45; }
+.as-k{ font-size:11px; text-transform:uppercase; letter-spacing:.4px; color:var(--ink-2); margin-top:6px; }
+.as-t{ font-size:14px; font-weight:700; font-variant-numeric:tabular-nums; }
+.as-bar{ height:4px; background:var(--rule); margin:4px 0 2px; }
+.as-bar span{ display:block; height:100%; background:var(--mark); }
+.as-fl{ list-style:none; padding:0; margin:2px 0 0; font-size:13px; display:flex; flex-wrap:wrap; gap:2px 12px; }
+.as-fl small{ color:var(--ink-2); font-size:11.5px; }
+.as-cr{ margin:8px 0 0; font-size:11px; color:var(--ink-2); line-height:1.35; }
+.as-cr a{ color:var(--ink-2); }
+@media (max-width: 520px){ .as-grid{ grid-template-columns:1fr; } .as-card{ grid-template-columns:72px minmax(0, 1fr); } .as-ph{ width:72px; height:90px; } .as-ini{ font-size:26px; } }
+/* téléphone : les six boutons de vue d'ensemble passent sur deux rangées plutôt que de déborder */
+@media (max-width: 860px){ #views .views{ flex-wrap:wrap; } }
