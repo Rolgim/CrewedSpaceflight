@@ -12,7 +12,7 @@ const OPS = {
   mercury:'tour de sauvetage et lanceur écartés, bloc de rétrofusées séparé d\'après la hauteur (cut.js), simplifiée ; peinte pour ce site, la maquette d\'origine étant sans couleurs : couleurs approchées, choisies d\'après les photos (paint_islands.mjs, règles dans peinture.json)',
   gemini:'capsule et adaptateur séparés d\'après la hauteur (cut.js)',
   apollo:'vaisseau extrait de la maquette Apollo-Soyouz (cut.js), module lunaire coupé en deux étages (cut.js), les deux réunis côte à côte à la même échelle (merge2.mjs), simplifiée',
-  shuttle:'orbiteur seul, tiré de la maquette préparée pour le site Lanceurs (réservoir et propulseurs retirés, dropnodes.mjs) ; couleurs retouchées, approchées (paint.mjs), ventre et nez en tuiles noires (paint_islands.mjs, règles dans peinture.json)',
+  shuttle:'orbiteur seul, tiré de la maquette préparée pour le site Lanceurs (réservoir et propulseurs retirés, dropnodes.mjs) ; couleurs retouchées, approchées (paint.mjs), ventre et nez en tuiles noires, fenêtres du poste de pilotage en noir (paint_islands.mjs, règles dans peinture.json)',
   dragon:'capsule et coffre séparés d\'après la hauteur (cut.js)',
   starliner:'capsule et module de service séparés d\'après la hauteur (cut.js), simplifiée',
   orion:'capsule et module de service séparés d\'après la hauteur (cut.js)',

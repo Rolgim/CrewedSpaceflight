@@ -10,7 +10,7 @@
      launchers                        lanceurs utilisés (texte : les noms présents sur le site Lanceurs deviennent des liens)
      file, bytes, unit                maquette (models/<id>.glb, préparée par tools/models/prep.mjs) ; unit : mètres par unité
      model                            { src, license, u, note } : provenance et licence de la maquette
-     view, sun                        cadrage et éclairage de la vue 3D
+     view, sun, nadir                 cadrage et éclairage de la vue 3D ; nadir : côté de la maquette tourné vers la Terre (défaut [0, -1, 0])
      backdrop                         fond de la vue 3D (socle/page/viewer.js) : 'moon' pour Apollo (orbite lunaire), survol à 6 545 km pour Orion ; sinon VIEWER_BACKDROP, 'leo' (Terre en orbite basse)
      norad                            n° NORAD : position du jour calculée à partir des éléments orbitaux de CelesTrak (data/tle.json)
      parts                            [{ key, name, desc, facts:[[texte, ref]], date, dateRef }] ; date : arrivée de l'élément (stations)
@@ -192,7 +192,7 @@ var MISSIONS = [
     launchers:L('Navette spatiale (l\'orbiteur est l\'étage habité du lanceur)', 'Space Shuttle (the orbiter is the crewed stage of the launcher)'),
     file:'models/shuttle.glb', bytes:0, unit:1.264,
     model:Object.assign(NASA3D('Space Shuttle (A)', 'Space%20Shuttle%20(A)'), { note:L('Orbiteur seul, tiré de la maquette du site Lanceurs (réservoir externe et propulseurs retirés). Couleurs approchées ; échelle approchée, prise sur la longueur du réservoir externe (47 m).', 'Orbiter alone, taken from the Launchers site\'s model (external tank and boosters removed). Approximate colours; approximate scale, taken from the external tank length (47 m).') }),
-    view:{ az:0.6, el:0.25, dist:2.0 }, sun:[0.6, 0.5, 0.6],
+    view:{ az:0.6, el:0.45, dist:2.0 }, sun:[0.6, 0.5, 0.6], nadir:[0, 0, -1],   /* en orbite, à plat, ventre noir tourné vers la Terre */
     desc:L('Un avion spatial réutilisable : il décollait comme une fusée et se posait sur une piste. Cinq orbiteurs ont fait 135 missions de 1981 à 2011, pour mettre en orbite des satellites et le télescope Hubble, et pour assembler la Station spatiale internationale. Deux ont été perdus avec leurs équipages : Challenger en 1986 et Columbia en 2003.',
       'A reusable spaceplane: it took off like a rocket and landed on a runway. Five orbiters flew 135 missions from 1981 to 2011, to launch satellites and the Hubble telescope, and to assemble the International Space Station. Two were lost with their crews: Challenger in 1986 and Columbia in 2003.'),
     checked:'2026-11-30',

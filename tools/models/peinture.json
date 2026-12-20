@@ -164,6 +164,19 @@
  ],
  "shuttle": [
   [
+   "i.mat===\"blinn4SG_orbiter\" && ((i.c[1]>0.82 && i.c[1]<0.86 && i.c[2]>0.39 && i.d[0]<0.05) || (Math.abs(i.c[1]-0.778)<0.006 && i.c[2]>0.48 && i.d[0]<0.02)) && i.d[0]>0.001",
+   {
+    "c": [
+     18,
+     20,
+     24
+    ],
+    "metal": 0.4,
+    "rough": 0.2,
+    "name": "fenêtres du poste de pilotage"
+   }
+  ],
+  [
    "f:f.low[2] && !f.high[2] && f.c[2]<0.4",
    {
     "c": [

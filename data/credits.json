@@ -89,7 +89,7 @@
    "license_url": null,
    "credit": "NASA, NASA 3D Resources (GitHub)",
    "fetched": "2026-11-30",
-   "transform": "téléchargée depuis le dépôt nasa/NASA-3D-Resources, orbiteur seul, tiré de la maquette préparée pour le site Lanceurs (réservoir et propulseurs retirés, dropnodes.mjs) ; couleurs retouchées, approchées (paint.mjs), ventre et nez en tuiles noires (paint_islands.mjs, règles dans peinture.json) ; transformations figées, couleurs de base assombries pour l'éclairage du site, textures réduites (JPEG, 256 ou 512 px), géométrie quantifiée (prep.mjs) ; Orbiteur seul, tiré de la maquette du site Lanceurs (réservoir externe et propulseurs retirés). Couleurs approchées ; échelle approchée, prise sur la longueur du réservoir externe (47 m).",
+   "transform": "téléchargée depuis le dépôt nasa/NASA-3D-Resources, orbiteur seul, tiré de la maquette préparée pour le site Lanceurs (réservoir et propulseurs retirés, dropnodes.mjs) ; couleurs retouchées, approchées (paint.mjs), ventre et nez en tuiles noires, fenêtres du poste de pilotage en noir (paint_islands.mjs, règles dans peinture.json) ; transformations figées, couleurs de base assombries pour l'éclairage du site, textures réduites (JPEG, 256 ou 512 px), géométrie quantifiée (prep.mjs) ; Orbiteur seul, tiré de la maquette du site Lanceurs (réservoir externe et propulseurs retirés). Couleurs approchées ; échelle approchée, prise sur la longueur du réservoir externe (47 m).",
    "status": "ok"
   },
   {
