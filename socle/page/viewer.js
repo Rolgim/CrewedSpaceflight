@@ -3,6 +3,7 @@
    Version allégée de la vue d'Observatories v1.0 (src/app.js là-bas) : même lecture des maquettes quantifiées
    (positions converties en flottants pour le lancer de rayon), mêmes règles de surlignage.
    Viewer.open(stageEl, mission, { onPick(key|null), onState(text) }) ; Viewer.select(key) ; Viewer.explode(0..1) ; Viewer.parts([clés] | null) : pièces affichées.
+   Fond spatial facultatif (ciel étoilé, Terre ou Lune sous l'engin) : mission.backdrop ou window.VIEWER_BACKDROP, voir « FOND » plus bas.
 ================================================================= */
 var Viewer = (function(){
 'use strict';
@@ -41,11 +42,74 @@ function orbitFrame(){
   return { p:up.clone().multiplyScalar(O.rb + alt), up:up, q:q };
 }
 
+/* FOND (option des sites sans corps survolé : vols habités, lanceurs) : ciel étoilé, et le corps au-dessus duquel se trouve l'engin
+   (Terre en orbite basse ou pendant l'ascension, Lune en orbite lunaire, Terre au loin vue de la Lune). Activé par t.backdrop ou, pour tout le site,
+   window.VIEWER_BACKDROP : 'leo' (orbite basse, 400 km), 'ascent' (ascension, 120 km), 'moon' (orbite lunaire, 110 km),
+   ou { body:'earth'|'moon', alt:km, far:'earth', lon:rotation du globe en radians, dir:[x, y, z] direction du corps }. Texture du corps lue dans data/tex-<corps>.jpg (déclarée dans DATA_FILES), sinon étoiles seules.
+   Il est dessiné dans une scène à part, autour d'une caméra qui ne fait que tourner avec celle de la vue : l'engin est un point devant le corps.
+   Altitude et taille apparente du corps (et de la Terre vue de la Lune) à l'échelle ; étoiles décoratives, placées au hasard (pas un catalogue). */
+var BG = { on:false, scene:null, cam:null, body:null, atmo:null, far:null, light:null, sky:null, spinK:0 };
+var BODY_R = { earth:6371, moon:1737.4 }, BACKDROPS = { leo:{ body:'earth', alt:400 }, ascent:{ body:'earth', alt:120, lon:2.0 }, moon:{ body:'moon', alt:110, far:'earth' } };
+function rnd(seed){ return function(){ seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function starField(){
+  var g = new THREE.Group(), r = rnd(1961);
+  [[2600, 1.3, 0.55], [420, 2.2, 0.85], [60, 3.2, 1]].forEach(function(L){
+    var pos = new Float32Array(L[0] * 3), col = new Float32Array(L[0] * 3);
+    for (var i = 0; i < L[0]; i++){ var z = 2 * r() - 1, a = 2 * Math.PI * r(), s = Math.sqrt(1 - z * z), b = L[2] * (0.45 + 0.55 * r()), tint = r();
+      pos[i*3] = 4000 * s * Math.cos(a); pos[i*3+1] = 4000 * z; pos[i*3+2] = 4000 * s * Math.sin(a);
+      col[i*3] = b * (tint > 0.85 ? 1 : tint < 0.15 ? 0.78 : 0.94); col[i*3+1] = b * 0.92; col[i*3+2] = b * (tint < 0.15 ? 1 : tint > 0.85 ? 0.72 : 0.9); }
+    var geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    g.add(new THREE.Points(geo, new THREE.PointsMaterial({ size:L[1] * Math.min(2, window.devicePixelRatio || 1), sizeAttenuation:false, vertexColors:true, depthWrite:false })));
+  });
+  return g;
+}
+function texMat(name, tint){
+  var tex = new THREE.TextureLoader().load('data/tex-' + name + '.jpg'); tex.encoding = THREE.sRGBEncoding; tex.anisotropy = 8;
+  return new THREE.MeshStandardMaterial({ map:tex, color:tint, roughness:1, metalness:0 });
+}
+/* halo de l'atmosphère : pour chaque rayon de vue, éclat qui décroît avec l'altitude du point où le rayon frôle le plus la Terre (hauteur d'échelle H),
+   côté jour seulement ; le disque de la Terre, dessiné avant, cache ce qui est derrière lui */
+function atmoMat(c, R, H){
+  return new THREE.ShaderMaterial({ side:THREE.BackSide, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending,
+    uniforms:{ sun:{ value:new THREE.Vector3(0, 1, 0) }, ctr:{ value:c.clone() }, R:{ value:R }, H:{ value:H } },
+    vertexShader:'varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
+    fragmentShader:'uniform vec3 sun; uniform vec3 ctr; uniform float R; uniform float H; varying vec3 vW; void main(){ vec3 d = normalize(vW - cameraPosition); float t = max(dot(ctr - cameraPosition, d), 0.0); vec3 p = cameraPosition + d * t; ' +
+      'float g = exp(-max(length(p - ctr) - R, 0.0) / H); float l = smoothstep(-0.25, 0.3, dot(normalize(p - ctr), sun)); gl_FragColor = vec4(vec3(0.33, 0.58, 1.0) * g * l * 1.2, 1.0); }' });
+}
+function setBackdrop(t){
+  var spec = t.backdrop || window.VIEWER_BACKDROP; if (typeof spec === 'string') spec = BACKDROPS[spec];
+  BG.on = !!spec && !O.on; if (!BG.on) return;
+  if (!BG.scene){ BG.scene = new THREE.Scene(); BG.cam = new THREE.PerspectiveCamera(35, 1, 0.2, 6000); BG.light = new THREE.DirectionalLight(0xffffff, 2.4);
+    BG.scene.add(BG.light, new THREE.AmbientLight(0x1a2233, 0.6)); BG.sky = starField(); BG.scene.add(BG.sky); }
+  [BG.body, BG.atmo, BG.far].forEach(function(o){ if (o) BG.scene.remove(o); }); BG.body = BG.atmo = BG.far = null;
+  var files = window.DATA_FILES || {}, R = 100;   /* rayon du corps dans la scène du fond */
+  if (spec.body && files['tex-' + spec.body]){
+    var h = R * spec.alt / BODY_R[spec.body];
+    var ball = new THREE.Mesh(new THREE.SphereGeometry(R, 160, 96), texMat(spec.body, spec.body === 'earth' ? 0xb4b4b4 : 0x9a9a9a));
+    ball.rotation.set(0.35, spec.lon != null ? spec.lon : spec.body === 'earth' ? 4.2 : 0.8, 0.2); BG.body = new THREE.Group(); BG.body.add(ball);
+    BG.body.position.fromArray(spec.dir || [0, -1, 0]).normalize().multiplyScalar(R + h);   /* dir : direction du centre du corps (défaut : sous l'engin) */ BG.scene.add(BG.body);
+    if (spec.body === 'earth'){ BG.atmo = new THREE.Mesh(new THREE.SphereGeometry(R * 1.04, 96, 48), atmoMat(BG.body.position, R, R * 0.004)); BG.atmo.position.copy(BG.body.position); BG.scene.add(BG.atmo); }
+    BG.spinK = 2 * Math.PI / 240;   /* le sol défile : un tour en 4 min (accéléré, comme le reste de la vue) */
+  }
+  if (spec.far === 'earth' && files['tex-earth']){
+    /* Terre vue de la Lune : 384 400 km, rayon apparent à l'échelle (≈ 1°) */
+    var d = 3000, r = d * BODY_R.earth / 384400;
+    BG.far = new THREE.Mesh(new THREE.SphereGeometry(r, 64, 32), texMat('earth', 0xb4b4b4));
+    BG.far.position.set(-0.5, 0.06, -0.86).normalize().multiplyScalar(d); BG.far.rotation.y = 1.2; BG.scene.add(BG.far);
+  }
+}
+function drawBackdrop(dt){
+  if (BG.body && O.run) BG.body.rotation.z += dt * BG.spinK;   /* autour de l'axe z du monde : le sol défile sous l'engin, le long de x */
+  var s = key.position.clone().normalize(); BG.light.position.copy(s); if (BG.atmo) BG.atmo.material.uniforms.sun.value.copy(s);
+  BG.cam.quaternion.copy(camera.quaternion); BG.cam.aspect = camera.aspect; BG.cam.updateProjectionMatrix();
+  renderer.render(BG.scene, BG.cam); renderer.clearDepth();
+}
+
 function ok(){ return !!(window.THREE && THREE.GLTFLoader); }
 function init(){
   if (renderer || !ok()) return !!renderer;
   try { renderer = new THREE.WebGLRenderer({ antialias:true }); } catch(e){ renderer = null; return false; }
-  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); renderer.outputEncoding = THREE.sRGBEncoding; renderer.autoClear = false;
   scene = new THREE.Scene(); camera = new THREE.PerspectiveCamera(35, 1, 0.05, 2000);
   key = new THREE.DirectionalLight(0xffffff, 2.6); fill = new THREE.DirectionalLight(0x8fb0e8, 0.45); hemi = new THREE.HemisphereLight(0xffffff, 0x223344, 0.5);
   scene.add(key, fill, hemi);
@@ -134,6 +198,7 @@ function frame(now){
     if (spin) C.az += 0.0025;
     carrier.position.set(0, 0, 0); carrier.quaternion.identity(); carrier.scale.setScalar(1);
     var ce = Math.cos(C.el); camera.up.set(0, 1, 0); camera.position.set(Math.sin(C.az) * ce * C.dist, Math.sin(C.el) * C.dist, Math.cos(C.az) * ce * C.dist); camera.lookAt(0, 0, 0);
+    renderer.clear(); if (BG.on) drawBackdrop(dt);
     return renderer.render(scene, camera);
   }
   if (O.run) O.th += dt * 2 * Math.PI / (O.view === 'orbit' ? 40 : 120);   /* un tour en 2 min (vue sonde) ou 40 s (vue d'orbite) : accéléré */
@@ -147,7 +212,7 @@ function frame(now){
     var ce2 = Math.cos(C.el), off = new THREE.Vector3(Math.sin(C.az) * ce2, Math.sin(C.el), Math.cos(C.az) * ce2).multiplyScalar(C.dist).applyQuaternion(F.q);
     camera.up.copy(F.up); camera.position.copy(F.p).add(off); camera.lookAt(F.p);
   }
-  renderer.render(scene, camera);
+  renderer.clear(); renderer.render(scene, camera);
 }
 function open(el, t, o){
   opts = o || {}; host = el;
@@ -157,7 +222,7 @@ function open(el, t, o){
   sel = null; hov = null; ex = 0; vis = null;
   if (M && carrier) carrier.remove(M.root);
   var show = function(R){ M = R; if (!carrier){ carrier = new THREE.Group(); scene.add(carrier); } carrier.add(M.root); C.az = t.view.az; C.el = t.view.el; C.dist = M.radius * 2 * t.view.dist;
-    var hasBody = setBody(t, M.radius); O.last = 0;
+    var hasBody = setBody(t, M.radius); setBackdrop(t); O.last = 0;
     /* Soleil : direction fixe dans l'espace, surtout hors du plan de l'orbite pour que la sonde reste éclairée (schéma de principe) */
     if (hasBody){ var i = O.inc * Math.PI / 180; sunDir = new THREE.Vector3(0.55, 0, 0).add(new THREE.Vector3(0, -Math.cos(i), Math.sin(i)).multiplyScalar(0.8)).add(new THREE.Vector3(0, 0.25, 0)).normalize(); key.position.copy(sunDir).multiplyScalar(O.rb * 4); fill.position.copy(sunDir).multiplyScalar(-O.rb * 4); }
     else { key.position.fromArray(t.sun).applyQuaternion(M.q).multiplyScalar(M.radius * 4); fill.position.set(-0.6, -0.2, -0.5); }
