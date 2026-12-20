@@ -3,7 +3,7 @@
 Registre de tout ce que le site affiche et qui ne vient pas de lui : maquettes 3D, image de la Terre, portraits, éléments orbitaux, polices et bibliothèques.
 Il est **généré** par `tools/credits.js` à partir de `src/data-crewed.js` et de `data/*.json` : ne pas le modifier à la main. La provenance et la licence de chaque maquette sont aussi écrites sous la vue 3D, sur le site.
 
-Généré le 2026-12-17. Licences des maquettes relevées dans la réponse de l'API de Sketchfab au téléchargement, puis sur la page de chaque modèle ; maquettes de NASA 3D Resources : libres de droits (règles d'usage des médias de la NASA). Le site est non commercial.
+Généré le 2026-12-20. Licences des maquettes relevées dans la réponse de l'API de Sketchfab au téléchargement, puis sur la page de chaque modèle ; maquettes de NASA 3D Resources : libres de droits (règles d'usage des médias de la NASA). Le site est non commercial.
 
 Les valeurs chiffrées des fiches ne sont pas des médias : chacune cite sa source dans la fiche (lien à côté de la valeur). Les portraits de la page « Astronautes » viennent de Wikimedia Commons, sous licence libre seulement (domaine public, CC0, CC BY, CC BY-SA) : la licence est lue dans l'API de Commons au téléchargement (tools/data/fetch_portraits.py) puis relue sur la page de chaque fichier ; sans portrait libre, la page affiche les initiales.
 
