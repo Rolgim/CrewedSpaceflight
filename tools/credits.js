@@ -12,7 +12,7 @@ const OPS = {
   mercury:'tour de sauvetage et lanceur écartés, bloc de rétrofusées séparé d\'après la hauteur (cut.js), simplifiée ; peinte pour ce site, la maquette d\'origine étant sans couleurs : couleurs approchées, choisies d\'après les photos (paint_islands.mjs, règles dans peinture.json)',
   gemini:'capsule et adaptateur séparés d\'après la hauteur (cut.js)',
   apollo:'vaisseau extrait de la maquette Apollo-Soyouz (cut.js), module lunaire coupé en deux étages (cut.js), les deux réunis côte à côte à la même échelle (merge2.mjs), simplifiée',
-  shuttle:'orbiteur seul, tiré de la maquette préparée pour le site Lanceurs (réservoir et propulseurs retirés, dropnodes.mjs) ; couleurs retouchées, approchées (paint.mjs), ventre et nez en tuiles noires (paint_islands.mjs, règles dans peinture.json)',
+  shuttle:'orbiteur seul, tiré de la maquette préparée pour le site Lanceurs (réservoir et propulseurs retirés, dropnodes.mjs) ; couleurs retouchées, approchées (paint.mjs), ventre et nez en tuiles noires, fenêtres du poste de pilotage en noir (paint_islands.mjs, règles dans peinture.json)',
   dragon:'capsule et coffre séparés d\'après la hauteur (cut.js)',
   starliner:'capsule et module de service séparés d\'après la hauteur (cut.js), simplifiée',
   orion:'capsule et module de service séparés d\'après la hauteur (cut.js)',
@@ -31,7 +31,7 @@ if (ctx.M.some(m => m.id === 'apollo')) items.push({ kind:'maquette 3D', file:'m
 /* images et données réelles : data/<nom>.json (licence relevée au téléchargement) */
 for (const f of fs.readdirSync(path.join(ROOT, 'data')).filter(f => /^tex-.*\.json$/.test(f)).sort()) {
   const d = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', f), 'utf8'));
-  items.push({ kind:'image', file:'data/' + f.replace(/\.json$/, '.jpg'), title:d.title, source:d.href, page:d.page, license:d.license_fr || d.license, license_url:d.license_url, credit:d.credit_line || d.credit, fetched:d.fetched, transform:'copiée d\'EarthObservers (data/tex-earth.jpg), 2048 × 1024 px ; fond de la carte « Position »', status:d.status || 'ok' });
+  items.push({ kind:'image', file:'data/' + f.replace(/\.json$/, '.jpg'), title:d.title, source:d.href, page:d.page, license:d.license_fr || d.license, license_url:d.license_url, credit:d.credit_line || d.credit, fetched:d.fetched, transform:/moon/.test(f) ? 'copiée de SolarExplorers (data/tex-moon.jpg), 2048 × 1024 px ; Lune au fond de la vue 3D d\'Apollo et d\'Orion' : 'copiée d\'EarthObservers (data/tex-earth.jpg), 2048 × 1024 px ; fond de la carte « Position » et Terre au fond de la vue 3D', status:d.status || 'ok' });
 }
 items.push({ kind:'donnée', file:'data/tle.json', title:'Éléments orbitaux GP (TLE) de l\'ISS et de Tianhe', source:'https://celestrak.org/NORAD/elements/', page:'https://celestrak.org/usage-policy.php', license:'diffusion libre, sans licence écrite', license_url:'https://celestrak.org/usage-policy.php', credit:'CelesTrak', fetched:'chaque jour', transform:'téléchargés chaque jour (tools/data/fetch_tle.py) ; la position est calculée dans le navigateur (satellite.js)', status:'ok' });
 /* portraits de la page « Astronautes » : data/astronautes.json, écrit par tools/data/fetch_portraits.py (licence lue sur Wikimedia Commons) */
@@ -44,6 +44,7 @@ if (fs.existsSync(AP)) {
 }
 const fixed = [
   ['police', 'Google Fonts', 'Archivo ; IBM Plex Mono', 'https://fonts.google.com/', 'SIL Open Font License 1.1', 'https://openfontlicense.org/', 'Omnibus-Type (Archivo) ; IBM (Plex)', 'aucune (chargées depuis Google Fonts)'],
+  ['schéma', 'socle/page/viewer.js', 'Ciel étoilé du fond de la vue 3D', null, 'créé pour ce site', null, 'Rolgim', 'étoiles décoratives placées au hasard (pas un catalogue d\'étoiles) ; halo de l\'atmosphère calculé'],
   ['schéma', 'src/views.js (SVG)', 'Schémas Terre-Lune des vols, frise et carrés des volumes', null, 'créés pour ce site', null, 'Vols habités', 'schémas de principe, pas à l\'échelle (signalé sous chaque figure)'],
   ['code', 'src/, build.js, tools/', 'Code du site (Vols habités)', 'https://github.com/Rolgim/CrewedSpaceflight', 'Apache-2.0 (code seulement : les maquettes gardent leur licence)', 'https://github.com/Rolgim/CrewedSpaceflight/blob/main/LICENSE', 'Rolgim', '—'],
   ['code', 'socle/', 'Socle commun de la série (copie de Rolgim/rolgim.github.io)', 'https://github.com/Rolgim/rolgim.github.io', 'Apache-2.0 (code du même auteur)', 'https://github.com/Rolgim/rolgim.github.io', 'Rolgim', 'copié tel quel (socle/sync.js)'],
@@ -61,7 +62,7 @@ const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(ROOT, 'data', 'credits.json'), JSON.stringify({ generated:today, items }, null, 1) + '\n');
 const cell = s => String(s == null ? '—' : s).replace(/\|/g, '\\|');
 const groups = [['maquette 3D', 'Maquettes 3D'], ['image', 'Images'], ['portrait', 'Portraits (page Astronautes)'], ['donnée', 'Données'], ['schéma', 'Schémas'], ['police', 'Polices'], ['code', 'Code']];
-let md = '# Crédits et licences\n\nRegistre de tout ce que le site affiche et qui ne vient pas de lui : maquettes 3D, image de la Terre, portraits, éléments orbitaux, polices et bibliothèques.\n' +
+let md = '# Crédits et licences\n\nRegistre de tout ce que le site affiche et qui ne vient pas de lui : maquettes 3D, images de la Terre et de la Lune, portraits, éléments orbitaux, polices et bibliothèques.\n' +
   'Il est **généré** par `tools/credits.js` à partir de `src/data-crewed.js` et de `data/*.json` : ne pas le modifier à la main. La provenance et la licence de chaque maquette sont aussi écrites sous la vue 3D, sur le site.\n\n' +
   'Généré le ' + today + '. Licences des maquettes relevées dans la réponse de l\'API de Sketchfab au téléchargement, puis sur la page de chaque modèle ; maquettes de NASA 3D Resources : libres de droits (règles d\'usage des médias de la NASA). Le site est non commercial.\n\n' +
   'Les valeurs chiffrées des fiches ne sont pas des médias : chacune cite sa source dans la fiche (lien à côté de la valeur). Les portraits de la page « Astronautes » viennent de Wikimedia Commons, sous licence libre seulement (domaine public, CC0, CC BY, CC BY-SA) : la licence est lue dans l\'API de Commons au téléchargement (tools/data/fetch_portraits.py) puis relue sur la page de chaque fichier ; sans portrait libre, la page affiche les initiales.\n';

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20",
+ "generated": "2026-12-21",
  "items": [
   {
    "kind": "maquette 3D",
@@ -89,7 +89,7 @@
    "license_url": null,
    "credit": "NASA, NASA 3D Resources (GitHub)",
    "fetched": "2026-11-30",
-   "transform": "téléchargée depuis le dépôt nasa/NASA-3D-Resources, orbiteur seul, tiré de la maquette préparée pour le site Lanceurs (réservoir et propulseurs retirés, dropnodes.mjs) ; couleurs retouchées, approchées (paint.mjs), ventre et nez en tuiles noires (paint_islands.mjs, règles dans peinture.json) ; transformations figées, couleurs de base assombries pour l'éclairage du site, textures réduites (JPEG, 256 ou 512 px), géométrie quantifiée (prep.mjs) ; Orbiteur seul, tiré de la maquette du site Lanceurs (réservoir externe et propulseurs retirés). Couleurs approchées ; échelle approchée, prise sur la longueur du réservoir externe (47 m).",
+   "transform": "téléchargée depuis le dépôt nasa/NASA-3D-Resources, orbiteur seul, tiré de la maquette préparée pour le site Lanceurs (réservoir et propulseurs retirés, dropnodes.mjs) ; couleurs retouchées, approchées (paint.mjs), ventre et nez en tuiles noires, fenêtres du poste de pilotage en noir (paint_islands.mjs, règles dans peinture.json) ; transformations figées, couleurs de base assombries pour l'éclairage du site, textures réduites (JPEG, 256 ou 512 px), géométrie quantifiée (prep.mjs) ; Orbiteur seul, tiré de la maquette du site Lanceurs (réservoir externe et propulseurs retirés). Couleurs approchées ; échelle approchée, prise sur la longueur du réservoir externe (47 m).",
    "status": "ok"
   },
   {
@@ -180,7 +180,20 @@
    "license_url": "https://commons.wikimedia.org/wiki/File:Whole_world_-_land_and_oceans_12000.jpg",
    "credit": "NASA/Goddard Space Flight Center",
    "fetched": "2026-11-25",
-   "transform": "copiée d'EarthObservers (data/tex-earth.jpg), 2048 × 1024 px ; fond de la carte « Position »",
+   "transform": "copiée d'EarthObservers (data/tex-earth.jpg), 2048 × 1024 px ; fond de la carte « Position » et Terre au fond de la vue 3D",
+   "status": "ok"
+  },
+  {
+   "kind": "image",
+   "file": "data/tex-moon.jpg",
+   "title": "Texture « Lune » 2k (2k_moon.jpg)",
+   "source": "https://www.solarsystemscope.com/textures/download/2k_moon.jpg",
+   "page": "https://www.solarsystemscope.com/textures/",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "Solar System Scope",
+   "fetched": "2026-11-25",
+   "transform": "copiée de SolarExplorers (data/tex-moon.jpg), 2048 × 1024 px ; Lune au fond de la vue 3D d'Apollo et d'Orion",
    "status": "ok"
   },
   {
@@ -714,6 +727,19 @@
    "credit": "Omnibus-Type (Archivo) ; IBM (Plex)",
    "fetched": null,
    "transform": "aucune (chargées depuis Google Fonts)",
+   "status": "ok"
+  },
+  {
+   "kind": "schéma",
+   "file": "socle/page/viewer.js",
+   "title": "Ciel étoilé du fond de la vue 3D",
+   "source": null,
+   "page": null,
+   "license": "créé pour ce site",
+   "license_url": null,
+   "credit": "Rolgim",
+   "fetched": null,
+   "transform": "étoiles décoratives placées au hasard (pas un catalogue d'étoiles) ; halo de l'atmosphère calculé",
    "status": "ok"
   },
   {

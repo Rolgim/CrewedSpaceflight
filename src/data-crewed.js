@@ -10,7 +10,8 @@
      launchers                        lanceurs utilisés (texte : les noms présents sur le site Lanceurs deviennent des liens)
      file, bytes, unit                maquette (models/<id>.glb, préparée par tools/models/prep.mjs) ; unit : mètres par unité
      model                            { src, license, u, note } : provenance et licence de la maquette
-     view, sun                        cadrage et éclairage de la vue 3D
+     view, sun, nadir                 cadrage et éclairage de la vue 3D ; nadir : côté de la maquette tourné vers la Terre (défaut [0, -1, 0])
+     backdrop                         fond de la vue 3D (socle/page/viewer.js) : 'moon' pour Apollo (orbite lunaire), survol à 6 545 km pour Orion ; sinon VIEWER_BACKDROP, 'leo' (Terre en orbite basse)
      norad                            n° NORAD : position du jour calculée à partir des éléments orbitaux de CelesTrak (data/tle.json)
      parts                            [{ key, name, desc, facts:[[texte, ref]], date, dateRef }] ; date : arrivée de l'élément (stations)
      sections                         [{ title, rows:[[libellé, valeur, ref]] }]
@@ -21,6 +22,7 @@
 function L(fr, en){ return OBS_LANG === 'en' ? en : fr; }
 function WP(page, title){ return { t:title || page.replace(/_/g, ' '), p:L('Wikipédia (en)', 'Wikipedia (en)'), u:'https://en.wikipedia.org/wiki/' + page }; }
 var NASA3D = function(name, path){ return { src:'« ' + name + ' », NASA 3D Resources', license:L('libre de droits (NASA)', 'no copyright (NASA)'), u:'https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/' + path }; };
+var VIEWER_BACKDROP = 'leo';
 var MISSIONS = [
   /* ---------------- URSS / Russie ---------------- */
   {
@@ -160,7 +162,7 @@ var MISSIONS = [
     file:'models/apollo.glb', bytes:0, unit:0.0347,
     model:{ src:L('« Apollo-Soyuz Test Project », uperesito (Sketchfab) ; « Apollo Lunar Module », NASA 3D Resources', '“Apollo-Soyuz Test Project”, uperesito (Sketchfab); “Apollo Lunar Module”, NASA 3D Resources'), license:L('CC BY 4.0 ; module lunaire libre de droits (NASA)', 'CC BY 4.0; lunar module no copyright (NASA)'), u:'https://sketchfab.com/3d-models/apollo-soyuz-test-project-50f7ea48da2a4de98257a6476ca657dc',
       note:L('Vaisseau d\'Apollo-Soyouz (1975) et module lunaire de NASA 3D Resources, posés côte à côte à la même échelle (en vol, ils sont amarrés nez à nez). Modules séparés d\'après la hauteur de chaque face. Échelle approchée.', 'Apollo-Soyuz (1975) spacecraft and the NASA 3D Resources lunar module, placed side by side at the same scale (in flight they are docked nose to nose). Modules separated from the height of each face. Approximate scale.') },
-    view:{ az:0.5, el:0.2, dist:2.1 }, sun:[0.6, 0.5, 0.6],
+    view:{ az:0.5, el:0.2, dist:2.1 }, sun:[0.6, 0.5, 0.6], backdrop:'moon',
     desc:L('Le vaisseau des missions lunaires : un module de commande pour trois astronautes et son module de service, et un module lunaire pour en poser deux sur la Lune. Six alunissages réussis de 1969 à 1972 ; Apollo 13 a dû faire demi-tour. Le dernier vol, Apollo-Soyouz en 1975, s\'est amarré à un vaisseau soviétique.',
       'The spacecraft of the lunar missions: a command module for three astronauts and its service module, and a lunar module to land two of them on the Moon. Six successful landings from 1969 to 1972; Apollo 13 had to turn back. The last flight, Apollo-Soyuz in 1975, docked with a Soviet spacecraft.'),
     checked:'2026-11-30',
@@ -190,7 +192,7 @@ var MISSIONS = [
     launchers:L('Navette spatiale (l\'orbiteur est l\'étage habité du lanceur)', 'Space Shuttle (the orbiter is the crewed stage of the launcher)'),
     file:'models/shuttle.glb', bytes:0, unit:1.264,
     model:Object.assign(NASA3D('Space Shuttle (A)', 'Space%20Shuttle%20(A)'), { note:L('Orbiteur seul, tiré de la maquette du site Lanceurs (réservoir externe et propulseurs retirés). Couleurs approchées ; échelle approchée, prise sur la longueur du réservoir externe (47 m).', 'Orbiter alone, taken from the Launchers site\'s model (external tank and boosters removed). Approximate colours; approximate scale, taken from the external tank length (47 m).') }),
-    view:{ az:0.6, el:0.25, dist:2.0 }, sun:[0.6, 0.5, 0.6],
+    view:{ az:0.6, el:0.45, dist:2.0 }, sun:[0.6, 0.5, 0.6], nadir:[0, 0, -1],   /* en orbite, à plat, ventre noir tourné vers la Terre */
     desc:L('Un avion spatial réutilisable : il décollait comme une fusée et se posait sur une piste. Cinq orbiteurs ont fait 135 missions de 1981 à 2011, pour mettre en orbite des satellites et le télescope Hubble, et pour assembler la Station spatiale internationale. Deux ont été perdus avec leurs équipages : Challenger en 1986 et Columbia en 2003.',
       'A reusable spaceplane: it took off like a rocket and landed on a runway. Five orbiters flew 135 missions from 1981 to 2011, to launch satellites and the Hubble telescope, and to assemble the International Space Station. Two were lost with their crews: Challenger in 1986 and Columbia in 2003.'),
     checked:'2026-11-30',
@@ -264,7 +266,7 @@ var MISSIONS = [
     file:'models/orion.glb', bytes:0, unit:2.3,
     model:{ src:'« Orion », ojahawden (Sketchfab)', license:'CC BY 4.0', u:'https://sketchfab.com/3d-models/orion-02d9e8a78ba64fbd9aa77d190fd1d5c9',
       note:L('Capsule et module de service séparés d\'après la hauteur de chaque face ; échelle approchée : 5,03 m de diamètre de capsule.', 'Capsule and service module separated from the height of each face; approximate scale: 5.03 m capsule diameter.') },
-    view:{ az:0.6, el:0.25, dist:2.2 }, sun:[0.6, 0.5, 0.6],
+    view:{ az:0.6, el:0.25, dist:2.2 }, sun:[0.6, 0.5, 0.6], backdrop:{ body:'moon', alt:6545, far:'earth', dir:[-0.5, -0.45, -0.74] },   /* survol de la Lune d'Artemis II (src/data-flights.js) */
     desc:L('Le vaisseau du programme Artemis, pour quatre astronautes au-delà de l\'orbite terrestre. Après un vol d\'essai en 2014 et le tour de la Lune sans équipage d\'Artemis I, il a emmené quatre astronautes autour de la Lune avec Artemis II, du 1er au 11 avril 2026. Son module de service est fourni par l\'Europe.',
       'The spacecraft of the Artemis programme, for four astronauts beyond Earth orbit. After a test flight in 2014 and Artemis I\'s uncrewed trip around the Moon, it carried four astronauts around the Moon on Artemis II, from 1 to 11 April 2026. Its service module is supplied by Europe.'),
     checked:'2026-11-30',

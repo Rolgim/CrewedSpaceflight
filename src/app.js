@@ -71,9 +71,18 @@ function partsHtml(m, sel){
       (on ? '<div class="part-body"><p>' + esc(p.desc) + '</p>' + (p.facts.length ? '<ul>' + p.facts.map(function(f){ return '<li>' + esc(OBS_NUM(f[0])) + src(m, f[1]) + '</li>'; }).join('') + '</ul>' : '') + '</div>' : '') + '</li>';
   }).join('') + '</ul>' + modelNote(m);
 }
+/* fond de la vue 3D (backdrop du registre ou VIEWER_BACKDROP, socle/page/viewer.js) : ce qu'il montre et d'où viennent les images */
+function bgNote(m){
+  var b = m.backdrop || VIEWER_BACKDROP, moon = b === 'moon' || b.body === 'moon';
+  var where = b === 'moon' ? L('la Lune vue d\'environ 110 km d\'altitude, en orbite lunaire, et la Terre au loin', 'the Moon seen from about 110 km up, in lunar orbit, and the Earth in the distance')
+    : moon ? L('la Lune au survol d\'Artemis II, à 6 545 km de sa surface, et la Terre au loin', 'the Moon at the Artemis II flyby, 6,545 km from its surface, and the Earth in the distance')
+    : L('la Terre vue d\'environ 400 km d\'altitude, en orbite basse', 'the Earth seen from about 400 km up, in low orbit');
+  return '<p class="note">' + L('Fond : ', 'Background: ') + where + ' (' + (moon ? L('Lune : Solar System Scope, CC BY 4.0 ; Terre : NASA, domaine public', 'Moon: Solar System Scope, CC BY 4.0; Earth: NASA, public domain') : L('image NASA, domaine public', 'NASA image, public domain')) + ')' +
+    L(' ; étoiles décoratives, placées au hasard. Altitude et taille apparente des astres à l\'échelle, pas le véhicule ; le sol défile plus vite qu\'en réalité.', '; decorative stars, placed at random. Altitude and apparent size of the bodies to scale, not the vehicle; the ground moves faster than in reality.') + '</p>';
+}
 function modelNote(m){
-  return m.file ? '<p class="note">' + T('Maquette') + ' : <a href="' + esc(m.model.u) + '" rel="noopener" target="_blank">' + esc(m.model.src) + '</a> · ' + T('Licence') + ' : ' + esc(m.model.license) + ' · <a href="' + CREDITS_URL + '" rel="noopener" target="_blank">' + T('registre des crédits') + '</a>' + (m.model.note ? '<br>' + esc(m.model.note) : '') + '</p>'
-    : '';
+  return bgNote(m) + (m.file ? '<p class="note">' + T('Maquette') + ' : <a href="' + esc(m.model.u) + '" rel="noopener" target="_blank">' + esc(m.model.src) + '</a> · ' + T('Licence') + ' : ' + esc(m.model.license) + ' · <a href="' + CREDITS_URL + '" rel="noopener" target="_blank">' + T('registre des crédits') + '</a>' + (m.model.note ? '<br>' + esc(m.model.note) : '') + '</p>'
+    : '');
 }
 var MS = { tab:'fiche', part:null, explode:0, year:0, run:!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) };
 /* stations : années où des éléments datés arrivent ; curseur de la première à l'année en cours */
