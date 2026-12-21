@@ -34,6 +34,14 @@ for (const f of fs.readdirSync(path.join(ROOT, 'data')).filter(f => /^tex-.*\.js
   items.push({ kind:'image', file:'data/' + f.replace(/\.json$/, '.jpg'), title:d.title, source:d.href, page:d.page, license:d.license_fr || d.license, license_url:d.license_url, credit:d.credit_line || d.credit, fetched:d.fetched, transform:/moon/.test(f) ? 'copiée de SolarExplorers (data/tex-moon.jpg), 2048 × 1024 px ; Lune au fond de la vue 3D d\'Apollo et d\'Orion' : 'copiée d\'EarthObservers (data/tex-earth.jpg), 2048 × 1024 px ; fond de la carte « Position » et Terre au fond de la vue 3D', status:d.status || 'ok' });
 }
 items.push({ kind:'donnée', file:'data/tle.json', title:'Éléments orbitaux GP (TLE) de l\'ISS et de Tianhe', source:'https://celestrak.org/NORAD/elements/', page:'https://celestrak.org/usage-policy.php', license:'diffusion libre, sans licence écrite', license_url:'https://celestrak.org/usage-policy.php', credit:'CelesTrak', fetched:'chaque jour', transform:'téléchargés chaque jour (tools/data/fetch_tle.py) ; la position est calculée dans le navigateur (satellite.js)', status:'ok' });
+/* portraits de la page « Astronautes » : data/astronautes.json, écrit par tools/data/fetch_portraits.py (licence lue sur Wikimedia Commons) */
+const AP = path.join(ROOT, 'data', 'astronautes.json');
+if (fs.existsSync(AP)) {
+  const A = JSON.parse(fs.readFileSync(AP, 'utf8'));
+  for (const [id, P] of Object.entries(A.items).sort()) if (P.status === 'ok')
+    items.push({ kind:'portrait', file:P.file, title:P.title, source:P.page, page:P.page, license:P.license, license_url:P.license_url, credit:P.credit, fetched:A.fetched,
+      transform:'vignette de 240 px de large (JPEG), recadrée à l\'affichage (object-fit) ; auteur et licence écrits sous la photo, page « Astronautes »' + (P.restrictions ? ' ; restrictions signalées par Commons : ' + P.restrictions : ''), status:'ok' });
+}
 const fixed = [
   ['police', 'Google Fonts', 'Archivo ; IBM Plex Mono', 'https://fonts.google.com/', 'SIL Open Font License 1.1', 'https://openfontlicense.org/', 'Omnibus-Type (Archivo) ; IBM (Plex)', 'aucune (chargées depuis Google Fonts)'],
   ['schéma', 'socle/page/viewer.js', 'Ciel étoilé du fond de la vue 3D', null, 'créé pour ce site', null, 'Rolgim', 'étoiles décoratives placées au hasard (pas un catalogue d\'étoiles) ; halo de l\'atmosphère calculé'],
@@ -53,11 +61,11 @@ for (const [kind, file, title, source, license, license_url, credit, transform] 
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(ROOT, 'data', 'credits.json'), JSON.stringify({ generated:today, items }, null, 1) + '\n');
 const cell = s => String(s == null ? '—' : s).replace(/\|/g, '\\|');
-const groups = [['maquette 3D', 'Maquettes 3D'], ['image', 'Images'], ['donnée', 'Données'], ['schéma', 'Schémas'], ['police', 'Polices'], ['code', 'Code']];
-let md = '# Crédits et licences\n\nRegistre de tout ce que le site affiche et qui ne vient pas de lui : maquettes 3D, images de la Terre et de la Lune, éléments orbitaux, polices et bibliothèques.\n' +
+const groups = [['maquette 3D', 'Maquettes 3D'], ['image', 'Images'], ['portrait', 'Portraits (page Astronautes)'], ['donnée', 'Données'], ['schéma', 'Schémas'], ['police', 'Polices'], ['code', 'Code']];
+let md = '# Crédits et licences\n\nRegistre de tout ce que le site affiche et qui ne vient pas de lui : maquettes 3D, images de la Terre et de la Lune, portraits, éléments orbitaux, polices et bibliothèques.\n' +
   'Il est **généré** par `tools/credits.js` à partir de `src/data-crewed.js` et de `data/*.json` : ne pas le modifier à la main. La provenance et la licence de chaque maquette sont aussi écrites sous la vue 3D, sur le site.\n\n' +
   'Généré le ' + today + '. Licences des maquettes relevées dans la réponse de l\'API de Sketchfab au téléchargement, puis sur la page de chaque modèle ; maquettes de NASA 3D Resources : libres de droits (règles d\'usage des médias de la NASA). Le site est non commercial.\n\n' +
-  'Les valeurs chiffrées des fiches ne sont pas des médias : chacune cite sa source dans la fiche (lien à côté de la valeur). Aucune photo d\'équipage n\'est affichée.\n';
+  'Les valeurs chiffrées des fiches ne sont pas des médias : chacune cite sa source dans la fiche (lien à côté de la valeur). Les portraits de la page « Astronautes » viennent de Wikimedia Commons, sous licence libre seulement (domaine public, CC0, CC BY, CC BY-SA) : la licence est lue dans l\'API de Commons au téléchargement (tools/data/fetch_portraits.py) puis relue sur la page de chaque fichier ; sans portrait libre, la page affiche les initiales.\n';
 for (const [k, t] of groups) { const g = items.filter(i => i.kind === k); if (!g.length) continue;
   md += '\n## ' + t + ' (' + g.length + ')\n\n| Fichier | Titre | Crédit | Licence | Statut | Source | Transformations |\n|---|---|---|---|---|---|---|\n' +
     g.map(i => '| `' + cell(i.file) + '` | ' + cell(i.title) + ' | ' + cell(i.credit) + ' | ' + (i.license_url ? '[' + cell(i.license) + '](' + i.license_url + ')' : cell(i.license)) + ' | ' + i.status + ' | ' + (i.source ? '[page](' + i.source + ')' : '—') + ' | ' + cell(i.transform) + ' |').join('\n') + '\n'; }

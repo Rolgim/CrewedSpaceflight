@@ -19,7 +19,7 @@ function isDark(){ var a = document.documentElement.getAttribute('data-theme'); 
 (function(){ try { var v = localStorage.getItem('cs-theme'); if (v === 'dark' || v === 'light') document.documentElement.setAttribute('data-theme', v); } catch(e){} })();
 
 /* vues d'ensemble : boutons fixes en haut à droite, même graisse quel que soit l'état */
-var VIEWS = [['vehicules', L('Véhicules', 'Vehicles')], ['comparer', L('Comparer', 'Compare')], ['chronologie', L('Chronologie', 'Timeline')], ['apollo11', 'Apollo 11'], ['artemis2', 'Artemis II']];
+var VIEWS = [['vehicules', L('Véhicules', 'Vehicles')], ['astronautes', L('Astronautes', 'Astronauts')], ['comparer', L('Comparer', 'Compare')], ['chronologie', L('Chronologie', 'Timeline')], ['apollo11', 'Apollo 11'], ['artemis2', 'Artemis II']];
 function renderHeader(route){
   var cur = launcher(route);
   /* deux rangées, comme Observatories et les sondes : les nations (filtrent), puis les véhicules de la nation choisie.
@@ -113,7 +113,8 @@ function launcherPage(m){
 function body(m){ return MS.tab === 'parts' ? partsHtml(m, MS.part) : MS.tab === 'crews' ? crewsHtml(m) : MS.tab === 'pos' ? Pos.html(m) : fiche(m); }
 function crewsHtml(m){
   return '<p class="desc">' + L('Équipages cités nommément par la source : noms, agences et dates de lancement seulement.', 'Crews named by the source: names, agencies and launch dates only.') + '</p><table class="sk-table crew-tab"><tbody>' +
-    m.crews.map(function(c){ return '<tr><th scope="row">' + esc(c.f) + '<small>' + esc(new Date(c.d + 'T00:00:00Z').toLocaleDateString(OBS_LANG === 'en' ? 'en-GB' : 'fr-FR', { day:'numeric', month:'long', year:'numeric', timeZone:'UTC' })) + '</small></th><td>' + esc(c.n) + src(m, c.ref) + '</td></tr>'; }).join('') + '</tbody></table>';
+    m.crews.map(function(c){ return '<tr><th scope="row">' + esc(c.f) + '<small>' + esc(new Date(c.d + 'T00:00:00Z').toLocaleDateString(OBS_LANG === 'en' ? 'en-GB' : 'fr-FR', { day:'numeric', month:'long', year:'numeric', timeZone:'UTC' })) + '</small></th><td>' + esc(c.n) + src(m, c.ref) + '</td></tr>'; }).join('') + '</tbody></table>' +
+    '<button class="cta" data-go="astronautes">' + L('Astronautes', 'Astronauts') + '<small>' + L('Une quarantaine de figures des vols habités : vols, temps passé dans l\'espace, premières.', 'About forty figures of crewed spaceflight: flights, time in space, firsts.') + '</small></button>';
 }
 /* icônes de la barre d'outils de la vue 3D (mêmes traits que celles d'Observatories) */
 var ICO = (function(){ function i(d){ return '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false">' + d + '</svg>'; }

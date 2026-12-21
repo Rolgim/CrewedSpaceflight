@@ -1,0 +1,40 @@
+name: Portraits
+# Télécharge les portraits de la page « Astronautes » depuis Wikimedia Commons, sous licence libre seulement
+# (tools/data/fetch_portraits.py), écrit data/astronautes.json et tools/data/astronautes-verif.md, reconstruit le site, le parcourt, puis commite
+# sur la branche où il a été lancé. Lancé à la main, ou par un push qui change la liste des astronautes (branches claude/… comprises).
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, 'claude/**']
+    paths: ['src/data-astronauts.js', 'tools/data/fetch_portraits.py', '.github/workflows/portraits.yml']
+permissions:
+  contents: write
+concurrency: { group: 'portraits-${{ github.ref }}', cancel-in-progress: true }
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install --quiet requests pillow
+      - run: python tools/data/fetch_portraits.py
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Reconstruire le site et le registre des crédits
+        run: node build.js && node tools/credits.js
+      - name: Parcours du site avant de commiter (rien n'est commité si une page casse)
+        run: |
+          git add -N data && git diff --quiet -- data index.html CREDITS.md tools/data && echo "Rien de nouveau" && exit 0
+          npm install --no-save playwright@1.56.0 && npx playwright install --with-deps chromium
+          node tools/smoke.js
+      - name: Commiter les portraits
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data index.html CREDITS.md tools/data/astronautes-verif.md
+          git diff --cached --quiet && echo "Rien de nouveau" && exit 0
+          git commit -m "Portraits : Wikimedia Commons, licences libres"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
