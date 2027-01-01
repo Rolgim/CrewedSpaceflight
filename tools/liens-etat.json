@@ -1,0 +1,352 @@
+{
+ "https://celestrak.org/NORAD/elements/": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://celestrak.org/NORAD/elements/gp.php?CATNR=25544&FORMAT=TLE": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://celestrak.org/NORAD/elements/gp.php?CATNR=48274&FORMAT=TLE": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://celestrak.org/usage-policy.php": {
+  "checked": "2027-01-01",
+  "code": 200,
+  "hash": "15efb3dd1ee9e93f158f685252c4f15fe4c5616ed0d75aad1d4036ec6452394d",
+  "hash_since": "2027-01-01"
+ },
+ "https://commons.wikimedia.org/wiki/File:20140927_Femmes_de_science_-_Claudie_Haigner%C3%A9_02.jpg": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://commons.wikimedia.org/wiki/File:Alexei_Leonov.jpg": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://commons.wikimedia.org/wiki/File:Arnaldo_Tamayo_Berlin_2018_-_2.jpg": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://commons.wikimedia.org/wiki/File:Bob_Behnken_in_2022_01.jpg": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://commons.wikimedia.org/wiki/File:Business_suit_portrait_of_Al_Shepard.jpg": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://commons.wikimedia.org/wiki/File:Buzz_Aldrin.jpg": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://commons.wikimedia.org/wiki/File:Chris_Hadfield_2011.jpg": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://commons.wikimedia.org/wiki/File:Commander_Eileen_Collins_-_GPN-2000-001177.jpg": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://commons.wikimedia.org/wiki/File:Douglas_Hurley_in_2018_(cropped).jpg": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://commons.wikimedia.org/wiki/File:Guion_Bluford.jpg": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://commons.wikimedia.org/wiki/File:Jean-Loup_Jacques_Marie_Chr%C3%A9tien,_French_Spationaut_(NASA).jpg": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://commons.wikimedia.org/wiki/File:Jean-Pierre_Haigner%C3%A9.jpg": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://commons.wikimedia.org/wiki/File:John_Glenn_Low_Res.jpg": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://commons.wikimedia.org/wiki/File:Jsc2023e0016433_alt.jpg": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://commons.wikimedia.org/wiki/File:Jsc2023e0016434_alt.jpg": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://commons.wikimedia.org/wiki/File:Jsc2023e0016435_alt.jpg": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://commons.wikimedia.org/wiki/File:Jsc2023e0016436_alt2.jpg": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://commons.wikimedia.org/wiki/File:Koichi_Wakata_Official_Portrait_(cropped)_2.jpg": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://commons.wikimedia.org/wiki/File:Leopold_eyharts_v2.jpg": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://commons.wikimedia.org/wiki/File:Liu_Yang_-_UNOOSA_50_Years_of_Women_in_Space_NHM_Vienna_2013_b.jpg": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://commons.wikimedia.org/wiki/File:Mae_Carol_Jemison.jpg": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://commons.wikimedia.org/wiki/File:Michael_Collins_(S69-31742,_restoration).jpg": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://commons.wikimedia.org/wiki/File:Neil_Armstrong_pose.jpg": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://commons.wikimedia.org/wiki/File:Official_portrait_of_ESA_astronaut_Sophie_Adenot_(jsc2025e058846_alt).jpg": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://commons.wikimedia.org/wiki/File:Oleg_Kononenko_Official_Portrait_(jsc2023e052791).jpg": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://commons.wikimedia.org/wiki/File:Patrick_Baudry.jpg": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://commons.wikimedia.org/wiki/File:Peggy_Whitson_Friday_at_the_Smithsonian%27s_National_Air_and_Space_Museum_on_March_2,_2018_(cropped).jpg": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://commons.wikimedia.org/wiki/File:Sally_Ride_(1984).jpg": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://commons.wikimedia.org/wiki/File:Samantha_Cristoforetti_official_portrait_in_an_EMU_spacesuit.jpg": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://commons.wikimedia.org/wiki/File:Sergei_Krikalev_2022.jpg": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://commons.wikimedia.org/wiki/File:Sunita_Williams_in_2018.jpg": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://commons.wikimedia.org/wiki/File:Svetlana_Savitskaya,_7_December_2018.jpg": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://commons.wikimedia.org/wiki/File:Thomas_Pesquet,_official_portrait_in_EMU_(2020)_cropped.jpg": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://commons.wikimedia.org/wiki/File:Ulf_D._Merbold.jpg": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://commons.wikimedia.org/wiki/File:Valentina_Tereshkova_(2024-02-29)_crop.jpg": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://commons.wikimedia.org/wiki/File:Valery_Polyakov.jpg": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://commons.wikimedia.org/wiki/File:Wang_Yaping_in_2021.jpg": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://commons.wikimedia.org/wiki/File:Whole_world_-_land_and_oceans_12000.jpg": {
+  "checked": "2027-01-01",
+  "code": 200,
+  "hash": "b55e1879d0e1e5574daa52ce261ab77728ed5d03562076d07ab67265bd354f76",
+  "hash_since": "2027-01-01"
+ },
+ "https://commons.wikimedia.org/wiki/File:Yang_Liwei.jpg": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://commons.wikimedia.org/wiki/File:Yuri_Gagarin_with_awards_(cropped)_2.jpg": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://creativecommons.org/licenses/by-sa/3.0": {
+  "checked": "2027-01-01",
+  "code": 200,
+  "hash": "c6e3ad459af52c1de2a0a727251e5bba3ba4c4ad4ecaee83cc867c9a9c0deae1",
+  "hash_since": "2027-01-01"
+ },
+ "https://creativecommons.org/licenses/by-sa/4.0": {
+  "checked": "2027-01-01",
+  "code": 200,
+  "hash": "4b3f0ba232a7b54ad429b529c6aacf0995040f1751d07cf32057c8160d51c8cc",
+  "hash_since": "2027-01-01"
+ },
+ "https://creativecommons.org/licenses/by/4.0": {
+  "checked": "2027-01-01",
+  "code": 200,
+  "hash": "ce1b6e43418789d866393558246df3e40a1a889a0b5508a90d288223473bd975",
+  "hash_since": "2027-01-01"
+ },
+ "https://creativecommons.org/licenses/by/4.0/": {
+  "checked": "2027-01-01",
+  "code": 200,
+  "hash": "ce1b6e43418789d866393558246df3e40a1a889a0b5508a90d288223473bd975",
+  "hash_since": "2027-01-01"
+ },
+ "https://en.wikipedia.org/wiki/": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://fonts.google.com/": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://github.com/Rolgim/CrewedSpaceflight": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://github.com/Rolgim/CrewedSpaceflight/blob/main/CREDITS.md": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://github.com/Rolgim/CrewedSpaceflight/blob/main/LICENSE": {
+  "checked": "2027-01-01",
+  "code": 200,
+  "hash": "b94f7d820ca14c0da1769790038ccb9be0fe25b5a7484492453164a00d747fe6",
+  "hash_since": "2027-01-01"
+ },
+ "https://github.com/Rolgim/rolgim.github.io": {
+  "checked": "2027-01-01",
+  "code": 200,
+  "hash": "432796822acfdd2bba29ad66b660b331fb4076946b6db154de879ae561343eab",
+  "hash_since": "2027-01-01"
+ },
+ "https://github.com/dequelabs/axe-core/blob/develop/LICENSE": {
+  "checked": "2027-01-01",
+  "code": 200,
+  "hash": "608d9d1db00dfeef599ff44884bc7565a192fe666f93eec3fb439678344e8c96",
+  "hash_since": "2027-01-01"
+ },
+ "https://github.com/donmccurdy/glTF-Transform/blob/main/LICENSE.md": {
+  "checked": "2027-01-01",
+  "code": 200,
+  "hash": "3f3911152f5309a4ce450ebbfd037770d647de8fb525c5d83cc63c22d2d1ae74",
+  "hash_since": "2027-01-01"
+ },
+ "https://github.com/lovell/sharp/blob/main/LICENSE": {
+  "checked": "2027-01-01",
+  "code": 200,
+  "hash": "50dcb2a555084e89f6968e4c40f50becd4797469e6c00c114bbfc37adc572569",
+  "hash_since": "2027-01-01"
+ },
+ "https://github.com/microsoft/playwright/blob/main/LICENSE": {
+  "checked": "2027-01-01",
+  "code": 200,
+  "hash": "ecbab4317ed04ce5fc3b601f50383a21c4b3e20d1c42b281f62d5b17f0464ae2",
+  "hash_since": "2027-01-01"
+ },
+ "https://github.com/mrdoob/three.js/blob/r128/LICENSE": {
+  "checked": "2027-01-01",
+  "code": 200,
+  "hash": "0b2fe232b92c20f8f61e011b96143a3e36c6608cbaa220e3519cceae3b76d1c9",
+  "hash_since": "2027-01-01"
+ },
+ "https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Apollo%20Lunar%20Module": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Atlas%206%20(Friendship%207)": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Gemini": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/International%20Space%20Station%20(ISS)": {
+  "checked": "2027-01-01",
+  "code": 404
+ },
+ "https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Mir": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Space%20Shuttle%20(A)": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://github.com/shashwatak/satellite-js/blob/develop/LICENSE": {
+  "checked": "2027-01-01",
+  "code": 404
+ },
+ "https://github.com/zeux/meshoptimizer/blob/master/LICENSE.md": {
+  "checked": "2027-01-01",
+  "code": 200,
+  "hash": "c4f7a72c0bd08555dcc331c8d3d6857a73086f283d25b7d07b96c0d51b504b09",
+  "hash_since": "2027-01-01"
+ },
+ "https://openfontlicense.org/": {
+  "checked": "2027-01-01",
+  "code": 200,
+  "hash": "66533e14831ad170cfff0c826b06f6ce967690f5963e1a048a24bd352a796469",
+  "hash_since": "2027-01-01"
+ },
+ "https://rolgim.github.io/": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://rolgim.github.io/#": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://sketchfab.com/3d-models/apollo-soyuz-test-project-50f7ea48da2a4de98257a6476ca657dc": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://sketchfab.com/3d-models/cst-100-starliner-capsule-98fa744560df458891f673a55a7f00af": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://sketchfab.com/3d-models/dragon-2-1b125e30a2cb442288580290536fbe5d": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://sketchfab.com/3d-models/orion-02d9e8a78ba64fbd9aa77d190fd1d5c9": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://sketchfab.com/3d-models/tianhe-a1ee21cce5174f4e9349bfaa4e164a05": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://sketchfab.com/3d-models/vostok-2-accabfa5ed454b1aa30add7620b22c71": {
+  "checked": "2027-01-01",
+  "code": 200
+ },
+ "https://upload.wikimedia.org/wikipedia/commons/8/8f/Whole_world_-_land_and_oceans_12000.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original": {
+  "checked": "2027-01-01",
+  "code": 429
+ },
+ "https://www.solarsystemscope.com/textures/": {
+  "checked": "2027-01-01",
+  "code": null
+ },
+ "https://www.solarsystemscope.com/textures/download/2k_moon.jpg": {
+  "checked": "2027-01-01",
+  "code": null
+ }
+}
